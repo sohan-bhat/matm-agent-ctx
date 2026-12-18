@@ -9,18 +9,24 @@ from pathlib import Path
 from . import agentctx as ac
 from . import matm
 from . import score as sc
-from .content import AGENTS
+from .content import AGENTS, TOPICS
 from .gen import TYPES, world
 
 ROOT = Path(__file__).resolve().parent.parent
-METHODS = ["agentctx_hook", "agentctx_tool", "bm25_project", "bm25_full", "matm_single", "matm_rerank"]
+METHODS = ["agentctx_hook", "agentctx_tool", "bm25_project", "bm25_full", "matm_single", "matm_rerank", "matm_rerank_xtopic"]
 NATIVE = {"agentctx_hook": "project_named", "agentctx_tool": "project_named", "bm25_project": "same_project",
-          "bm25_full": "full", "matm_single": "full", "matm_rerank": "full"}
+          "bm25_full": "full", "matm_single": "full", "matm_rerank": "full", "matm_rerank_xtopic": "full"}
 ABLATION = [("matm_single", "same_project"), ("matm_single", "cross_project"), ("matm_rerank", "same_project"), ("matm_rerank", "cross_project")]
 KS = (1, 3, 5, 10)
 FRACTIONS = (0.1, 0.25, 0.5, 0.75, 1.0)
 PAIRS = [("matm_rerank", "agentctx_hook"), ("matm_single", "agentctx_hook"), ("matm_rerank", "agentctx_tool"),
-         ("bm25_full", "bm25_project"), ("matm_single", "bm25_full"), ("matm_rerank", "matm_single")]
+         ("bm25_full", "bm25_project"), ("matm_single", "bm25_full"), ("matm_rerank", "matm_single"),
+         ("matm_rerank_xtopic", "matm_single"), ("matm_rerank_xtopic", "agentctx_hook")]
+TOPIC_IDS = sorted(t["id"] for t in TOPICS)
+
+
+def fold(topic):
+    return TOPIC_IDS.index(topic) % 2
 
 
 def _header(project):
@@ -38,6 +44,17 @@ class Runner:
             self.by_project[i["project"]].append(i)
         self.index = matm.Index(self.items, w.now)
         self.ranker = ranker or matm.train(self.index, [self._restrict(t) for t in w.train])
+        self.xrank = None
+        self.xtopics = {}
+
+    def xranker(self, topic):
+        if self.xrank is None:
+            self.xrank = {}
+            for f in (0, 1):
+                tasks = [self._restrict(t) for t in self.w.train if fold(t["topic"]) != f]
+                self.xtopics[f] = {t["topic"] for t in tasks}
+                self.xrank[f] = matm.train(self.index, tasks)
+        return self.xrank[fold(topic)]
 
     def _restrict(self, t):
         return {**t, "right": [r for r in t["right"] if r in self.ids]}
@@ -73,6 +90,9 @@ class Runner:
                 out[(m, NATIVE[m])] = (r, self._matm_chars(t, r))
             elif m == "matm_rerank":
                 r = matm.rerank(self.index, self.ranker, t)
+                out[(m, NATIVE[m])] = (r, self._matm_chars(t, r))
+            elif m == "matm_rerank_xtopic":
+                r = matm.rerank(self.index, self.xranker(t["topic"]), t)
                 out[(m, NATIVE[m])] = (r, self._matm_chars(t, r))
         for m, s in ablation:
             r = matm.single(self.index, t, s) if m == "matm_single" else matm.rerank(self.index, self.ranker, t, s)
