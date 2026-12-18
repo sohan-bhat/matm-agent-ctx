@@ -1,3 +1,4 @@
+import functools
 import json
 import math
 import re
@@ -95,8 +96,13 @@ def languages_of(text):
 
 
 def tokens(text, langs=()):
+    return list(_tokens(text, tuple(langs)))
+
+
+@functools.lru_cache(maxsize=65536)
+def _tokens(text, langs):
     if not text:
-        return []
+        return ()
     parts = _parts(text)
     extra = set()
     for l in dict.fromkeys(list(_held(parts)) + list(langs)):
@@ -117,7 +123,7 @@ def tokens(text, langs=()):
             out.append(s)
         elif 2 <= len(w) <= 30:
             out.append(w)
-    return out
+    return tuple(out)
 
 
 _PHRASES = [
@@ -282,6 +288,19 @@ class _Pool:
         return self._vocab
 
 
+_POOLS = {}
+
+
+def _pool_of(items):
+    key = tuple(i["id"] for i in items)
+    hit = _POOLS.get(key)
+    if hit is None:
+        if len(_POOLS) > 256:
+            _POOLS.clear()
+        hit = _POOLS[key] = _Pool(items)
+    return hit
+
+
 def _query_terms(query, p, n, small):
     def df_of(t):
         return len(p.postings.get(t, [])) / 2
@@ -325,7 +344,7 @@ def rank_items(items, query, now):
     pool = [i for i in items if not i.get("held") and i["kind"] != "rule"]
     if not pool or not (query or "").strip():
         return []
-    p = _Pool(pool)
+    p = _pool_of(pool)
     n = len(pool)
     avg = p.avg or 1
     small = n < SMALL_POOL
