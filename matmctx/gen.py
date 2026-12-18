@@ -102,9 +102,13 @@ class World:
         return [i["id"] for i in self.items if self.truth[i["id"]]["topic"] == topic and self.truth[i["id"]]["ok"]]
 
 
+PARAPHRASE = {"shared": slice(0, 4), "mixed": slice(3, 6), "disjoint": slice(4, 6)}
+
+
 class Gen:
-    def __init__(self, seed, fillers=30):
+    def __init__(self, seed, fillers=30, paraphrase="mixed"):
         self.seed = seed
+        self.ask = PARAPHRASE[paraphrase]
         self.r = random.Random(seed)
         self.fillers = fillers
         self.items = []
@@ -221,7 +225,7 @@ class Gen:
 
     def task(self, t, p, kind, named=None):
         consumer = self.r.choice(list(AGENTS))
-        prompt = f"{self.r.choice(t['prompts'][3:])} {self._phrase(p)}"
+        prompt = f"{self.r.choice(t['prompts'][self.ask])} {self._phrase(p)}"
         if named:
             prompt = f"{prompt}, {self.r.choice(NAMED).format(project_name(named))}"
         pf = self.r.choice([x for x in p["files"] if x != t["file"]])
@@ -261,8 +265,8 @@ class Gen:
         return [i["id"] for i in self.items if self.truth[i["id"]]["topic"] == topic and self.truth[i["id"]]["ok"]]
 
 
-def world(seed, fillers=30, test_mix=None, train_mix=None):
-    g = Gen(seed, fillers)
+def world(seed, fillers=30, test_mix=None, train_mix=None, paraphrase="mixed"):
+    g = Gen(seed, fillers, paraphrase)
     held = g.history()
     projects = [{"key": p["key"], "names": [project_name(p["key"])]} for p in PROJECTS]
     w = World(seed=seed, items=g.items, truth=g.truth, projects=projects, held=held)
