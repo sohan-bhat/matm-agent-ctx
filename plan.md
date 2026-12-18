@@ -4,7 +4,7 @@
 |---|---|
 | Paper | To Eun Kim, Xuhong He, Dishank Jain, Ambuj Agrawal, Negar Arabzadeh, Fernando Diaz. Multi-Agent Transactive Memory. arXiv 2606.19911v3, 28 Nov 2026, EACL 2027 Findings |
 | Code | github.com/kimdanny/matm, commit a90e008, 21 Nov 2026, read only, not run |
-| agent-ctx | /Users/sohanb/code/projects/agent-ctx, commit 140ed45 |
+| agent-ctx | github.com/sohan-bhat/agent-ctx, commit 140ed45 |
 | Question | does the MATM gain hold for coding agents that share one agent-ctx memory |
 
 ## 1 MATM parts on agent-ctx
