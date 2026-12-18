@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 
@@ -74,7 +75,7 @@ def test_recency_weight():
     assert ac.recency(NOW, NOW) == 1.0 and 0.4 < ac.recency(NOW - 60 * ac.DAY, NOW) < 0.5
 
 
-REPO = Path(__file__).resolve().parents[2] / "agent-ctx"
+REPO = Path(os.environ.get("AGENT_CTX_REPO", Path(__file__).resolve().parents[2] / "agent-ctx"))
 
 
 @pytest.mark.skipif(not shutil.which("node") or not (REPO / "core" / "src" / "recall.ts").exists(), reason="needs node and the agent-ctx repo")
