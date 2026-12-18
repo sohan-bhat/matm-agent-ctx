@@ -1,0 +1,9 @@
+source,n,effective_producers
+index,2120,4.1934
+agentctx_tool,900,4.66
+bm25_project,900,4.4182
+bm25_full,900,4.2782
+matm_single,900,4.067
+matm_rerank,900,4.1751
+matm_rerank_xtopic,900,3.9825
+agentctx_hook,250,3.9753
