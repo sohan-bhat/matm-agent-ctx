@@ -11,18 +11,18 @@
 
 | MATM part | Paper | agent-ctx today | Data needed | Baseline | Metric |
 |---|---|---|---|---|---|
-| Shared repository, producers write trajectories, consumers retrieve | §3 | one memory file, items from 5 agent products, docs/format.md | every card and handoff of every project | current recall | hit@1, then SR |
-| Producer identity | §3.2, App J | origin.agent, origin.model, origin.via | as stored | recall ignores origin | reranker weight, effective producers per App H |
-| Consumer identity | §3.2 | caller agent known at recall, not stored | consumer id per recall | none | SR per consumer, mean over consumers per §4.3 |
-| State conditioned key, task plus last l steps plus current observation, value is the next l steps, l = 5 | §3.1, §4.3 | hook events per session, prompt, edit, command with exit status, stop. Query is the prompt alone | session events before the prompt | prompt only query | hit@k, MRR@10 |
-| Index only successful continuations, θ = 1 | §3.1, §4.1 | failures kept as dead_ends, open, "exit failed" | success label per card | all cards | noise@1 |
-| First stage, E5-Base dense, top 20 | §4.3 | BM25 with K1 1.2, B 0.75, stems, synonyms, typo fix, thresholds, recency, top 3 of the project, top 2 per named project | none | rankItems in core/src/rank.ts | hit@k, nDCG@10 |
-| LTRT reranker, 44 features in 6 groups, FFN, LambdaMART, SVMRank | §3.2, §4.2, App J | none | label per candidate | first stage | hit@1, nDCG@10 as in App K |
-| Label by marginal utility, score with the chunk minus score without | §3.2, §4.2, Alg 1 | none | consumer reruns per candidate | none | the label itself |
-| RetrievalPlanner decides at each step whether to retrieve | §4.3, App U.1 | prompts under 15 chars skipped, thresholds return nothing, tool call on demand | tasks with no right memory | MATM top 1 every call | noise@1, empty rate |
-| Scope, full, same task type, cross task type | §5.4, Table 2 | current project, other projects only when named in the query | project key per item | same project | hit@1 per scope |
-| Memory size 10 to 100 percent | §5.5 | store cap 10 MiB, folding from 80 percent | nested subsets per producer | full memory | hit@1 per size |
-| Cost per success | §5.1, App P | 2,400 chars per call, 600 per item, core/src/model.ts | chars or tokens injected | recall | tokens per success |
+| Shared repository, producers write trajectories, consumers retrieve | §3 | one memory file, items from 5 agent products, docs/format.md | every card and handoff of every project | recall, current project plus named | hit@1, then SR |
+| Producer identity | §3.2, App J | origin.agent, origin.model, origin.via | as stored | recall, origin unused | reranker weight, effective producers per App H |
+| Consumer identity | §3.2 | caller agent known at recall, not stored | consumer id per recall | recall, consumer unused | SR per consumer, mean over consumers per §4.3 |
+| State conditioned key, task plus last l steps plus current observation, value is the next l steps, l = 5 | §3.1, §4.3 | hook events per session, prompt, edit, command with exit status, stop. Query is the prompt alone | session events before the prompt | recall, prompt only | hit@k, MRR@10 |
+| Index only successful continuations, θ = 1 | §3.1, §4.1 | failures kept as dead_ends, open, "exit failed" | success label per card | recall, all cards | noise@1 |
+| First stage, E5-Base dense, top 20 | §4.3 | BM25 with K1 1.2, B 0.75, stems, synonyms, typo fix, thresholds, recency, top 3 of the project, top 2 per named project | none | recall, rankItems in core/src/rank.ts | hit@k, nDCG@10 |
+| LTRT reranker, 44 features in 6 groups, FFN, LambdaMART, SVMRank | §3.2, §4.2, App J | none | label per candidate | recall, no reranker | hit@1, nDCG@10 as in App K |
+| Label by marginal utility, score with the chunk minus score without | §3.2, §4.2, Alg 1 | none | consumer reruns per candidate | recall, settings tuned on corpus2.ts labels per AGENTS.md | the label itself |
+| RetrievalPlanner decides at each step whether to retrieve | §4.3, App U.1 | prompts under 15 chars skipped, thresholds return nothing, tool call on demand | tasks with no right memory | recall, thresholds and the 15 char rule | noise@1, empty rate |
+| Scope, full, same task type, cross task type | §5.4, Table 2 | current project, other projects only when named in the query | project key per item | recall, current project | hit@1 per scope |
+| Memory size 10 to 100 percent | §5.5 | store cap 10 MiB, folding from 80 percent | nested subsets per producer | recall on the same subsets | hit@1 per size |
+| Cost per success | §5.1, App P | 2,400 chars per call, 600 per item, core/src/model.ts | chars or tokens injected | recall, up to 2,400 chars | tokens per success |
 
 agent-ctx sources. Item fields and caps in docs/format.md. Auto card and auto handoff from hook events in core/src/events.ts and service/src/engine.ts rebuild. Hook hosts claude-code and codex in core/src/recall.ts. First prompt of a session gets the newest handoff, the rules and 3 recent cards. Every later prompt of 15 chars or more is the query, service/src/engine.ts. Up to 400 items per project in the pool, service/src/engine.ts.
 
