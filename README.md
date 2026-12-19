@@ -13,3 +13,5 @@ MATM style retrieval on made up agent-ctx memories, with agent-ctx recall as the
     .venv/bin/python -m matmctx.run --seeds 5
     .venv/bin/python -m matmctx.parity 0 1 2 3 4
     AGENT_CTX_REPO=../agent-ctx node tools/lists.mjs
+
+Built by [Sohan Bhat](https://sohanbhat.me/).
