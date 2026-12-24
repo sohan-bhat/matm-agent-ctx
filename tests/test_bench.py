@@ -110,6 +110,14 @@ def test_lock_keeps_bugs_fixed_sometimes(round2):
     assert [x["issue"] for x in made["memory"]] == ["django__django-1", bugs[0]]
 
 
+def test_round2_list_matches_the_screening():
+    d = data.bugs("test", 2)
+    assert {x["issue"]: x["screen_fixes"] for x in d["test"]} == pick.kept(plan.rows(plan.STAGES["screen2"].csv))
+    assert not {x["issue"] for x in d["memory"]} & {x["issue"] for x in d["test"]}
+    assert max(x["created"] for x in d["memory"]) <= min(x["created"] for x in d["test"])
+    assert len(plan.runs("fill2")) == 2 * len(d["memory"]) and len(plan.runs("test2")) == 20 * len(d["test"])
+
+
 def test_screening_saves_the_real_fix_and_no_memory(tmp_path, stages):
     put(tmp_path / "one", row(SCREEN[0], real_fix=1))
     collect.collect("screen2", tmp_path / "one")
