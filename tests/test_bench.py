@@ -66,6 +66,16 @@ def test_finished_runs_are_skipped(tmp_path, monkeypatch):
     assert plan.left("fill", csv) == [] and plan.left("test", csv) == plan.test()[1:]
 
 
+def test_first_result_stays(tmp_path):
+    csv, store = tmp_path / "bench.csv", tmp_path / "memory.jsonl"
+    name = plan.fill()[0]
+    put(tmp_path / "one", row(name, passed=0))
+    put(tmp_path / "two", row(name), memory.split("haiku", data.issues("memory")[0], "text", steps(5)))
+    assert collect.collect(tmp_path / "one", csv, store) == (1, 1, 0)
+    assert collect.collect(tmp_path / "two", csv, store) == (0, 1, 0)
+    assert plan.rows(csv)[0]["passed"] == "0"
+
+
 def test_chunks_hold_five_steps_with_agent_and_issue():
     chunks = memory.split("haiku", "django__django-10880", "text", steps(12))
     assert [len(c["steps"]) for c in chunks] == [5, 5, 2]

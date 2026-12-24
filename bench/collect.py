@@ -12,6 +12,8 @@ def collect(folder, table=plan.CSV, store=memory.FILE):
     added = 0
     for f in sorted(Path(folder).glob("*/row.json")):
         r = json.loads(f.read_text())
+        if plan.key(r) in rows:
+            continue
         rows[plan.key(r)] = r
         added += 1
         for c in memory.load(f.with_name("chunks.jsonl")):
