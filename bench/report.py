@@ -72,7 +72,7 @@ def list_page(rows, path):
 
 def grid_page(rows, path):
     sides = [(a, m) for a in AGENTS for m in ("off", "on")]
-    center = {s: 2.6 + 1.5 * k + 0.2 * (k > 1) for k, s in enumerate(sides)}
+    center = {s: 2.95 + 1.4 * k + 0.15 * (k > 1) for k, s in enumerate(sides)}
     page = Page("Django bugs fixed with and without shared memory", 11)
     page.chip(LEFT + 0.125, 1.04, 9, True)
     page.text(LEFT + 0.32, 1.04, "fixed in 9 steps", color=SOFT)
@@ -84,12 +84,14 @@ def grid_page(rows, path):
     y += 0.25
     for s in sides:
         page.text(center[s], y, "memory" if s[1] == "on" else "no memory", "center", color=SOFT)
-    for part, label in (("test", "Test bugs"), ("memory", "Memory bugs")):
+    page.text(1.45, y, "memory from", color=SOFT)
+    for part, label in (("test", "Test bugs"), ("memory", "Bugs that filled the memory")):
         page.text(LEFT, y, label, weight="bold")
         page.line(y + 0.18, INK)
         for issue in data.issues(part):
             y += ROW
             page.text(LEFT, y + 0.03, plan.number(issue))
+            page.text(1.45, y + 0.03, " ".join(sorted({r["chunk"].split("-")[1] for r in rows if r["issue"] == issue and r["chunk"]})))
             for s in sides:
                 tries = sorted((r for r in rows if r["issue"] == issue and (r["agent"], r["memory"]) == s), key=lambda r: int(r["try"]))
                 for k, r in enumerate(tries):
