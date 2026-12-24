@@ -19,7 +19,21 @@ Django bugs fixed by Claude Code with and without MATM shared memory
 
 Start fill.yml until all 20 memory runs have a result and then test.yml until all 120 test runs have a result, because each start skips finished runs.
 
+Round 2 uses 40 harder bugs, keeps the bugs Haiku fixes 1 to 3 times out of 4, and tests 5 times per bug.
+
+    .venv/bin/python -m bench.pick screen
+    gh workflow run round2.yml -f stage=screen2
+    git pull
+    .venv/bin/python -m bench.table screen2
+    .venv/bin/python -m bench.pick lock
+    git add bench/round2 && git commit -m "Lock round 2 bugs" && git push
+    gh workflow run round2.yml -f stage=fill2
+    gh workflow run round2.yml -f stage=test2
+    git pull
+    .venv/bin/python -m bench.table test2
+    .venv/bin/python -m bench.report test2
+
 One run on this computer needs Docker and a signed in Claude Code 2.1.358.
 
     uv pip install --python .venv/bin/python -e ".[bench]"
-    .venv/bin/python -m bench.run haiku-10880-off-1
+    .venv/bin/python -m bench.run fill haiku-10880-off-1

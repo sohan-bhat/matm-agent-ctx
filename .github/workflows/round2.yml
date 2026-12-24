@@ -1,0 +1,31 @@
+name: round2
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Stage to start
+        type: choice
+        options:
+          - screen2
+          - fill2
+          - test2
+      match:
+        description: Text in the run names to start, such as haiku-13344. Empty starts every run left
+        default: ""
+
+concurrency: bench
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/bench.yml
+    with:
+      kind: ${{ inputs.stage }}
+      match: ${{ inputs.match }}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
