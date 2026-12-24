@@ -196,13 +196,14 @@ def test_table_counts_test_issues_only():
     assert [(s["memory"], s["fixed"], s["runs"], s["steps"]) for s in table.summary(rows)] == [("off", 1, 2, 6), ("on", 1, 1, 3)]
 
 
-def test_report_draws_few_and_many_runs(tmp_path):
+def test_report_draws_every_page(tmp_path, round2):
     report = pytest.importorskip("bench.report", exc_type=ImportError)
-    many = [row(name) for name in FILL + TEST]
-    for draw, rows in ((report.list_page, many[:3]), (report.grid_page, many)):
-        draw(rows, tmp_path / "page.pdf")
+    (round2 / "tasks.json").write_text(json.dumps({"memory": [{"issue": "django__django-1"}], "test": [{"issue": f"django__django-{n}"} for n in (2, 3)]}))
+    rows = lambda *names: [row(r, passed=k % 2, real_fix=1) for name in names for k, r in enumerate(plan.runs(name))]
+    pages = [(report.grid_page, rows("fill", "test"), 1), (report.grid_page, rows("fill2", "test2"), 2), (report.screen_page, rows("screen2"))]
+    for draw, data_rows, *round in pages:
+        draw(data_rows, tmp_path / "page.pdf", *round)
         assert (tmp_path / "page.pdf").read_bytes().startswith(b"%PDF")
-    assert report.used({"chunk": "haiku-10880-2"}) == "steps 6 to 10 of 10880"
 
 
 def test_workflows_start_by_hand_only():

@@ -4,9 +4,9 @@ from matplotlib import rcParams
 from matplotlib.figure import Figure
 from matplotlib.patches import Circle
 
-from . import data, plan
-from .config import AGENTS, CHUNK_STEPS
-from .table import summary
+from . import data, pick, plan
+from .config import AGENTS
+from .table import gaps, summary
 
 INK, SOFT, LINE, RING, FIXED = "#191919", "#666666", "#e7e7e7", "#b5b5b5", "#257de0"
 NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.6"}
@@ -29,55 +29,58 @@ class Page:
     def line(self, y, color=LINE):
         self.ax.plot([LEFT, RIGHT], [y, y], color=color, lw=0.8)
 
-    def chip(self, x, y, steps, passed):
-        self.ax.add_patch(Circle((x, y), 0.125, facecolor=FIXED if passed else "white", edgecolor=FIXED if passed else RING, lw=0.8))
-        self.text(x, y + 0.005, steps, "center", 7.5, "white" if passed else SOFT)
+    def chip(self, x, y, steps, passed, radius=0.125, size=7.5):
+        self.ax.add_patch(Circle((x, y), radius, facecolor=FIXED if passed else "white", edgecolor=FIXED if passed else RING, lw=0.8))
+        self.text(x, y + 0.005, steps, "center", size, "white" if passed else SOFT)
 
     def save(self, path):
         self.fig.savefig(path, metadata={"Title": self.title, "Creator": None, "Producer": None, "CreationDate": None})
 
 
-def used(row):
-    if not row["chunk"]:
-        return "none"
-    _, issue, part = row["chunk"].split("-")
-    return f"steps {(int(part) - 1) * CHUNK_STEPS + 1} to {int(part) * CHUNK_STEPS} of {issue}"
-
-
-def list_page(rows, path):
-    agents = [a for a in AGENTS if any(r["agent"] == a for r in rows)]
-    page = Page(" and ".join(NAMES[a] for a in agents) + " on Django bugs", 1.65 + ROW * len(rows))
-    columns = [
-        ("Bug", 0.6, "left", lambda r: plan.number(r["issue"])),
-        ("Memory", 1.45, "left", used),
-        ("Fixed", 3.65, "left", lambda r: "yes" if int(r["passed"]) else "no"),
-        ("Steps", 4.85, "right", lambda r: r["steps"]),
-        ("Minutes", 5.7, "right", lambda r: r["minutes"]),
-        ("Tokens", 6.7, "right", lambda r: f"{int(r['tokens']):,}"),
-        ("Cached tokens", 7.9, "right", lambda r: f"{int(r['cached']):,}"),
-    ]
-    if len(agents) > 1:
-        columns.append(("Agent", 2.75, "left", lambda r: NAMES[r["agent"]]))
-    y = 1.12
-    for name, x, align, _ in columns:
-        page.text(x, y, name, align, color=SOFT)
-    page.line(y + 0.18, INK)
-    for r in rows:
-        y += ROW
-        for _, x, align, show in columns:
-            page.text(x, y + 0.03, show(r), align)
-        page.line(y + 0.19)
+def screen_page(rows, path):
+    bugs, kept = data.bugs("screen", 2), pick.kept(rows)
+    page = Page("Haiku 5.5 on 40 hard Django bugs", 1.75 + 0.225 * len(bugs["screen"]))
+    legend(page)
+    y = 1.5
+    columns = (("Bug", LEFT, "left"), ("Title", 1.2, "left"), ("Fixed by public agents", 5.6, "center"), ("Tries", 6.75, "center"), ("Kept", RIGHT, "right"))
+    for name, x, align in columns:
+        page.text(x, y, name, align, 8, SOFT)
+    page.line(y + 0.13, INK)
+    for b in bugs["screen"]:
+        y += 0.225
+        keep = b["issue"] in kept
+        page.text(LEFT, y + 0.02, plan.number(b["issue"]), size=8, weight="bold" if keep else "normal")
+        page.text(1.2, y + 0.02, b["title"] if len(b["title"]) < 69 else b["title"][:66].rstrip() + "...", size=8, color=INK if keep else SOFT)
+        page.text(5.6, y + 0.02, f"{100 * b['public_fixes'] / bugs['public_agents']:.0f}%", "center", 8, INK if keep else SOFT)
+        tries = sorted((r for r in rows if r["issue"] == b["issue"]), key=lambda r: int(r["try"]))
+        for k, r in enumerate(tries):
+            page.chip(6.75 + 0.24 * (k - (len(tries) - 1) / 2), y + 0.02, r["steps"], int(r["passed"]), 0.095, 6)
+        page.text(RIGHT, y + 0.02, "yes" if keep else "", "right", 8, weight="bold")
+        page.line(y + 0.13)
     page.save(path)
 
 
-def grid_page(rows, path, round=1):
-    sides = [(a, m) for a in AGENTS for m in ("off", "on")]
-    center = {s: 2.95 + 1.4 * k + 0.15 * (k > 1) for k, s in enumerate(sides)}
-    page = Page("Django bugs fixed with and without shared memory", 11)
+def legend(page):
     page.chip(LEFT + 0.125, 1.04, 9, True)
     page.text(LEFT + 0.32, 1.04, "fixed in 9 steps", color=SOFT)
     page.chip(LEFT + 1.75, 1.04, 9, False)
     page.text(LEFT + 1.95, 1.04, "not fixed in 9 steps", color=SOFT)
+
+
+def points(x):
+    return f"{100 * x:+.0f}"
+
+
+def grid_page(rows, path, round=1):
+    sides = [(a, m) for a in AGENTS for m in ("off", "on")]
+    if round == 1:
+        title, height = "Django bugs fixed with and without shared memory", 11
+        center, gap = {s: 2.95 + 1.4 * k + 0.15 * (k > 1) for k, s in enumerate(sides)}, 0.36
+    else:
+        title, height = "Hard Django bugs fixed with and without shared memory", 5.6 + ROW * len(data.issues("test", round))
+        center, gap = {s: 2.72 + 1.45 * k + 0.1 * (k > 1) for k, s in enumerate(sides)}, 0.28
+    page = Page(title, height)
+    legend(page)
     y = 1.52
     for a in AGENTS:
         page.text((center[a, "off"] + center[a, "on"]) / 2, y, NAMES[a], "center", weight="bold")
@@ -88,14 +91,14 @@ def grid_page(rows, path, round=1):
     for part, label in (("test", "Test bugs"), ("memory", "Bugs that filled the memory")):
         page.text(LEFT, y, label, weight="bold")
         page.line(y + 0.18, INK)
-        for issue in data.issues(part, round):
+        for issue in data.issues(part, round) if part == "test" or round == 1 else ():
             y += ROW
             page.text(LEFT, y + 0.03, plan.number(issue))
             page.text(1.45, y + 0.03, " ".join(sorted({r["chunk"].split("-")[1] for r in rows if r["issue"] == issue and r["chunk"]})))
             for s in sides:
                 tries = sorted((r for r in rows if r["issue"] == issue and (r["agent"], r["memory"]) == s), key=lambda r: int(r["try"]))
                 for k, r in enumerate(tries):
-                    page.chip(center[s] + 0.36 * (k - (len(tries) - 1) / 2), y + 0.03, r["steps"], int(r["passed"]))
+                    page.chip(center[s] + gap * (k - (len(tries) - 1) / 2), y + 0.03, r["steps"], int(r["passed"]))
             page.line(y + 0.19)
         y += 0.06
         for name, show in (
@@ -109,10 +112,24 @@ def grid_page(rows, path, round=1):
             page.text(LEFT, y + 0.07, name, weight=weight)
             for t in summary(rows, part, round):
                 page.text(center[t["agent"], t["memory"]], y + 0.07, show(t), "center", weight=weight)
+        if part == "test" and round > 1:
+            y += 0.28
+            page.text(LEFT, y + 0.07, "Fixed with memory minus", weight="bold")
+            page.text(LEFT, y + 0.25, "without, average per bug", weight="bold")
+            for g in gaps(rows, round):
+                if g["column"] == "passed":
+                    x = (center[g["agent"], "off"] + center[g["agent"], "on"]) / 2
+                    page.text(x, y + 0.07, f"{points(g['gap'])} points", "center", weight="bold")
+                    page.text(x, y + 0.25, f"95% range {points(g['low'])} to {points(g['high'])}", "center")
+            y += 0.2
         y += 0.5
     page.save(path)
 
 
 if __name__ == "__main__":
     stage = plan.STAGES[sys.argv[1] if len(sys.argv) > 1 else "test"]
-    grid_page(plan.rows(stage.csv), sys.argv[2] if len(sys.argv) > 2 else stage.csv.with_suffix(".pdf"), stage.round)
+    path = sys.argv[2] if len(sys.argv) > 2 else stage.csv.with_suffix(".pdf")
+    if stage.part == "screen":
+        screen_page(plan.rows(stage.csv), path)
+    else:
+        grid_page(plan.rows(stage.csv), path, stage.round)
