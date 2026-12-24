@@ -36,3 +36,7 @@ def instance(issue):
 
 def tasks():
     return json.loads(TASKS.read_text())
+
+
+def issues(part):
+    return [x["issue"] for x in tasks()[part]]
