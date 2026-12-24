@@ -48,7 +48,7 @@ def left(kind, path=CSV):
     if todo:
         raise SystemExit(f"The memory needs {len(todo)} more fill runs. Run fill.yml again.")
     if not memory.load():
-        raise SystemExit("The memory is empty because no fill run passed. Run fill.yml again.")
+        raise SystemExit("No fill run passed, so the memory is empty and test.yml has nothing to compare. Read the fill transcripts first.")
     return [r for r in test() if r not in done]
 
 
