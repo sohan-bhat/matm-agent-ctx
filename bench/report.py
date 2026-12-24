@@ -70,7 +70,7 @@ def list_page(rows, path):
     page.save(path)
 
 
-def grid_page(rows, path):
+def grid_page(rows, path, round=1):
     sides = [(a, m) for a in AGENTS for m in ("off", "on")]
     center = {s: 2.95 + 1.4 * k + 0.15 * (k > 1) for k, s in enumerate(sides)}
     page = Page("Django bugs fixed with and without shared memory", 11)
@@ -88,7 +88,7 @@ def grid_page(rows, path):
     for part, label in (("test", "Test bugs"), ("memory", "Bugs that filled the memory")):
         page.text(LEFT, y, label, weight="bold")
         page.line(y + 0.18, INK)
-        for issue in data.issues(part):
+        for issue in data.issues(part, round):
             y += ROW
             page.text(LEFT, y + 0.03, plan.number(issue))
             page.text(1.45, y + 0.03, " ".join(sorted({r["chunk"].split("-")[1] for r in rows if r["issue"] == issue and r["chunk"]})))
@@ -107,12 +107,12 @@ def grid_page(rows, path):
             y += 0.24
             weight = "bold" if name == "Fixed" else "normal"
             page.text(LEFT, y + 0.07, name, weight=weight)
-            for t in summary(rows, part):
+            for t in summary(rows, part, round):
                 page.text(center[t["agent"], t["memory"]], y + 0.07, show(t), "center", weight=weight)
         y += 0.5
     page.save(path)
 
 
 if __name__ == "__main__":
-    table = plan.rows(*sys.argv[1:2])
-    (list_page if len(table) <= 20 else grid_page)(table, sys.argv[2] if len(sys.argv) > 2 else "results/bench.pdf")
+    stage = plan.STAGES[sys.argv[1] if len(sys.argv) > 1 else "test"]
+    grid_page(plan.rows(stage.csv), sys.argv[2] if len(sys.argv) > 2 else stage.csv.with_suffix(".pdf"), stage.round)

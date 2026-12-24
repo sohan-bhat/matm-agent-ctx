@@ -61,9 +61,10 @@ jobs:
           npm install -g "@anthropic-ai/claude-code@$(python -c 'from bench.config import CLAUDE_CODE; print(CLAUDE_CODE)')"
           pip install -q -e ".[bench]"
       - env:
+          KIND: ${{ inputs.kind }}
           RUN: ${{ matrix.run }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: python -m bench.run "$RUN" --out out
+        run: python -m bench.run "$KIND" "$RUN" --out out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.run }}
@@ -88,8 +89,8 @@ jobs:
       - env:
           KIND: ${{ inputs.kind }}
         run: |
-          python3 -m bench.collect out
-          python3 -m bench.table >> "$GITHUB_STEP_SUMMARY"
+          python3 -m bench.collect "$KIND" out
+          python3 -m bench.table "$KIND" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results bench

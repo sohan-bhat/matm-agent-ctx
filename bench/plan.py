@@ -2,12 +2,35 @@ import csv
 import json
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 from . import data, memory
-from .config import AGENTS, TRIES
+from .config import AGENTS
 
-CSV = Path(__file__).resolve().parent.parent / "results" / "bench.csv"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 COLUMNS = ["agent", "issue", "memory", "try", "passed", "steps", "tokens", "minutes", "chunk", "input", "cached", "output"]
+MATRIX = 256
+
+
+class Stage(NamedTuple):
+    round: int
+    part: str
+    csv: Path
+    memory: Path | None = None
+    agents: tuple = tuple(AGENTS)
+    sides: tuple = ("off",)
+    tries: int = 1
+
+
+ONE = (RESULTS / "bench.csv", data.FOLDERS[1] / "memory.jsonl")
+TWO = (RESULTS / "round2.csv", data.FOLDERS[2] / "memory.jsonl")
+STAGES = {
+    "fill": Stage(1, "memory", *ONE),
+    "test": Stage(1, "test", *ONE, sides=("off", "on"), tries=3),
+    "screen2": Stage(2, "screen", RESULTS / "round2-screen.csv", agents=("haiku",), tries=4),
+    "fill2": Stage(2, "memory", *TWO),
+    "test2": Stage(2, "test", *TWO, sides=("off", "on"), tries=5),
+}
 
 
 def number(issue):
@@ -18,40 +41,41 @@ def key(row):
     return f"{row['agent']}-{number(row['issue'])}-{row['memory']}-{row['try']}"
 
 
-def parse(run):
-    if run not in fill() + test():
-        raise SystemExit(f"Unknown run {run}. Use a name such as {test()[1]}.")
+def runs(stage):
+    s = STAGES[stage]
+    return [f"{a}-{number(i)}-{m}-{n}" for n in range(1, s.tries + 1) for i in data.issues(s.part, s.round) for a in s.agents for m in s.sides]
+
+
+def parse(stage, run):
+    if run not in runs(stage):
+        raise SystemExit(f"Unknown {stage} run {run}. Use a name such as {runs(stage)[0]}.")
     agent, num, mem, n = run.split("-")
     return agent, f"django__django-{num}", mem, int(n)
 
 
-def fill():
-    return [f"{a}-{number(i)}-off-1" for i in data.issues("memory") for a in AGENTS]
-
-
-def test():
-    return [f"{a}-{number(i)}-{m}-{n}" for n in range(1, TRIES + 1) for i in data.issues("test") for a in AGENTS for m in ("off", "on")]
-
-
-def rows(path=CSV):
+def rows(path):
     if not Path(path).exists():
         return []
     with open(path, newline="") as f:
         return list(csv.DictReader(f))
 
 
-def left(kind, path=CSV):
-    done = {key(r) for r in rows(path)}
-    todo = [r for r in fill() if r not in done]
-    if kind == "fill":
-        return todo
-    if todo:
-        raise SystemExit(f"The memory needs {len(todo)} more fill runs. Run fill.yml again.")
-    if not memory.load():
-        raise SystemExit("No fill run passed, so the memory is empty and test.yml has nothing to compare. Read the fill transcripts first.")
-    return [r for r in test() if r not in done]
+def left(stage):
+    s = STAGES[stage]
+    done = {key(r) for r in rows(s.csv)}
+    if s.part == "test":
+        fill = stage.replace("test", "fill")
+        todo = [r for r in runs(fill) if r not in done]
+        if todo:
+            raise SystemExit(f"The memory needs {len(todo)} more {fill} runs. Start {fill} again.")
+        if not memory.load(s.memory):
+            raise SystemExit(f"No {fill} run passed, so the memory is empty and {stage} has nothing to compare. Read the {fill} transcripts first.")
+    return [r for r in runs(stage) if r not in done]
+
+
+def start(stage, match=""):
+    return [r for r in left(stage) if match in r][:MATRIX]
 
 
 if __name__ == "__main__":
-    kind, match = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else ""
-    print(json.dumps([r for r in left(kind) if match in r]))
+    print(json.dumps(start(*sys.argv[1:])))

@@ -4,8 +4,6 @@ from pathlib import Path
 from .box import cut
 from .config import CHUNK_COMMAND_CHARS, CHUNK_OUTPUT_CHARS, CHUNK_STEPS, MEMORY
 
-FILE = Path(__file__).with_name("memory.jsonl")
-
 
 def split(agent, issue, text, steps):
     number = issue.rsplit("-", 1)[1]
@@ -23,7 +21,7 @@ def split(agent, issue, text, steps):
     return out
 
 
-def load(path=FILE):
+def load(path):
     return [json.loads(x) for x in Path(path).read_text().split("\n") if x] if Path(path).exists() else []
 
 
