@@ -1,0 +1,289 @@
+{
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "public_results": "SWE-bench/experiments 40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+  "public_agents": 77,
+  "candidates": 96,
+  "screen": [
+    {
+      "issue": "django__django-15252",
+      "created": "2021-12-28",
+      "title": "MigrationRecorder does not obey db_router allow_migrate rules",
+      "label": "15 min - 1 hour",
+      "public_fixes": 1
+    },
+    {
+      "issue": "django__django-13195",
+      "created": "2020-07-15",
+      "title": "HttpResponse.delete_cookie() should preserve cookie's samesite.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 2
+    },
+    {
+      "issue": "django__django-15098",
+      "created": "2021-11-17",
+      "title": "Internationalisation didn't support language locale containing both script and region.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 2
+    },
+    {
+      "issue": "django__django-14170",
+      "created": "2021-03-23",
+      "title": "Query optimization in YearLookup breaks filtering by \"__iso_year\"",
+      "label": "15 min - 1 hour",
+      "public_fixes": 3
+    },
+    {
+      "issue": "django__django-13344",
+      "created": "2020-08-24",
+      "title": "Coroutine passed to the first middleware's process_response() instead of HttpResponse.",
+      "label": "1-4 hours",
+      "public_fixes": 5
+    },
+    {
+      "issue": "django__django-16256",
+      "created": "2022-11-04",
+      "title": "acreate(), aget_or_create(), and aupdate_or_create() doesn't work as intended on related managers.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 5
+    },
+    {
+      "issue": "django__django-15973",
+      "created": "2022-08-19",
+      "title": "Defining the \"through\" model in a many-to-many field in another app causes \"AttributeError: 'str' object has no attribute '_meta'\" on migration",
+      "label": "15 min - 1 hour",
+      "public_fixes": 6
+    },
+    {
+      "issue": "django__django-15957",
+      "created": "2022-08-13",
+      "title": "Prefetch objects don't work with slices",
+      "label": "1-4 hours",
+      "public_fixes": 9
+    },
+    {
+      "issue": "django__django-14725",
+      "created": "2021-08-01",
+      "title": "Provide a way for model formsets to disallow new object creation",
+      "label": "15 min - 1 hour",
+      "public_fixes": 9
+    },
+    {
+      "issue": "django__django-15695",
+      "created": "2022-05-16",
+      "title": "RenameIndex() crashes when unnamed index is moving backward and forward.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 10
+    },
+    {
+      "issue": "django__django-12325",
+      "created": "2020-01-15",
+      "title": "pk setup for MTI to parent get confused by multiple OneToOne references.",
+      "label": "1-4 hours",
+      "public_fixes": 11
+    },
+    {
+      "issue": "django__django-15280",
+      "created": "2022-01-04",
+      "title": "Deferred fields incorrect when following prefetches back to the \"parent\" object",
+      "label": "15 min - 1 hour",
+      "public_fixes": 14
+    },
+    {
+      "issue": "django__django-15563",
+      "created": "2022-04-06",
+      "title": "Wrong behavior on queryset update when multiple inheritance",
+      "label": "15 min - 1 hour",
+      "public_fixes": 14
+    },
+    {
+      "issue": "django__django-12273",
+      "created": "2020-01-03",
+      "title": "Resetting primary key for a child model doesn't work.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 15
+    },
+    {
+      "issue": "django__django-15732",
+      "created": "2022-05-24",
+      "title": "Cannot drop unique_together constraint on a single field with its own unique=True constraint",
+      "label": "15 min - 1 hour",
+      "public_fixes": 15
+    },
+    {
+      "issue": "django__django-16950",
+      "created": "2023-06-06",
+      "title": "Django Admin with Inlines not using UUIDField default value",
+      "label": "15 min - 1 hour",
+      "public_fixes": 19
+    },
+    {
+      "issue": "django__django-14140",
+      "created": "2021-03-17",
+      "title": "Combining Q() objects with boolean expressions crashes.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 20
+    },
+    {
+      "issue": "django__django-15503",
+      "created": "2022-03-12",
+      "title": "has_key, has_keys, and has_any_keys JSONField() lookups don't handle numeric keys on SQLite, MySQL, and Oracle.",
+      "label": "1-4 hours",
+      "public_fixes": 22
+    },
+    {
+      "issue": "django__django-15554",
+      "created": "2022-03-29",
+      "title": "Using multiple FilteredRelation with different filters but for same relation is ignored.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 24
+    },
+    {
+      "issue": "django__django-16938",
+      "created": "2023-06-03",
+      "title": "Serialization of m2m relation fails with custom manager using select_related",
+      "label": "15 min - 1 hour",
+      "public_fixes": 26
+    },
+    {
+      "issue": "django__django-16454",
+      "created": "2023-01-15",
+      "title": "Management command subparsers don’t retain error formatting",
+      "label": "15 min - 1 hour",
+      "public_fixes": 26
+    },
+    {
+      "issue": "django__django-15916",
+      "created": "2022-08-04",
+      "title": "Allow ModelForm meta to specify formfield_callback.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 34
+    },
+    {
+      "issue": "django__django-16560",
+      "created": "2023-02-16",
+      "title": "Allow to customize the code attribute of ValidationError raised by BaseConstraint.validate",
+      "label": "1-4 hours",
+      "public_fixes": 35
+    },
+    {
+      "issue": "django__django-17084",
+      "created": "2023-07-17",
+      "title": "Cannot use aggregate over window functions since 4.2",
+      "label": "15 min - 1 hour",
+      "public_fixes": 42
+    },
+    {
+      "issue": "django__django-14631",
+      "created": "2021-07-13",
+      "title": "BaseForm's _clean_fields() and changed_data should access values via BoundField",
+      "label": "1-4 hours",
+      "public_fixes": 44
+    },
+    {
+      "issue": "django__django-13925",
+      "created": "2021-01-21",
+      "title": "models.W042 is raised on inherited manually specified primary key.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 44
+    },
+    {
+      "issue": "django__django-16315",
+      "created": "2022-11-22",
+      "title": "QuerySet.bulk_create() crashes on mixed case columns in unique_fields/update_fields.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 45
+    },
+    {
+      "issue": "django__django-14351",
+      "created": "2021-05-05",
+      "title": "Q object __or__ appears to get all dunder related's default columns and queryset raises ProgrammingError.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 45
+    },
+    {
+      "issue": "django__django-12965",
+      "created": "2020-05-24",
+      "title": "Model.objects.all().delete() subquery usage performance regression",
+      "label": "15 min - 1 hour",
+      "public_fixes": 48
+    },
+    {
+      "issue": "django__django-13568",
+      "created": "2020-10-19",
+      "title": "Skip auth.E003 system check for USERNAME_FIELD with total UniqueConstraints.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 49
+    },
+    {
+      "issue": "django__django-16877",
+      "created": "2023-05-19",
+      "title": "New template filter `escapeseq`",
+      "label": "15 min - 1 hour",
+      "public_fixes": 49
+    },
+    {
+      "issue": "django__django-13128",
+      "created": "2020-06-30",
+      "title": "make temporal subtraction work without ExpressionWrapper",
+      "label": "1-4 hours",
+      "public_fixes": 52
+    },
+    {
+      "issue": "django__django-15375",
+      "created": "2022-01-28",
+      "title": "aggregate() with 'default' after annotate() crashes.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 53
+    },
+    {
+      "issue": "django__django-13346",
+      "created": "2020-08-25",
+      "title": "On MySQL, Oracle, and SQLite, __in lookup doesn't work on key transforms.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 53
+    },
+    {
+      "issue": "django__django-15268",
+      "created": "2022-01-01",
+      "title": "Optimize multiple AlterFooTogether operations into one",
+      "label": "1-4 hours",
+      "public_fixes": 53
+    },
+    {
+      "issue": "django__django-15022",
+      "created": "2021-10-24",
+      "title": "Unnecessary joins in admin changelist query",
+      "label": "15 min - 1 hour",
+      "public_fixes": 53
+    },
+    {
+      "issue": "django__django-12754",
+      "created": "2020-04-19",
+      "title": "FieldError when migrating field to new model subclass.",
+      "label": "15 min - 1 hour",
+      "public_fixes": 54
+    },
+    {
+      "issue": "django__django-14771",
+      "created": "2021-08-15",
+      "title": "Auto-reloader should pass -X options (for cpython implementation)",
+      "label": "15 min - 1 hour",
+      "public_fixes": 55
+    },
+    {
+      "issue": "django__django-15161",
+      "created": "2021-12-06",
+      "title": "Use simplified paths for deconstruct of expressions",
+      "label": "15 min - 1 hour",
+      "public_fixes": 55
+    },
+    {
+      "issue": "django__django-15128",
+      "created": "2021-11-25",
+      "title": "Query.change_aliases raises an AssertionError",
+      "label": "1-4 hours",
+      "public_fixes": 55
+    }
+  ]
+}
