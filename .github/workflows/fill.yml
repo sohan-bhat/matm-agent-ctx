@@ -1,0 +1,24 @@
+name: fill
+
+on:
+  workflow_dispatch:
+    inputs:
+      match:
+        description: Text in the run names to start, such as haiku-10880. Empty starts every run left
+        default: ""
+
+concurrency: bench
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/bench.yml
+    with:
+      kind: fill
+      match: ${{ inputs.match }}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
