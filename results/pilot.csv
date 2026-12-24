@@ -1,0 +1,4 @@
+agent,issue,memory,try,passed,steps,tokens,minutes,chunk,input,cached,output
+haiku,django__django-10880,off,1,1,6,22619,0.3,,5172,15649,1798
+haiku,django__django-13112,off,1,1,14,240850,1.7,,24993,201315,14542
+haiku,django__django-13112,on,1,1,12,148078,1.0,haiku-10880-1,12436,129599,6043
