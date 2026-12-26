@@ -10,7 +10,7 @@
     "same_issue": 7,
     "read": 206,
     "helpful": 86,
-    "screen": 73
+    "screen": 77
   },
   "rules": [
     "The test holds the first 10 pairs in this order that Haiku fixes 1 to 3 times out of 5 and that have a memory",
@@ -1111,6 +1111,22 @@
       "why": "The older fix shows each place that needs a new common option"
     },
     {
+      "issue": "django__django-13192",
+      "created": "2020-07-15",
+      "title": "Emails name over 75 characters are incompatible with the latest versions of python.",
+      "older": "django__django-11417",
+      "older_title": "Update mail backend to use modern standard library parsing approach.",
+      "functions": [
+        "django/core/mail/message.py sanitize_address"
+      ],
+      "strength": "weak",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "# email.utils.formataddr() naively encodes the name as ascii (see #25986).",
+      "newer_fix": "return formataddr((nm, parsed_address.addr_spec))",
+      "why": "The older fix names formataddr as the other way to join the name and the address"
+    },
+    {
       "issue": "django__django-13915",
       "created": "2021-01-19",
       "title": "Drop support for Python 3.6 & 3.7.",
@@ -1125,6 +1141,23 @@
       "older_fix": "return [str(exe_entrypoint), *sys.argv[1:]]",
       "newer_fix": "return [exe_entrypoint, *sys.argv[1:]]",
       "why": "The older fix added the str() calls that the newer fix removes"
+    },
+    {
+      "issue": "django__django-14480",
+      "created": "2021-06-02",
+      "title": "Add logical XOR support to Q() and QuerySet().",
+      "older": "django__django-8119",
+      "older_title": "Allow expressions in .filter() calls",
+      "functions": [
+        "django/db/models/expressions.py Combinable.__and__",
+        "django/db/models/expressions.py Combinable.__or__"
+      ],
+      "strength": "weak",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "if getattr(self, 'conditional', False) and getattr(other, 'conditional', False):",
+      "newer_fix": "return Q(self) ^ Q(other)",
+      "why": "The older fix adds a check to & and |, and the newer fix needs the same check for ^"
     },
     {
       "issue": "django__django-14580",
@@ -1159,6 +1192,22 @@
       "why": "The older fix shows the step that marks a key as secret"
     },
     {
+      "issue": "django__django-15421",
+      "created": "2022-02-13",
+      "title": "Allow parallel test runner to work with Windows/macOS `spawn` process start method.",
+      "older": "django__django-11422",
+      "older_title": "Autoreloader with StatReloader doesn't track changes in manage.py.",
+      "functions": [
+        "django/utils/autoreload.py iter_modules_and_files"
+      ],
+      "strength": "weak",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "if module.__name__ == '__main__':",
+      "newer_fix": "if module.__name__ in (\"__main__\", \"__mp_main__\"):",
+      "why": "The older fix handles __main__ as a special module, and the newer fix adds __mp_main__ in the same line"
+    },
+    {
       "issue": "django__django-15503",
       "created": "2022-03-12",
       "title": "has_key, has_keys, and has_any_keys JSONField() lookups don't handle numeric keys on SQLite, MySQL, and Oracle.",
@@ -1174,6 +1223,24 @@
       "older_fix": "return HasKey(self.lhs.lhs, self.lhs.key_name).as_sql(",
       "newer_fix": "return HasKeyOrArrayIndex(self.lhs.lhs, self.lhs.key_name).as_sql(",
       "why": "The older fix shows that the isnull lookup uses HasKey, so a change of HasKey alone breaks isnull"
+    },
+    {
+      "issue": "django__django-15969",
+      "created": "2022-08-18",
+      "title": "Performance issues with `on_delete=models.SET_NULL` on large tables",
+      "older": "django__django-11885",
+      "older_title": "Combine fast delete queries",
+      "functions": [
+        "django/db/models/deletion.py Collector.__init__",
+        "django/db/models/deletion.py Collector.add_field_update",
+        "django/db/models/deletion.py Collector.collect"
+      ],
+      "strength": "weak",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "self.fast_deletes.append(sub_objs)",
+      "newer_fix": "self.field_updates[field, value].append(objs)",
+      "why": "The older fix keeps deletes as querysets and merges the queries, and the newer fix does the same for updates"
     },
     {
       "issue": "django__django-15995",
