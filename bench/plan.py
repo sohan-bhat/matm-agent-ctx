@@ -32,7 +32,7 @@ STAGES = {
     "fill2": Stage(2, "memory", *TWO),
     "test2": Stage(2, "test", *TWO, sides=("off", "on"), tries=5),
     "screen3": Stage(3, "screen", RESULTS / "round3-screen.csv", agents=("haiku",), tries=5),
-    "fill3": Stage(3, "memory", RESULTS / "round3-memory.csv", tries=2),
+    "fill3": Stage(3, "memory", RESULTS / "round3-memory.csv", tries=4),
     "test3": Stage(3, "test", *THREE, agents=("haiku",), sides=("off", "word", "hand"), tries=5),
 }
 
@@ -82,7 +82,7 @@ def left(stage):
 
 
 def start(stage, match=""):
-    return [r for r in left(stage) if match in r][:MATRIX]
+    return [r for r in left(stage) if any(m in r for m in match.split() or [""])][:MATRIX]
 
 
 if __name__ == "__main__":

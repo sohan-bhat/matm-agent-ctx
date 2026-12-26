@@ -11,7 +11,7 @@ on:
           - fill3
           - test3
       match:
-        description: Text in the run names to start, such as haiku-13344. Empty starts every run left
+        description: Text in the run names to start, such as off-1 or haiku-11239 haiku-12184. Empty starts every run left
         default: ""
 
 concurrency: bench
