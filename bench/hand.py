@@ -94,28 +94,32 @@ def fill(rows):
 
 
 def choose(folder, p, bugs, skip):
-    row = bugs[p["older"]]
+    old, new = bugs[p["older"]], bugs[p["issue"]]
     for name in (f"{a}-{plan.number(p['older'])}-off-{n}" for a in plan.STAGES["fill3"].agents for n in range(1, plan.STAGES["fill3"].tries + 1)):
-        run = Path(folder) / name
-        if name in skip or not run.exists() or not json.loads((run / "row.json").read_text())["passed"]:
+        row = next(Path(folder).glob(f"**/{name}/row.json"), None)
+        if name in skip or row is None or not json.loads(row.read_text())["passed"]:
             continue
-        if pair.changed(row | {"patch": (run / "patch.diff").read_text()}) & set(p["functions"]):
-            return run
+        patch = (row.parent / "patch.diff").read_text()
+        if pair.changed(old | {"patch": patch}) & set(p["functions"]) and not pair.answer(new, old) & pair.added(patch):
+            return row.parent
     return None
 
 
 def lock(rows, folder, skip=()):
-    bugs, test, chunks = {r["instance_id"]: r for r in rows}, [], []
+    bugs, test, chunks, gone = {r["instance_id"]: r for r in rows}, [], [], []
     for p in screened():
         if len(test) == SIZE:
             break
+        if p["older"] in {t["issue"] for t in test} or p["issue"] in {t["older"] for t in test}:
+            continue
         run = choose(folder, p, bugs, skip)
-        if run is None or p["older"] in {t["issue"] for t in test} or p["issue"] in {t["older"] for t in test}:
+        if run is None:
+            gone.append(plan.number(p["older"]))
             continue
         test.append(p | {"run": run.name})
         chunks.append(build(run, p["older"], p["issue"], bugs[p["older"]]["problem_statement"]))
     if len(test) < SIZE:
-        raise SystemExit(f"Only {len(test)} pairs have a memory. Start more fill3 runs or add pairs to screen.json.")
+        raise SystemExit(f"Only {len(test)} pairs have a memory. Start more fill3 runs for {' '.join(dict.fromkeys(gone)) or 'more pairs'}.")
     return {"skipped": sorted(skip), "test": sorted(test, key=lambda t: bugs[t["issue"]]["created_at"])}, chunks
 
 
