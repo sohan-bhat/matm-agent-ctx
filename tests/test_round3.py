@@ -89,6 +89,7 @@ def test_word_memory_is_older_and_holds_no_answer():
     chunks.append(chunks[0] | {"id": "6", "steps": [{"command": 'env["PGSSLMODE"] =  str(mode)', "output": ""}]})
     dates = {f"django__django-{n}": f"202{n}-01-01" for n in (1, 2, 4, 5)} | {"django__django-3": "2029-01-01"}
     assert [c["id"] for c in memory.usable(chunks, rows[3], rows, dates, ["django__django-2"])] == ["1"]
+    assert memory.usable(chunks, rows[3], rows, dates, ["django__django-2"], ["haiku-1-off-1", "1"]) == []
 
 
 def test_rounds_1_and_2_keep_the_same_data():
@@ -148,6 +149,39 @@ def test_start_takes_more_than_one_text(round3):
     assert plan.start("screen3", "off-1 django") == ["haiku-5-off-1"]
     assert plan.start("screen3", "5-off-2 5-off-4") == ["haiku-5-off-2", "haiku-5-off-4"]
     assert len(plan.start("screen3")) == 5
+
+
+def test_every_stage_saves_a_run(round3, tmp_path, monkeypatch):
+    row = bug(4, PATCH, "2024-01-01") | {"problem_statement": "New", "image": "image"}
+    result = {"type": "result", "subtype": "success", "is_error": False, "duration_ms": 60000, "result": "Done",
+              "modelUsage": {run.AGENTS["haiku"]: {"inputTokens": 1, "cacheCreationInputTokens": 2, "cacheReadInputTokens": 3, "outputTokens": 4}}}
+    (round3 / "fill.json").write_text(json.dumps({"memory": [{"issue": "django__django-4"}]}))
+    (round3 / "tasks.json").write_text(json.dumps({"skipped": [], "test": [{"issue": "django__django-4", "older": "django__django-1"}]}))
+    monkeypatch.setattr(data, "instance", lambda issue, round: row)
+    monkeypatch.setattr(run, "start", lambda image, name: "base")
+    monkeypatch.setattr(run, "docker", lambda *a, **k: "image@sha256")
+    monkeypatch.setattr(run, "patch_of", lambda name, base: PATCH)
+    monkeypatch.setattr(run, "claude", lambda *a: [result])
+    monkeypatch.setattr(run, "check", lambda events, agent: result)
+    monkeypatch.setattr(run, "grade", lambda row, patch, tmp, name: (True, "OK"))
+    for stage in ("screen3", "fill3", "test3"):
+        record = run.run(stage, "haiku-4-off-1", tmp_path / stage)
+        assert record["passed"] == 1 and record["memory"] == "off" and record["tokens"] == 10
+        assert ("real_fix" in record) == (stage == "screen3")
+        assert sorted(f.name for f in (tmp_path / stage / "haiku-4-off-1").iterdir()) == ["patch.diff", "prompt.txt", "row.json", "tests.txt", "transcript.json"]
+
+
+def test_word_memory_leaves_out_skipped_chunks(round3, monkeypatch):
+    rows = [bug(n, PATCH, f"202{n}-01-01") | {"problem_statement": "Use PGPASSWORD"} for n in (1, 2, 4)]
+    chunks = [{"id": f"haiku-{n}-1", "agent": "haiku", "issue": f"django__django-{n}", "text": "Use PGPASSWORD", "first": 1, "steps": []} for n in (1, 2)]
+    (round3 / "round2.jsonl").write_text(memory.dump(chunks))
+    (round3 / "tasks.json").write_text(json.dumps({"skipped": ["haiku-1-1"], "test": [{"issue": "django__django-4", "older": "django__django-1"}]}))
+    monkeypatch.setitem(plan.STAGES, "test2", plan.STAGES["test2"]._replace(memory=round3 / "round2.jsonl"))
+    monkeypatch.setattr(data, "rows", lambda round=1: rows)
+    monkeypatch.setattr(data, "dates", lambda: {f"django__django-{n}": f"202{n}-01-01" for n in (1, 2, 4)})
+    issues = data.issues
+    monkeypatch.setattr(data, "issues", lambda part, round=1: ["django__django-1", "django__django-2"] if round == 2 else issues(part, round))
+    assert run.chunk_for("test3", rows[2], "word")["id"] == "haiku-2-1"
 
 
 def test_test3_needs_a_memory_for_every_bug(round3):
