@@ -43,7 +43,7 @@ Round 3 pairs each test bug with an older bug whose fix changed the same functio
     git add bench/round3 && git commit -m "Add the older bugs" && git push
     gh workflow run round3.yml -f stage=fill3 -f match=off-1
     gh run download RUN_ID --dir runs
-    .venv/bin/python -m bench.hand lock runs
+    .venv/bin/python -m bench.hand lock runs sonnet-10939-off-1
     git add bench/round3 && git commit -m "Lock round 3 pairs" && git push
     gh workflow run round3.yml -f stage=test3
     git pull
