@@ -194,3 +194,17 @@ def test_test3_needs_a_memory_for_every_bug(round3):
     assert len(plan.left("test3")) == 15
     chunk = run.chunk_for("test3", bug(4, PATCH, "2024-01-01") | {"problem_statement": "New"}, "hand")
     assert chunk["id"] == "haiku-1-for-4" and run.chunk_for("test3", bug(4, PATCH, "2024-01-01"), "off") is None
+
+
+def test_page_names_the_older_bug_of_each_memory(round3, tmp_path, monkeypatch):
+    report = pytest.importorskip("bench.report", exc_type=ImportError)
+    (round3 / "tasks.json").write_text(json.dumps({"test": [{"issue": f"django__django-{n}"} for n in (4, 5)]}))
+    chunks = {"off": "", "word": "haiku-12-1", "hand": "sonnet-34-for-4"}
+    rows = [{"agent": "haiku", "issue": f"django__django-{n}", "memory": m, "try": k, "passed": k % 2, "steps": 3, "tokens": 9, "minutes": 1, "chunk": c}
+            for n in (4, 5) for m, c in chunks.items() for k in range(1, 6)]
+    drawn = []
+    monkeypatch.setattr(report.Page, "text", lambda page, x, y, s, *a, **k: drawn.append((x, s)))
+    report.grid_page(rows, tmp_path / "page.pdf", 3)
+    x = {s: x for x, s in drawn}
+    assert x["no memory"] < x["12"] < x["word-match memory"] < x["34"] < x["hand-picked memory"]
+    assert [s for _, s in drawn].count("older bug") == 2

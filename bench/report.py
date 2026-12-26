@@ -72,7 +72,7 @@ def points(x):
 
 
 def grid_page(rows, path, round=1):
-    sides = [(a, m) for a in AGENTS for m in ("off", "on")]
+    sides, source, label = [(a, m) for a in AGENTS for m in ("off", "on")], {"on": 1.45}, "memory from"
     if round == 1:
         title, height = "Django bugs fixed with and without shared memory", 11
         center, gap = {s: 2.95 + 1.4 * k + 0.15 * (k > 1) for k, s in enumerate(sides)}, 0.36
@@ -81,8 +81,8 @@ def grid_page(rows, path, round=1):
         center, gap = {s: 2.72 + 1.45 * k + 0.1 * (k > 1) for k, s in enumerate(sides)}, 0.28
     else:
         title, height = "Django bugs fixed with word-match and hand-picked memory", 4.0 + ROW * len(data.issues("test", round))
-        sides = [("haiku", m) for m in ("off", "word", "hand")]
-        center, gap = {s: 3.35 + 1.85 * k for k, s in enumerate(sides)}, 0.3
+        sides, source, label = [("haiku", m) for m in ("off", "word", "hand")], {"word": 3.2, "hand": 5.6}, "older bug"
+        center, gap = dict(zip(sides, (2.2, 4.7, 7.1))), 0.3
     page = Page(title, height)
     legend(page)
     y = 1.52
@@ -92,7 +92,8 @@ def grid_page(rows, path, round=1):
     y += 0.25
     for s in sides:
         page.text(center[s], y, SIDES[s[1]], "center", color=SOFT)
-    page.text(1.45, y, "memory from", color=SOFT)
+    for x in source.values():
+        page.text(x, y, label, color=SOFT)
     for part, label in (("test", "Test bugs"), ("memory", "Bugs that filled the memory"))[:2 if round < 3 else 1]:
         page.text(LEFT, y, label, weight="bold")
         page.line(y + 0.18, INK)
@@ -100,7 +101,8 @@ def grid_page(rows, path, round=1):
             y += ROW
             page.text(LEFT, y + 0.03, plan.number(issue))
             chunks = {r["memory"]: r["chunk"].split("-")[1] for r in rows if r["issue"] == issue and r["chunk"]}
-            page.text(1.45, y + 0.03, " ".join(chunks[m] for m in SIDES if m in chunks))
+            for m, x in source.items():
+                page.text(x, y + 0.03, chunks.get(m, ""))
             for s in sides:
                 tries = sorted((r for r in rows if r["issue"] == issue and (r["agent"], r["memory"]) == s), key=lambda r: int(r["try"]))
                 for k, r in enumerate(tries):
