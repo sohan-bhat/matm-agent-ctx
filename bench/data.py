@@ -40,6 +40,10 @@ def instance(issue, round=1):
     return next(r for r in rows(round) if r["instance_id"] == issue)
 
 
+def dates():
+    return json.loads((FOLDERS[3] / "dates.json").read_text())
+
+
 def bugs(part, round=1):
     path = FOLDERS[round] / FILES.get((round, part), "tasks.json")
     if not path.exists():
