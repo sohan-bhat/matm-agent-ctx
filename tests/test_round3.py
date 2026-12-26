@@ -74,6 +74,8 @@ def test_status_drops_later_code_and_one_issue_text():
     dates = {"django__django-1": "2021-01-01", "django__django-2": "2022-01-01"}
     assert pair.status(new, old, dates) == "stays"
     assert pair.status(new, old | {"problem_statement": "Title 2"}, dates) == "same issue text"
+    whole = {"problem_statement": "Title 2\n" + old["problem_statement"].replace("\n", "  ")}
+    assert pair.status(new | whole, old, dates) == "same issue text"
     assert pair.status(new, old, dates | {"django__django-1": "2023-01-01"}) == "older bug has later code"
 
 

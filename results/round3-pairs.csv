@@ -159,7 +159,7 @@ django__django-13297,django__django-11669,stays,django/views/generic/base.py _wr
 django__django-13301,django__django-11501,stays,django/contrib/auth/management/commands/createsuperuser.py Command.handle
 django__django-13325,django__django-11883,stays,django/core/cache/backends/memcached.py MemcachedCache.delete
 django__django-13341,django__django-11669,same issue text,django/views/generic/base.py TemplateView.get | django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning
-django__django-13341,django__django-13297,stays,django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning
+django__django-13341,django__django-13297,same issue text,django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning
 django__django-13344,django__django-11823,stays,django/middleware/cache.py CacheMiddleware.__init__ | django/middleware/cache.py UpdateCacheMiddleware.__init__
 django__django-13347,django__django-12700,stays,django/views/debug.py SafeExceptionReporterFilter.cleanse_setting
 django__django-13355,django__django-10939,stays,django/forms/widgets.py Media.__add__

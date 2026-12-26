@@ -122,7 +122,8 @@ def answer(new, old):
 def status(new, old, dates):
     if not before(old, new, dates):
         return "older bug has later code"
-    return "same issue text" if title(old) == title(new) else "stays"
+    a, b = (" ".join(r["problem_statement"].split()) for r in (new, old))
+    return "same issue text" if title(old) == title(new) or b in a or a in b else "stays"
 
 
 def pairs(rows):
