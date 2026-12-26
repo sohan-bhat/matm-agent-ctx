@@ -1,0 +1,750 @@
+newer,older,status,functions
+django__django-8326,django__django-7475,stays,django/core/management/commands/diffsettings.py Command.add_arguments | django/core/management/commands/diffsettings.py Command.handle
+django__django-9703,django__django-5158,stays,django/core/management/__init__.py ManagementUtility.fetch_command
+django__django-10213,django__django-9871,stays,django/core/management/base.py BaseCommand.create_parser
+django__django-10316,django__django-7475,stays,django/core/management/commands/diffsettings.py Command.handle
+django__django-10316,django__django-8326,stays,django/core/management/commands/diffsettings.py Command.handle
+django__django-10390,django__django-10301,stays,django/db/models/functions/datetime.py TruncBase.convert_value
+django__django-10989,django__django-10426,stays,django/core/management/commands/showmigrations.py Command.show_plan
+django__django-10989,django__django-10904,stays,django/core/management/commands/runserver.py Command.inner_run
+django__django-11019,django__django-10939,stays,django/forms/widgets.py Media._css | django/forms/widgets.py Media._js
+django__django-11039,django__django-10087,stays,django/core/management/commands/sqlmigrate.py Command.handle
+django__django-11138,django__django-10301,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-11138,django__django-10910,older bug has later code,django/db/backends/mysql/operations.py DatabaseOperations._convert_field_to_tz | django/db/backends/oracle/operations.py DatabaseOperations._convert_field_to_tz | django/db/backends/sqlite3/base.py _sqlite_datetime_parse
+django__django-11166,django__django-11057,stays,django/contrib/admin/checks.py check_dependencies
+django__django-11185,django__django-11087,stays,django/db/models/deletion.py Collector.collect
+django__django-11239,django__django-10973,stays,django/db/backends/postgresql/client.py DatabaseClient.runshell_db
+django__django-11265,django__django-11062,stays,django/db/models/sql/query.py Query.split_exclude
+django__django-11281,django__django-10531,stays,django/contrib/admin/models.py LogEntry.get_change_message
+django__django-11292,django__django-9871,stays,django/core/management/base.py BaseCommand.create_parser
+django__django-11292,django__django-10213,stays,django/core/management/base.py BaseCommand.create_parser | django/core/management/base.py BaseCommand.execute
+django__django-11298,django__django-11205,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-11396,django__django-10554,older bug has later code,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-11400,django__django-10606,older bug has later code,django/db/models/fields/reverse_related.py ForeignObjectRel.get_choices
+django__django-11405,django__django-10554,older bug has later code,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-11405,django__django-11396,older bug has later code,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-11527,django__django-10087,stays,django/core/management/commands/sqlmigrate.py Command.handle
+django__django-11527,django__django-11039,stays,django/core/management/commands/sqlmigrate.py Command.handle
+django__django-11532,django__django-11276,stays,django/utils/html.py urlize
+django__django-11532,django__django-11417,stays,django/core/mail/message.py sanitize_address
+django__django-11559,django__django-11555,same issue text,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-11583,django__django-11422,stays,django/utils/autoreload.py iter_modules_and_files
+django__django-11605,django__django-8119,older bug has later code,django/db/models/sql/query.py Query.build_filter
+django__django-11618,django__django-10904,stays,django/contrib/staticfiles/storage.py ManifestFilesMixin.read_manifest
+django__django-11620,django__django-11170,stays,django/views/debug.py technical_404_response
+django__django-11622,django__django-10680,older bug has later code,django/db/models/fields/__init__.py AutoField.get_prep_value
+django__django-11630,django__django-11278,stays,django/core/checks/model_checks.py check_all_models
+django__django-11638,django__django-11374,stays,django/utils/http.py urlencode
+django__django-11692,django__django-11490,stays,django/db/models/sql/compiler.py SQLCompiler.get_combinator_sql
+django__django-11734,django__django-10680,stays,django/db/models/fields/__init__.py AutoFieldMixin.get_prep_value
+django__django-11734,django__django-11062,stays,django/db/models/sql/query.py Query.split_exclude
+django__django-11734,django__django-11265,stays,django/db/models/sql/query.py Query.split_exclude
+django__django-11749,django__django-11517,stays,django/core/management/__init__.py call_command
+django__django-11820,django__django-10287,stays,django/db/models/base.py Model._check_ordering
+django__django-11885,django__django-11087,stays,django/db/models/deletion.py Collector.can_fast_delete | django/db/models/deletion.py Collector.collect
+django__django-11885,django__django-11185,stays,django/db/models/deletion.py Collector.collect
+django__django-11903,django__django-5158,stays,django/core/management/__init__.py ManagementUtility.fetch_command
+django__django-11903,django__django-9703,stays,django/core/management/__init__.py ManagementUtility.fetch_command
+django__django-11910,django__django-11740,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_altered_fields
+django__django-11916,django__django-11205,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-11916,django__django-11298,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-11991,django__django-11539,stays,django/db/models/base.py Model._check_indexes | django/db/models/indexes.py Index.__init__
+django__django-11991,django__django-11808,stays,django/db/models/constraints.py UniqueConstraint.__eq__
+django__django-12062,django__django-10989,stays,django/db/backends/base/creation.py BaseDatabaseCreation.create_test_db
+django__django-12091,django__django-11155,stays,django/views/i18n.py set_language
+django__django-12091,django__django-11754,stays,django/views/debug.py technical_500_response
+django__django-12153,django__django-11283,stays,django/contrib/auth/migrations/0011_update_proxy_permissions.py update_proxy_model_permissions
+django__django-12161,django__django-11205,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-12161,django__django-11298,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-12161,django__django-11916,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-12184,django__django-11477,stays,django/urls/resolvers.py RegexPattern.match
+django__django-12185,django__django-8119,stays,django/db/models/sql/query.py Query.build_filter
+django__django-12185,django__django-11299,stays,django/db/models/sql/query.py Query._add_q
+django__django-12185,django__django-11605,stays,django/db/models/sql/query.py Query.build_filter | django/db/models/sql/query.py Query.check_filterable
+django__django-12187,django__django-10904,stays,django/contrib/staticfiles/storage.py ManifestFilesMixin.read_manifest
+django__django-12187,django__django-11618,stays,django/contrib/staticfiles/storage.py ManifestFilesMixin.read_manifest
+django__django-12198,django__django-11030,stays,django/db/models/sql/query.py Query.set_group_by
+django__django-12209,django__django-11680,stays,django/db/models/base.py Model._save_table
+django__django-12231,django__django-11205,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-12231,django__django-11298,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-12231,django__django-11916,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-12231,django__django-12161,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-12284,django__django-11999,stays,django/db/models/fields/__init__.py Field.contribute_to_class
+django__django-12286,django__django-11244,stays,django/core/checks/translation.py check_language_settings_consistent
+django__django-12306,django__django-11742,stays,django/db/models/fields/__init__.py Field._check_choices
+django__django-12325,django__django-11085,stays,django/db/models/base.py ModelBase.__new__
+django__django-12394,django__django-11087,stays,django/db/models/deletion.py Collector.collect
+django__django-12394,django__django-11185,stays,django/db/models/deletion.py Collector.collect
+django__django-12394,django__django-11885,stays,django/db/models/deletion.py Collector.collect
+django__django-12396,django__django-11991,older bug has later code,django/db/models/base.py Model._check_constraints
+django__django-12431,django__django-11592,stays,django/core/handlers/wsgi.py WSGIHandler.__call__
+django__django-12470,django__django-11555,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-12470,django__django-11559,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-12486,django__django-11206,stays,django/utils/numberformat.py format
+django__django-12496,django__django-11680,stays,django/db/models/base.py Model._save_table
+django__django-12496,django__django-12209,stays,django/db/models/base.py Model._save_table
+django__django-12497,django__django-11298,stays,django/db/models/fields/related.py ManyToManyField._check_relationship_model
+django__django-12508,django__django-10973,stays,django/db/backends/postgresql/client.py DatabaseClient.runshell_db
+django__django-12508,django__django-11239,stays,django/db/backends/postgresql/client.py DatabaseClient.runshell_db
+django__django-12518,django__django-10087,stays,django/core/management/commands/sqlmigrate.py Command.handle
+django__django-12518,django__django-11039,stays,django/core/management/commands/sqlmigrate.py Command.handle
+django__django-12518,django__django-11527,stays,django/core/management/commands/sqlmigrate.py Command.handle
+django__django-12519,django__django-11030,stays,django/db/models/expressions.py Subquery.get_group_by_cols
+django__django-12556,django__django-12553,older bug has later code,django/contrib/auth/hashers.py BasePasswordHasher.salt
+django__django-12589,django__django-11030,stays,django/db/models/sql/query.py Query.set_group_by
+django__django-12589,django__django-12198,stays,django/db/models/sql/query.py Query.set_group_by
+django__django-12630,django__django-12396,stays,django/core/management/commands/migrate.py Command.add_arguments | django/core/management/commands/migrate.py Command.handle
+django__django-12713,django__django-11281,stays,django/contrib/admin/options.py BaseModelAdmin.formfield_for_manytomany
+django__django-12747,django__django-11179,stays,django/db/models/deletion.py Collector.delete
+django__django-12748,django__django-12733,stays,django/db/backends/sqlite3/operations.py DatabaseOperations.sql_flush
+django__django-12771,django__django-12754,older bug has later code,django/db/migrations/autodetector.py MigrationAutodetector.generate_created_models
+django__django-12796,django__django-7530,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-12803,django__django-10904,stays,django/contrib/staticfiles/storage.py HashedFilesMixin.hashed_name
+django__django-12856,django__django-11991,older bug has later code,django/db/models/base.py Model._check_constraints
+django__django-12856,django__django-12396,stays,django/db/models/base.py Model._check_constraints
+django__django-12858,django__django-10287,stays,django/db/models/base.py Model._check_ordering
+django__django-12858,django__django-11820,stays,django/db/models/base.py Model._check_ordering
+django__django-12906,django__django-11057,stays,django/contrib/admin/checks.py check_dependencies
+django__django-12906,django__django-11166,stays,django/contrib/admin/checks.py check_dependencies
+django__django-12910,django__django-10213,stays,django/core/management/base.py BaseCommand.__init__ | django/core/management/base.py BaseCommand.execute
+django__django-12910,django__django-11292,stays,django/core/management/base.py BaseCommand.execute
+django__django-12910,django__django-12869,stays,django/contrib/staticfiles/management/commands/collectstatic.py Command.add_arguments | django/contrib/staticfiles/management/commands/collectstatic.py Command.handle
+django__django-12912,django__django-11062,stays,django/db/models/sql/query.py Query.rewrite_cols
+django__django-12928,django__django-11584,stays,django/utils/translation/reloader.py watch_for_translation_changes
+django__django-12936,django__django-11707,stays,django/db/models/expressions.py Subquery.__getstate__
+django__django-12951,django__django-8119,stays,django/db/models/expressions.py When.__init__
+django__django-12953,django__django-11991,stays,django/db/models/base.py Model._check_constraints
+django__django-12953,django__django-12396,stays,django/db/models/base.py Model._check_constraints
+django__django-12953,django__django-12856,stays,django/db/models/base.py Model._check_constraints
+django__django-12961,django__django-10554,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-12961,django__django-11396,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-12961,django__django-11405,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-12973,django__django-11057,stays,django/contrib/admin/checks.py check_dependencies
+django__django-12973,django__django-11166,stays,django/contrib/admin/checks.py check_dependencies
+django__django-12973,django__django-12906,stays,django/contrib/admin/checks.py check_dependencies
+django__django-12983,django__django-12237,stays,django/utils/text.py slugify
+django__django-13028,django__django-11605,stays,django/db/models/sql/query.py Query.check_filterable
+django__django-13028,django__django-12185,stays,django/db/models/sql/query.py Query.check_filterable
+django__django-13032,django__django-7530,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-13032,django__django-12796,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-13033,django__django-11555,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-13033,django__django-11559,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-13033,django__django-12470,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-13066,django__django-12553,older bug has later code,django/contrib/auth/hashers.py Argon2PasswordHasher.must_update
+django__django-13097,django__django-12830,stays,django/forms/formsets.py formset_factory | django/forms/models.py inlineformset_factory | django/forms/models.py modelformset_factory
+django__django-13112,django__django-12313,stays,django/db/models/fields/related.py ForeignObject.deconstruct
+django__django-13115,django__django-11991,stays,django/db/models/constraints.py UniqueConstraint.__init__
+django__django-13118,django__django-8119,stays,django/db/models/sql/query.py Query.build_filter
+django__django-13118,django__django-11605,stays,django/db/models/sql/query.py Query.build_filter
+django__django-13118,django__django-12185,stays,django/db/models/sql/query.py Query.build_filter
+django__django-13121,django__django-11359,older bug has later code,django/db/models/expressions.py Combinable._combine
+django__django-13128,django__django-13121,stays,django/db/models/expressions.py CombinedExpression.as_sql
+django__django-13158,django__django-11810,stays,django/db/models/sql/query.py Query.clone
+django__django-13165,django__django-13012,stays,django/db/models/expressions.py ExpressionWrapper.get_group_by_cols
+django__django-13192,django__django-11417,stays,django/core/mail/message.py sanitize_address
+django__django-13192,django__django-11532,stays,django/core/mail/message.py sanitize_address
+django__django-13199,django__django-13195,older bug has later code,django/contrib/messages/storage/cookie.py CookieStorage._update_cookie | django/contrib/sessions/middleware.py SessionMiddleware.process_response | django/http/response.py HttpResponseBase.delete_cookie
+django__django-13212,django__django-11532,stays,django/core/validators.py EmailValidator.__call__ | django/core/validators.py URLValidator.__call__
+django__django-13218,django__django-11141,same issue text,django/db/migrations/loader.py MigrationLoader.load_disk
+django__django-13230,django__django-11194,stays,django/contrib/syndication/views.py Feed.get_feed
+django__django-13237,django__django-13236,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._field_should_be_altered
+django__django-13250,django__django-10301,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-13250,django__django-11138,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-13251,django__django-11591,stays,django/db/models/query.py QuerySet.exclude | django/db/models/query.py QuerySet.filter
+django__django-13251,django__django-11916,stays,django/db/models/query.py QuerySet._filter_or_exclude | django/db/models/query.py QuerySet._filter_or_exclude_inplace | django/db/models/query.py QuerySet.complex_filter | django/db/models/query.py QuerySet.query
+django__django-13265,django__django-12754,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_created_models
+django__django-13265,django__django-12771,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_created_models
+django__django-13295,django__django-11383,stays,django/db/models/base.py Model.save
+django__django-13297,django__django-11669,stays,django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning
+django__django-13301,django__django-11501,stays,django/contrib/auth/management/commands/createsuperuser.py Command.handle
+django__django-13325,django__django-11883,stays,django/core/cache/backends/memcached.py MemcachedCache.delete
+django__django-13341,django__django-11669,same issue text,django/views/generic/base.py TemplateView.get | django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning
+django__django-13341,django__django-13297,stays,django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning
+django__django-13344,django__django-11823,stays,django/middleware/cache.py CacheMiddleware.__init__ | django/middleware/cache.py UpdateCacheMiddleware.__init__
+django__django-13347,django__django-12700,stays,django/views/debug.py SafeExceptionReporterFilter.cleanse_setting
+django__django-13355,django__django-10939,stays,django/forms/widgets.py Media.__add__
+django__django-13386,django__django-11894,stays,django/http/response.py HttpResponseBase.set_cookie
+django__django-13406,django__django-11916,stays,django/db/models/query.py QuerySet.query
+django__django-13406,django__django-13251,stays,django/db/models/query.py QuerySet.query
+django__django-13426,django__django-10554,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-13426,django__django-11396,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-13426,django__django-11405,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-13426,django__django-12961,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-13448,django__django-10989,stays,django/db/backends/base/creation.py BaseDatabaseCreation.create_test_db
+django__django-13448,django__django-12062,stays,django/db/backends/base/creation.py BaseDatabaseCreation.create_test_db
+django__django-13466,django__django-11517,stays,django/core/management/__init__.py call_command
+django__django-13466,django__django-11749,stays,django/core/management/__init__.py call_command
+django__django-13490,django__django-11591,stays,django/db/models/query.py QuerySet.get
+django__django-13495,django__django-10301,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection | django/db/backends/sqlite3/base.py _sqlite_time_trunc
+django__django-13495,django__django-10910,stays,django/db/backends/mysql/operations.py DatabaseOperations._convert_field_to_tz | django/db/backends/oracle/operations.py DatabaseOperations._convert_field_to_tz | django/db/backends/postgresql/operations.py DatabaseOperations._convert_field_to_tz
+django__django-13495,django__django-11138,stays,django/db/backends/mysql/operations.py DatabaseOperations._convert_field_to_tz | django/db/backends/oracle/operations.py DatabaseOperations._convert_field_to_tz | django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection | django/db/backends/sqlite3/operations.py DatabaseOperations._convert_tznames_to_sql
+django__django-13495,django__django-13250,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-13512,django__django-12308,stays,django/contrib/admin/utils.py display_for_field
+django__django-13513,django__django-10730,stays,django/views/debug.py ExceptionReporter.get_traceback_frames
+django__django-13528,django__django-11997,stays,django/template/defaultfilters.py floatformat
+django__django-13530,django__django-13346,stays,django/db/models/fields/json.py KeyTransformIn.process_rhs
+django__django-13537,django__django-12508,stays,django/db/backends/mysql/client.py DatabaseClient.settings_to_cmd_args
+django__django-13560,django__django-11087,stays,django/db/models/deletion.py Collector.collect
+django__django-13560,django__django-11185,stays,django/db/models/deletion.py Collector.collect
+django__django-13560,django__django-11885,stays,django/db/models/deletion.py Collector.collect
+django__django-13560,django__django-12394,stays,django/db/models/deletion.py Collector.collect
+django__django-13568,django__django-12484,stays,django/contrib/auth/checks.py check_user_model
+django__django-13589,django__django-11383,stays,django/db/models/base.py Model.save
+django__django-13589,django__django-13295,stays,django/db/models/base.py Model.save
+django__django-13590,django__django-12050,stays,django/db/models/sql/query.py Query.resolve_lookup_value
+django__django-13606,django__django-11062,stays,django/db/models/sql/query.py Query.split_exclude
+django__django-13606,django__django-11265,stays,django/db/models/sql/query.py Query.split_exclude
+django__django-13606,django__django-11707,stays,django/db/models/expressions.py Subquery.__getstate__
+django__django-13606,django__django-11734,stays,django/db/models/sql/query.py Query.split_exclude
+django__django-13606,django__django-12936,stays,django/db/models/expressions.py Subquery.__getstate__ | django/db/models/expressions.py Subquery.__init__
+django__django-13607,django__django-13458,stays,django/forms/formsets.py BaseFormSet.full_clean
+django__django-13607,django__django-13578,stays,django/forms/formsets.py BaseFormSet.management_form
+django__django-13615,django__django-12503,stays,django/core/management/commands/makemessages.py Command.handle
+django__django-13620,django__django-11517,stays,django/core/management/__init__.py call_command
+django__django-13620,django__django-11749,stays,django/core/management/__init__.py call_command
+django__django-13620,django__django-13466,stays,django/core/management/__init__.py call_command
+django__django-13667,django__django-13300,stays,django/db/models/expressions.py Exists.__init__ | django/db/models/sql/query.py Query.exists | django/db/models/sql/query.py Query.has_results
+django__django-13689,django__django-13012,stays,django/db/models/expressions.py ExpressionWrapper.get_group_by_cols
+django__django-13689,django__django-13165,stays,django/db/models/expressions.py ExpressionWrapper.get_group_by_cols
+django__django-13693,django__django-13077,stays,django/utils/autoreload.py get_child_arguments
+django__django-13743,django__django-10904,stays,django/core/servers/basehttp.py is_broken_pipe_error
+django__django-13794,django__django-11399,stays,django/utils/functional.py lazy
+django__django-13797,django__django-12458,stays,django/core/management/commands/dumpdata.py Command.handle
+django__django-13809,django__django-10904,stays,django/core/management/commands/runserver.py Command.inner_run
+django__django-13809,django__django-10989,stays,django/core/management/commands/runserver.py Command.inner_run
+django__django-13820,django__django-11141,stays,django/db/migrations/loader.py MigrationLoader.load_disk
+django__django-13820,django__django-13218,stays,django/db/migrations/loader.py MigrationLoader.load_disk
+django__django-13824,django__django-11564,stays,django/conf/__init__.py LazySettings._add_script_prefix
+django__django-13837,django__django-13077,stays,django/utils/autoreload.py get_child_arguments
+django__django-13837,django__django-13693,stays,django/utils/autoreload.py get_child_arguments
+django__django-13841,django__django-10904,stays,django/contrib/auth/password_validation.py CommonPasswordValidator.__init__
+django__django-13841,django__django-11170,stays,django/views/debug.py default_urlconf | django/views/debug.py technical_404_response
+django__django-13841,django__django-11620,stays,django/views/debug.py technical_404_response
+django__django-13884,django__django-11155,stays,django/views/i18n.py set_language
+django__django-13884,django__django-12091,stays,django/views/i18n.py set_language
+django__django-13886,django__django-11539,stays,django/db/models/base.py Model._check_indexes
+django__django-13886,django__django-11991,stays,django/db/models/base.py Model._check_indexes
+django__django-13915,django__django-10301,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-13915,django__django-11138,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-13915,django__django-13077,stays,django/utils/autoreload.py get_child_arguments
+django__django-13915,django__django-13085,stays,django/core/management/commands/compilemessages.py Command.compile_messages
+django__django-13915,django__django-13250,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-13915,django__django-13495,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection
+django__django-13915,django__django-13693,stays,django/utils/autoreload.py get_child_arguments
+django__django-13915,django__django-13837,stays,django/utils/autoreload.py get_child_arguments
+django__django-13933,django__django-11003,stays,django/forms/models.py ModelChoiceField.to_python
+django__django-13952,django__django-12396,stays,django/core/management/commands/migrate.py Command.handle
+django__django-13952,django__django-12630,stays,django/core/management/commands/migrate.py Command.handle
+django__django-13964,django__django-13589,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-13992,django__django-12299,stays,django/db/models/query.py QuerySet.delete
+django__django-13995,django__django-12155,stays,django/contrib/admindocs/views.py ModelDetailView.get_context_data
+django__django-14017,django__django-14016,stays,django/db/models/query_utils.py Q._combine
+django__django-14019,django__django-11991,stays,django/db/models/constraints.py UniqueConstraint.__repr__ | django/db/models/indexes.py Index.__repr__
+django__django-14043,django__django-13808,stays,django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env
+django__django-14059,django__django-13267,stays,django/db/models/base.py Model.__init__
+django__django-14077,django__django-13530,stays,django/db/models/fields/json.py KeyTransformIn.resolve_expression_parameter
+django__django-14124,django__django-11170,stays,django/views/debug.py technical_404_response
+django__django-14124,django__django-11620,stays,django/views/debug.py technical_404_response
+django__django-14124,django__django-13841,older bug has later code,django/views/debug.py technical_404_response
+django__django-14149,django__django-13240,stays,django/conf/__init__.py Settings.__init__
+django__django-14151,django__django-10904,stays,django/middleware/csrf.py CsrfViewMiddleware.process_view
+django__django-14182,django__django-14011,older bug has later code,django/db/backends/sqlite3/features.py DatabaseFeatures.django_test_skips
+django__django-14238,django__django-10680,stays,django/db/models/fields/__init__.py AutoFieldMeta.__subclasscheck__
+django__django-14241,django__django-10554,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-14241,django__django-11396,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-14241,django__django-11405,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-14241,django__django-12961,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-14241,django__django-13426,stays,django/db/models/sql/compiler.py SQLCompiler.get_order_by
+django__django-14266,django__django-13800,stays,django/contrib/messages/storage/cookie.py CookieStorage._decode
+django__django-14267,django__django-14140,same issue text,django/db/models/query_utils.py Q.deconstruct
+django__django-14271,django__django-10989,stays,django/db/models/sql/query.py Query.combine
+django__django-14282,django__django-13240,stays,django/contrib/auth/tokens.py PasswordResetTokenGenerator.__init__
+django__django-14309,django__django-11707,stays,django/db/models/expressions.py Subquery.__getstate__
+django__django-14309,django__django-11808,stays,django/db/models/expressions.py BaseExpression.__eq__
+django__django-14309,django__django-12936,stays,django/db/models/expressions.py Subquery.__getstate__
+django__django-14309,django__django-13606,stays,django/db/models/expressions.py Subquery.__getstate__ | django/db/models/sql/query.py Query.identity
+django__django-14309,django__django-14016,stays,django/db/models/query_utils.py Q._combine
+django__django-14309,django__django-14017,stays,django/db/models/query_utils.py Q._combine
+django__django-14311,django__django-13077,stays,django/utils/autoreload.py get_child_arguments
+django__django-14311,django__django-13693,stays,django/utils/autoreload.py get_child_arguments
+django__django-14311,django__django-13837,stays,django/utils/autoreload.py get_child_arguments
+django__django-14311,django__django-13915,stays,django/utils/autoreload.py get_child_arguments
+django__django-14313,django__django-11983,stays,django/contrib/admin/views/main.py ChangeList.get_filters
+django__django-14315,django__django-12508,stays,django/db/backends/base/client.py BaseDatabaseClient.runshell
+django__django-14315,django__django-13808,stays,django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env
+django__django-14315,django__django-14043,stays,django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env
+django__django-14324,django__django-11356,stays,django/db/models/fields/related.py ForeignKey.__init__
+django__django-14336,django__django-11377,stays,django/db/models/sql/compiler.py SQLCompiler.as_sql
+django__django-14341,django__django-11883,stays,django/core/cache/backends/db.py DatabaseCache._base_delete_many
+django__django-14349,django__django-11532,stays,django/core/validators.py URLValidator.__call__
+django__django-14349,django__django-13212,stays,django/core/validators.py URLValidator.__call__
+django__django-14374,django__django-11848,stays,django/utils/http.py parse_http_date
+django__django-14374,django__django-11894,stays,django/http/response.py HttpResponseBase.set_cookie
+django__django-14374,django__django-13386,stays,django/http/response.py HttpResponseBase.set_cookie
+django__django-14374,django__django-13841,stays,django/utils/version.py get_git_changeset
+django__django-14382,django__django-11270,stays,django/core/management/templates.py TemplateCommand.handle
+django__django-14399,django__django-13240,stays,django/conf/__init__.py Settings.__init__
+django__django-14399,django__django-14149,stays,django/conf/__init__.py Settings.__init__
+django__django-14407,django__django-12928,stays,django/template/autoreload.py get_template_directories
+django__django-14430,django__django-11001,stays,django/db/models/sql/compiler.py SQLCompiler.__init__
+django__django-14430,django__django-11062,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-14430,django__django-11377,stays,django/db/models/sql/compiler.py SQLCompiler.as_sql
+django__django-14430,django__django-11490,stays,django/db/models/sql/compiler.py SQLCompiler.get_combinator_sql
+django__django-14430,django__django-11692,older bug has later code,django/db/models/sql/compiler.py SQLCompiler.get_combinator_sql
+django__django-14430,django__django-14336,stays,django/db/models/sql/compiler.py SQLCompiler.as_sql
+django__django-14434,django__django-11991,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._create_unique_sql
+django__django-14447,django__django-13089,stays,django/core/cache/backends/db.py DatabaseCache._cull
+django__django-14447,django__django-14374,stays,django/core/cache/backends/db.py DatabaseCache._base_set
+django__django-14463,django__django-11260,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-14463,django__django-12396,stays,django/db/models/base.py Model.check
+django__django-14463,django__django-13207,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field | django/db/backends/mysql/introspection.py DatabaseIntrospection.get_table_description | django/db/backends/oracle/introspection.py DatabaseIntrospection.get_table_description | django/db/backends/postgresql/introspection.py DatabaseIntrospection.get_table_description
+django__django-14463,django__django-13236,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._field_should_be_altered
+django__django-14463,django__django-13237,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._field_should_be_altered
+django__django-14463,django__django-13265,stays,django/db/migrations/autodetector.py MigrationAutodetector._detect_changes
+django__django-14471,django__django-10904,stays,django/middleware/csrf.py CsrfViewMiddleware.process_view
+django__django-14471,django__django-14151,stays,django/middleware/csrf.py CsrfViewMiddleware.process_view
+django__django-14480,django__django-8119,stays,django/db/models/expressions.py Combinable.__and__ | django/db/models/expressions.py Combinable.__or__
+django__django-14493,django__django-14053,stays,django/contrib/staticfiles/storage.py HashedFilesMixin.post_process
+django__django-14508,django__django-11999,stays,django/db/models/fields/__init__.py Field.contribute_to_class
+django__django-14508,django__django-12284,stays,django/db/models/fields/__init__.py Field.contribute_to_class
+django__django-14513,django__django-10997,stays,django/core/management/commands/showmigrations.py Command.show_list
+django__django-14539,django__django-11276,stays,django/utils/html.py urlize
+django__django-14539,django__django-11532,stays,django/utils/html.py urlize
+django__django-14580,django__django-12125,stays,django/db/migrations/serializer.py TypeSerializer.serialize
+django__django-14608,django__django-13458,stays,django/forms/formsets.py BaseFormSet.full_clean
+django__django-14608,django__django-13607,stays,django/forms/formsets.py BaseFormSet.full_clean
+django__django-14631,django__django-12441,stays,django/forms/forms.py BaseForm._html_output
+django__django-14645,django__django-13212,stays,django/forms/fields.py DecimalField.validate
+django__django-14672,django__django-13484,stays,django/db/models/fields/reverse_related.py ManyToManyRel.identity
+django__django-14681,django__django-14518,stays,django/middleware/csrf.py CsrfViewMiddleware._check_token
+django__django-14722,django__django-13265,stays,django/db/migrations/autodetector.py MigrationAutodetector._detect_changes
+django__django-14722,django__django-14463,older bug has later code,django/db/migrations/autodetector.py MigrationAutodetector._detect_changes
+django__django-14725,django__django-12830,stays,django/forms/models.py inlineformset_factory | django/forms/models.py modelformset_factory
+django__django-14725,django__django-13097,stays,django/forms/models.py inlineformset_factory | django/forms/models.py modelformset_factory
+django__django-14727,django__django-12396,stays,django/core/management/commands/migrate.py Command.handle
+django__django-14727,django__django-12630,stays,django/core/management/commands/migrate.py Command.handle
+django__django-14727,django__django-13952,stays,django/core/management/commands/migrate.py Command.handle
+django__django-14730,django__django-14463,older bug has later code,django/db/models/fields/related.py ManyToManyField._check_ignored_options
+django__django-14733,django__django-13097,stays,django/forms/formsets.py BaseFormSet.add_fields
+django__django-14751,django__django-7530,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-14751,django__django-12796,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-14751,django__django-13032,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-14751,django__django-13162,stays,django/core/management/commands/makemigrations.py Command.handle_merge
+django__django-14771,django__django-13077,stays,django/utils/autoreload.py get_child_arguments
+django__django-14771,django__django-13693,stays,django/utils/autoreload.py get_child_arguments
+django__django-14771,django__django-13837,stays,django/utils/autoreload.py get_child_arguments
+django__django-14771,django__django-13915,stays,django/utils/autoreload.py get_child_arguments
+django__django-14771,django__django-14311,stays,django/utils/autoreload.py get_child_arguments
+django__django-14779,django__django-12262,stays,django/template/library.py parse_bits
+django__django-14785,django__django-13023,stays,django/db/models/fields/__init__.py DecimalField.to_python
+django__django-14802,django__django-11883,stays,django/core/cache/backends/db.py DatabaseCache.delete | django/core/cache/backends/dummy.py DummyCache.delete | django/core/cache/backends/locmem.py LocMemCache.delete | django/core/cache/backends/memcached.py BaseMemcachedCache.delete | django/core/cache/backends/memcached.py MemcachedCache.delete
+django__django-14802,django__django-13325,stays,django/core/cache/backends/locmem.py LocMemCache.touch | django/core/cache/backends/memcached.py BaseMemcachedCache.delete_many | django/core/cache/backends/memcached.py BaseMemcachedCache.touch | django/core/cache/backends/memcached.py MemcachedCache.delete | django/core/cache/backends/memcached.py MemcachedCache.get | django/core/cache/backends/memcached.py PyLibMCCache.touch
+django__django-14802,django__django-14374,stays,django/core/cache/backends/db.py DatabaseCache.has_key
+django__django-14805,django__django-7530,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-14805,django__django-12796,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-14805,django__django-13032,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-14805,django__django-14751,older bug has later code,django/core/management/commands/makemigrations.py Command.handle
+django__django-14812,django__django-12225,stays,django/forms/models.py _get_foreign_key
+django__django-14832,django__django-11997,stays,django/template/defaultfilters.py floatformat
+django__django-14832,django__django-13528,stays,django/template/defaultfilters.py floatformat
+django__django-14855,django__django-12343,stays,django/contrib/admin/helpers.py AdminReadonlyField.get_admin_url
+django__django-14871,django__django-11695,stays,django/contrib/admin/widgets.py AutocompleteMixin.build_attrs
+django__django-14894,django__django-11062,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-14894,django__django-14026,stays,django/db/models/aggregates.py Aggregate.__init__
+django__django-14894,django__django-14430,stays,django/db/models/expressions.py Value.empty_aggregate_value | django/db/models/functions/comparison.py Coalesce.empty_aggregate_value | django/db/models/sql/query.py Query.get_aggregation
+django__django-14919,django__django-13708,stays,django/db/transaction.py Atomic.__enter__ | django/db/transaction.py Atomic.__init__
+django__django-14954,django__django-11501,stays,django/contrib/auth/management/commands/createsuperuser.py Command.handle
+django__django-14954,django__django-13301,stays,django/contrib/auth/management/commands/createsuperuser.py Command.handle
+django__django-14960,django__django-11501,stays,django/contrib/auth/management/commands/createsuperuser.py Command.handle
+django__django-14960,django__django-13301,stays,django/contrib/auth/management/commands/createsuperuser.py Command.handle
+django__django-14960,django__django-14954,stays,django/contrib/auth/management/commands/createsuperuser.py Command.handle
+django__django-14996,django__django-11740,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_altered_fields
+django__django-14996,django__django-11910,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_altered_fields
+django__django-14996,django__django-12771,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_renamed_fields
+django__django-15018,django__django-11517,stays,django/core/management/__init__.py call_command
+django__django-15018,django__django-11749,stays,django/core/management/__init__.py call_command
+django__django-15018,django__django-13466,stays,django/core/management/__init__.py call_command
+django__django-15018,django__django-13620,stays,django/core/management/__init__.py call_command
+django__django-15022,django__django-14313,stays,django/contrib/admin/options.py ModelAdmin.get_search_results
+django__django-15037,django__django-11260,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-15037,django__django-14463,older bug has later code,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-15038,django__django-10989,stays,django/core/management/commands/squashmigrations.py Command.handle
+django__django-15044,django__django-11823,stays,django/middleware/cache.py CacheMiddleware.__init__ | django/middleware/cache.py UpdateCacheMiddleware.__init__
+django__django-15044,django__django-13344,stays,django/middleware/cache.py CacheMiddleware.__init__ | django/middleware/cache.py FetchFromCacheMiddleware.__init__ | django/middleware/cache.py UpdateCacheMiddleware.__init__
+django__django-15052,django__django-10880,stays,django/db/models/aggregates.py Aggregate.as_sql
+django__django-15052,django__django-13530,stays,django/contrib/postgres/aggregates/mixins.py OrderableAggMixin.as_sql
+django__django-15087,django__django-13207,stays,django/db/backends/sqlite3/introspection.py DatabaseIntrospection.get_table_description
+django__django-15087,django__django-14014,stays,django/db/backends/sqlite3/introspection.py DatabaseIntrospection.get_constraints
+django__django-15102,django__django-11270,stays,django/core/management/templates.py TemplateCommand.handle
+django__django-15102,django__django-14382,stays,django/core/management/templates.py TemplateCommand.handle
+django__django-15104,django__django-12771,stays,django/db/migrations/autodetector.py MigrationAutodetector.only_relation_agnostic_fields
+django__django-15108,django__django-10853,stays,django/db/models/expressions.py Window.as_sql
+django__django-15108,django__django-13530,stays,django/contrib/postgres/aggregates/mixins.py OrderableAggMixin.as_sql
+django__django-15108,django__django-15052,stays,django/contrib/postgres/aggregates/mixins.py OrderableAggMixin.as_sql
+django__django-15111,django__django-10904,stays,django/core/management/templates.py TemplateCommand.download
+django__django-15128,django__django-10989,stays,django/db/models/sql/query.py Query.combine
+django__django-15128,django__django-14271,stays,django/db/models/sql/query.py Query.combine
+django__django-15135,django__django-13589,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15135,django__django-13964,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15135,django__django-14559,stays,django/db/models/query.py QuerySet.bulk_update
+django__django-15139,django__django-11389,stays,django/contrib/sessions/backends/base.py SessionBase.get_expiry_age | django/contrib/sessions/backends/base.py SessionBase.get_expiry_date
+django__django-15154,django__django-12364,stays,django/db/models/options.py Options.total_unique_constraints
+django__django-15166,django__django-13089,stays,django/core/cache/backends/db.py DatabaseCache._cull
+django__django-15166,django__django-14374,stays,django/core/cache/backends/db.py DatabaseCache.has_key
+django__django-15166,django__django-14447,stays,django/core/cache/backends/db.py DatabaseCache._cull
+django__django-15166,django__django-14802,stays,django/core/cache/backends/db.py DatabaseCache.has_key
+django__django-15180,django__django-13682,stays,django/urls/conf.py _path
+django__django-15202,django__django-11532,stays,django/core/validators.py URLValidator.__call__
+django__django-15202,django__django-13212,stays,django/core/validators.py URLValidator.__call__
+django__django-15202,django__django-14349,stays,django/core/validators.py URLValidator.__call__
+django__django-15206,django__django-14030,stays,django/views/decorators/cache.py cache_control | django/views/decorators/cache.py never_cache
+django__django-15240,django__django-12396,stays,django/core/management/commands/migrate.py Command.add_arguments | django/core/management/commands/migrate.py Command.handle
+django__django-15240,django__django-12630,stays,django/core/management/commands/migrate.py Command.add_arguments | django/core/management/commands/migrate.py Command.handle
+django__django-15240,django__django-13952,stays,django/core/management/commands/migrate.py Command.handle
+django__django-15240,django__django-14727,stays,django/core/management/commands/migrate.py Command.handle
+django__django-15248,django__django-11179,stays,django/db/models/deletion.py Collector.delete
+django__django-15248,django__django-11885,stays,django/db/models/deletion.py Collector.__init__
+django__django-15248,django__django-12299,stays,django/db/models/query.py QuerySet.delete
+django__django-15248,django__django-12588,stays,django/contrib/contenttypes/management/commands/remove_stale_contenttypes.py Command.handle
+django__django-15248,django__django-12747,stays,django/db/models/deletion.py Collector.delete
+django__django-15248,django__django-13992,stays,django/db/models/query.py QuerySet.delete
+django__django-15277,django__django-13207,stays,django/db/models/fields/__init__.py CharField.__init__
+django__django-15292,django__django-11170,stays,django/views/debug.py technical_404_response
+django__django-15292,django__django-11620,stays,django/views/debug.py technical_404_response
+django__django-15292,django__django-13841,stays,django/views/debug.py technical_404_response
+django__django-15292,django__django-14124,stays,django/views/debug.py technical_404_response
+django__django-15315,django__django-13401,stays,django/db/models/fields/__init__.py Field.__hash__
+django__django-15316,django__django-14385,stays,django/contrib/admindocs/views.py simplify_regex
+django__django-15318,django__django-15280,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-15320,django__django-12936,stays,django/db/models/expressions.py Subquery.__init__
+django__django-15320,django__django-13606,stays,django/db/models/expressions.py Subquery.__init__
+django__django-15352,django__django-12700,stays,django/views/debug.py SafeExceptionReporterFilter.cleanse_setting
+django__django-15352,django__django-13347,stays,django/views/debug.py SafeExceptionReporterFilter.cleanse_setting
+django__django-15368,django__django-14559,stays,django/db/models/query.py QuerySet.bulk_update
+django__django-15368,django__django-15135,stays,django/db/models/query.py QuerySet.bulk_update
+django__django-15375,django__django-14026,stays,django/db/models/aggregates.py Aggregate.resolve_expression
+django__django-15380,django__django-12771,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_renamed_fields
+django__django-15380,django__django-14996,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_renamed_fields
+django__django-15382,django__django-13667,stays,django/db/models/expressions.py Exists.as_sql
+django__django-15388,django__django-12928,stays,django/template/autoreload.py template_changed
+django__django-15414,django__django-14559,stays,django/db/models/query.py QuerySet.bulk_update
+django__django-15414,django__django-15135,stays,django/db/models/query.py QuerySet.bulk_update
+django__django-15414,django__django-15368,stays,django/db/models/query.py QuerySet.bulk_update
+django__django-15421,django__django-10989,stays,django/db/backends/sqlite3/creation.py DatabaseCreation._clone_test_db
+django__django-15421,django__django-11422,stays,django/utils/autoreload.py iter_modules_and_files
+django__django-15421,django__django-11583,stays,django/utils/autoreload.py iter_modules_and_files
+django__django-15421,django__django-14169,stays,django/db/backends/sqlite3/creation.py DatabaseCreation.get_test_db_clone_settings
+django__django-15438,django__django-14871,stays,django/contrib/admin/widgets.py AutocompleteMixin.__init__
+django__django-15481,django__django-11894,stays,django/http/response.py HttpResponseBase.set_cookie
+django__django-15481,django__django-13386,stays,django/http/response.py HttpResponseBase.set_cookie
+django__django-15481,django__django-14374,stays,django/http/response.py HttpResponseBase.set_cookie
+django__django-15483,django__django-13447,stays,django/contrib/admin/sites.py AdminSite._build_app_dict
+django__django-15491,django__django-11170,stays,django/views/debug.py default_urlconf | django/views/debug.py technical_404_response
+django__django-15491,django__django-11281,stays,django/views/csrf.py csrf_failure
+django__django-15491,django__django-11446,stays,django/views/defaults.py bad_request | django/views/defaults.py page_not_found | django/views/defaults.py permission_denied | django/views/defaults.py server_error
+django__django-15491,django__django-11620,stays,django/views/debug.py technical_404_response
+django__django-15491,django__django-11754,stays,django/views/debug.py technical_500_response
+django__django-15491,django__django-12091,stays,django/views/debug.py technical_500_response
+django__django-15491,django__django-13841,stays,django/views/debug.py default_urlconf | django/views/debug.py technical_404_response
+django__django-15491,django__django-14124,stays,django/views/debug.py technical_404_response
+django__django-15491,django__django-15292,stays,django/views/debug.py technical_404_response
+django__django-15499,django__django-13786,stays,django/db/migrations/operations/models.py CreateModel.reduce
+django__django-15503,django__django-13757,stays,django/db/models/fields/json.py KeyTransformIsNull.as_oracle | django/db/models/fields/json.py KeyTransformIsNull.as_sqlite
+django__django-15521,django__django-12503,stays,django/core/management/commands/makemessages.py Command.handle
+django__django-15521,django__django-13615,stays,django/core/management/commands/makemessages.py Command.handle
+django__django-15554,django__django-8119,stays,django/db/models/sql/query.py Query.build_filter
+django__django-15554,django__django-11605,stays,django/db/models/sql/query.py Query.build_filter
+django__django-15554,django__django-12185,stays,django/db/models/sql/query.py Query.build_filter
+django__django-15554,django__django-13118,stays,django/db/models/sql/query.py Query.build_filter
+django__django-15561,django__django-13236,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._field_should_be_altered
+django__django-15561,django__django-13237,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._field_should_be_altered
+django__django-15561,django__django-14463,older bug has later code,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._field_should_be_altered
+django__django-15572,django__django-12928,stays,django/template/autoreload.py get_template_directories
+django__django-15572,django__django-14407,stays,django/template/autoreload.py get_template_directories
+django__django-15576,django__django-13300,stays,django/db/models/sql/query.py Query.exists
+django__django-15576,django__django-13667,stays,django/db/models/sql/query.py Query.exists
+django__django-15613,django__django-13589,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15613,django__django-13964,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15613,django__django-15135,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15629,django__django-12734,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._alter_field
+django__django-15629,django__django-13207,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field
+django__django-15629,django__django-14463,older bug has later code,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field
+django__django-15630,django__django-13300,stays,django/db/models/sql/query.py Query.exists
+django__django-15630,django__django-13667,stays,django/db/models/sql/query.py Query.exists
+django__django-15630,django__django-15576,stays,django/db/models/sql/query.py Query.exists
+django__django-15643,django__django-11612,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._remake_table
+django__django-15651,django__django-12771,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_renamed_fields
+django__django-15651,django__django-13265,stays,django/db/migrations/autodetector.py MigrationAutodetector._detect_changes
+django__django-15651,django__django-14463,older bug has later code,django/db/migrations/autodetector.py MigrationAutodetector._detect_changes
+django__django-15651,django__django-14722,stays,django/db/migrations/autodetector.py MigrationAutodetector._detect_changes | django/db/migrations/autodetector.py MigrationAutodetector._generate_removed_altered_foo_together
+django__django-15651,django__django-14996,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_renamed_fields
+django__django-15651,django__django-15380,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_renamed_fields
+django__django-15666,django__django-11555,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-15666,django__django-11559,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-15666,django__django-12470,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-15666,django__django-13033,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-15669,django__django-7530,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-15669,django__django-12796,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-15669,django__django-13032,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-15669,django__django-14751,stays,django/core/management/commands/makemigrations.py Command.add_arguments | django/core/management/commands/makemigrations.py Command.handle | django/core/management/commands/makemigrations.py Command.write_migration_files
+django__django-15669,django__django-14805,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-15671,django__django-13458,stays,django/forms/formsets.py BaseFormSet.full_clean
+django__django-15671,django__django-13607,stays,django/forms/formsets.py BaseFormSet.full_clean
+django__django-15671,django__django-14608,stays,django/forms/formsets.py BaseFormSet.full_clean
+django__django-15698,django__django-12198,stays,django/template/base.py Variable._resolve_lookup
+django__django-15703,django__django-11279,stays,django/db/models/options.py Options.contribute_to_class
+django__django-15732,django__django-11991,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._create_unique_sql
+django__django-15732,django__django-14434,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._create_unique_sql
+django__django-15737,django__django-13589,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15737,django__django-13964,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15737,django__django-15135,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15737,django__django-15613,stays,django/db/models/base.py Model._prepare_related_fields_for_save
+django__django-15738,django__django-14935,stays,django/db/migrations/autodetector.py MigrationAutodetector._generate_added_field
+django__django-15742,django__django-13460,stays,django/templatetags/i18n.py BlockTranslateNode.render
+django__django-15747,django__django-12299,stays,django/db/models/query.py QuerySet.update
+django__django-15747,django__django-14026,stays,django/db/backends/mysql/features.py DatabaseFeatures.django_test_skips
+django__django-15766,django__django-13556,stays,django/db/backends/base/base.py BaseDatabaseWrapper.on_commit
+django__django-15774,django__django-14334,stays,django/utils/translation/trans_real.py get_supported_language_variant
+django__django-15781,django__django-9871,stays,django/core/management/base.py BaseCommand.create_parser
+django__django-15781,django__django-10213,stays,django/core/management/base.py BaseCommand.create_parser
+django__django-15781,django__django-11292,stays,django/core/management/base.py BaseCommand.create_parser
+django__django-15789,django__django-15103,stays,django/utils/html.py json_script
+django__django-15799,django__django-11281,stays,django/contrib/admin/options.py BaseModelAdmin.formfield_for_manytomany
+django__django-15799,django__django-12713,stays,django/contrib/admin/options.py BaseModelAdmin.formfield_for_manytomany
+django__django-15819,django__django-11260,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-15819,django__django-14463,older bug has later code,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-15819,django__django-15037,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-15828,django__django-11808,stays,django/contrib/postgres/constraints.py ExclusionConstraint.__eq__ | django/db/models/constraints.py CheckConstraint.__eq__ | django/db/models/constraints.py UniqueConstraint.__eq__
+django__django-15828,django__django-11991,stays,django/db/models/constraints.py UniqueConstraint.__eq__
+django__django-15851,django__django-13808,stays,django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env
+django__django-15851,django__django-14043,stays,django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env
+django__django-15851,django__django-14315,stays,django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env
+django__django-15863,django__django-11997,stays,django/template/defaultfilters.py floatformat
+django__django-15863,django__django-13528,stays,django/template/defaultfilters.py floatformat
+django__django-15863,django__django-14832,stays,django/template/defaultfilters.py floatformat
+django__django-15957,django__django-11205,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-15957,django__django-11298,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-15957,django__django-11916,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-15957,django__django-12161,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-15957,django__django-12231,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-15957,django__django-15280,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-15957,django__django-15318,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-15969,django__django-11087,stays,django/db/models/deletion.py Collector.collect
+django__django-15969,django__django-11179,stays,django/db/models/deletion.py Collector.delete
+django__django-15969,django__django-11185,stays,django/db/models/deletion.py Collector.collect
+django__django-15969,django__django-11885,stays,django/db/models/deletion.py Collector.__init__ | django/db/models/deletion.py Collector.add_field_update | django/db/models/deletion.py Collector.collect
+django__django-15969,django__django-12394,stays,django/db/models/deletion.py Collector.collect
+django__django-15969,django__django-12747,stays,django/db/models/deletion.py Collector.delete
+django__django-15969,django__django-13560,stays,django/db/models/deletion.py Collector.collect
+django__django-15969,django__django-15248,stays,django/db/models/deletion.py Collector.__init__ | django/db/models/deletion.py Collector.delete
+django__django-15993,django__django-14999,same issue text,django/db/migrations/operations/models.py RenameModel.database_forwards
+django__django-15995,django__django-15280,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-15995,django__django-15318,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-15995,django__django-15957,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-15996,django__django-11815,stays,django/db/migrations/serializer.py EnumSerializer.serialize
+django__django-16002,django__django-13023,stays,django/db/models/fields/__init__.py DecimalField.to_python
+django__django-16002,django__django-14785,stays,django/db/models/fields/__init__.py DecimalField.to_python
+django__django-16027,django__django-13145,stays,django/utils/timesince.py timesince
+django__django-16032,django__django-13617,stays,django/db/models/sql/query.py Query.set_values
+django__django-16037,django__django-14122,stays,django/db/models/sql/compiler.py SQLCompiler.get_group_by
+django__django-16046,django__django-11206,stays,django/utils/numberformat.py format
+django__django-16046,django__django-12486,stays,django/utils/numberformat.py format
+django__django-16067,django__django-13212,stays,django/core/validators.py DecimalValidator.__call__
+django__django-16070,django__django-11555,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-16070,django__django-11559,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-16070,django__django-12470,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-16070,django__django-13033,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-16070,django__django-15554,stays,django/db/models/sql/query.py Query.setup_joins
+django__django-16070,django__django-15666,stays,django/db/models/sql/compiler.py SQLCompiler.find_ordering_name
+django__django-16072,django__django-11383,stays,django/db/models/base.py Model.save
+django__django-16072,django__django-12161,stays,django/db/models/query.py QuerySet.update_or_create
+django__django-16072,django__django-13295,stays,django/db/models/base.py Model.save
+django__django-16072,django__django-13589,stays,django/db/models/base.py Model.save
+django__django-16076,django__django-8119,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16076,django__django-11605,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16076,django__django-12185,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16076,django__django-13118,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16076,django__django-15554,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16092,django__django-11612,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._remake_table
+django__django-16092,django__django-11680,stays,django/db/models/base.py Model._save_table
+django__django-16092,django__django-11740,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_altered_fields
+django__django-16092,django__django-11910,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_altered_fields
+django__django-16092,django__django-12209,stays,django/db/models/base.py Model._save_table
+django__django-16092,django__django-12496,stays,django/db/models/base.py Model._save_table
+django__django-16092,django__django-13207,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field | django/db/backends/oracle/introspection.py DatabaseIntrospection.get_table_description
+django__django-16092,django__django-13589,stays,django/db/models/query.py QuerySet._prepare_for_bulk_create
+django__django-16092,django__django-14463,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field | django/db/backends/base/schema.py BaseDatabaseSchemaEditor._iter_column_sql | django/db/backends/oracle/introspection.py DatabaseIntrospection.get_table_description | django/db/models/fields/__init__.py Field.__init__ | django/db/models/fields/__init__.py Field.check | django/db/models/fields/__init__.py Field.deconstruct
+django__django-16092,django__django-14935,stays,django/db/migrations/autodetector.py MigrationAutodetector._generate_added_field
+django__django-16092,django__django-14996,stays,django/db/migrations/autodetector.py MigrationAutodetector.generate_altered_fields
+django__django-16092,django__django-15278,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor.add_field
+django__django-16092,django__django-15629,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field
+django__django-16092,django__django-15643,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._remake_table
+django__django-16092,django__django-15738,stays,django/db/migrations/autodetector.py MigrationAutodetector._generate_added_field
+django__django-16116,django__django-7530,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-16116,django__django-12796,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-16116,django__django-13032,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-16116,django__django-14751,stays,django/core/management/commands/makemigrations.py Command.add_arguments | django/core/management/commands/makemigrations.py Command.handle
+django__django-16116,django__django-14805,stays,django/core/management/commands/makemigrations.py Command.handle
+django__django-16116,django__django-15669,stays,django/core/management/commands/makemigrations.py Command.add_arguments | django/core/management/commands/makemigrations.py Command.handle
+django__django-16117,django__django-14109,stays,django/db/migrations/migration.py Migration.suggest_name
+django__django-16120,django__django-12396,stays,django/core/management/commands/migrate.py Command.handle
+django__django-16120,django__django-12630,stays,django/core/management/commands/migrate.py Command.handle
+django__django-16120,django__django-13952,stays,django/core/management/commands/migrate.py Command.handle
+django__django-16120,django__django-14727,stays,django/core/management/commands/migrate.py Command.handle
+django__django-16120,django__django-15240,stays,django/core/management/commands/migrate.py Command.handle
+django__django-16142,django__django-14416,stays,django/middleware/locale.py LocaleMiddleware.process_response
+django__django-16143,django__django-14919,stays,django/db/backends/base/base.py BaseDatabaseWrapper.__init__
+django__django-16145,django__django-10904,stays,django/core/management/commands/runserver.py Command.inner_run
+django__django-16145,django__django-10989,stays,django/core/management/commands/runserver.py Command.inner_run
+django__django-16145,django__django-13809,stays,django/core/management/commands/runserver.py Command.inner_run
+django__django-16254,django__django-15278,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor.add_field
+django__django-16254,django__django-16092,older bug has later code,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor.add_field
+django__django-16256,django__django-11205,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-16256,django__django-11298,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-16256,django__django-11423,stays,django/contrib/contenttypes/fields.py create_generic_related_manager
+django__django-16256,django__django-11916,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-16256,django__django-12161,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-16256,django__django-12231,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager
+django__django-16256,django__django-15280,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-16256,django__django-15318,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-16256,django__django-15957,stays,django/db/models/fields/related_descriptors.py create_forward_many_to_many_manager | django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-16256,django__django-15995,stays,django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager
+django__django-16263,django__django-8119,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16263,django__django-11062,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16263,django__django-11299,stays,django/db/models/sql/query.py Query._add_q
+django__django-16263,django__django-11605,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16263,django__django-12185,stays,django/db/models/query_utils.py Q.resolve_expression | django/db/models/sql/query.py Query._add_q | django/db/models/sql/query.py Query.build_filter
+django__django-16263,django__django-13118,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16263,django__django-14430,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16263,django__django-14894,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16263,django__django-15554,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16263,django__django-16076,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16281,django__django-11612,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._remake_table
+django__django-16281,django__django-12734,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._alter_field
+django__django-16281,django__django-15629,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._alter_field
+django__django-16281,django__django-15643,stays,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._remake_table
+django__django-16281,django__django-16092,older bug has later code,django/db/backends/sqlite3/schema.py DatabaseSchemaEditor._remake_table
+django__django-16302,django__django-13207,stays,django/core/management/commands/inspectdb.py Command.get_field_type
+django__django-16315,django__django-13589,stays,django/db/models/query.py QuerySet.bulk_create
+django__django-16317,django__django-13589,stays,django/db/models/query.py QuerySet.bulk_create
+django__django-16317,django__django-16315,older bug has later code,django/db/models/query.py QuerySet._check_bulk_create_options | django/db/models/query.py QuerySet.bulk_create
+django__django-16322,django__django-11062,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16322,django__django-13431,stays,django/db/models/query.py QuerySet.aggregate
+django__django-16322,django__django-14430,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16322,django__django-14894,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16322,django__django-16263,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16366,django__django-13807,stays,django/db/backends/sqlite3/base.py DatabaseWrapper.check_constraints
+django__django-16408,django__django-16398,stays,django/db/models/sql/compiler.py SQLCompiler.get_related_selections
+django__django-16411,django__django-12187,stays,django/contrib/staticfiles/storage.py ManifestFilesMixin.__init__ | django/contrib/staticfiles/storage.py ManifestFilesMixin.save_manifest
+django__django-16429,django__django-13145,stays,django/utils/timesince.py timesince
+django__django-16429,django__django-16027,stays,django/utils/timesince.py timesince
+django__django-16485,django__django-11997,stays,django/template/defaultfilters.py floatformat
+django__django-16485,django__django-13528,stays,django/template/defaultfilters.py floatformat
+django__django-16485,django__django-14832,stays,django/template/defaultfilters.py floatformat
+django__django-16485,django__django-15863,stays,django/template/defaultfilters.py floatformat
+django__django-16493,django__django-13343,stays,django/db/models/fields/files.py FileField.deconstruct
+django__django-16502,django__django-11543,stays,django/core/servers/basehttp.py ServerHandler.cleanup_headers
+django__django-16511,django__django-12161,stays,django/db/models/query.py QuerySet.update_or_create
+django__django-16511,django__django-16072,stays,django/db/models/query.py QuerySet.update_or_create
+django__django-16527,django__django-11727,stays,django/contrib/admin/templatetags/admin_modify.py submit_row
+django__django-16532,django__django-14999,stays,django/db/migrations/operations/models.py RenameModel.database_forwards
+django__django-16532,django__django-15993,stays,django/db/migrations/operations/models.py RenameModel.database_forwards
+django__django-16560,django__django-11808,stays,django/contrib/postgres/constraints.py ExclusionConstraint.__eq__ | django/db/models/constraints.py CheckConstraint.__eq__ | django/db/models/constraints.py UniqueConstraint.__eq__
+django__django-16560,django__django-11991,stays,django/db/models/constraints.py UniqueConstraint.__eq__ | django/db/models/constraints.py UniqueConstraint.__init__ | django/db/models/constraints.py UniqueConstraint.__repr__
+django__django-16560,django__django-13115,stays,django/db/models/constraints.py UniqueConstraint.__init__
+django__django-16560,django__django-14019,stays,django/contrib/postgres/constraints.py ExclusionConstraint.__repr__ | django/db/models/constraints.py CheckConstraint.__repr__ | django/db/models/constraints.py UniqueConstraint.__repr__
+django__django-16560,django__django-15828,stays,django/contrib/postgres/constraints.py ExclusionConstraint.__eq__ | django/db/models/constraints.py BaseConstraint.__init__ | django/db/models/constraints.py BaseConstraint.deconstruct | django/db/models/constraints.py CheckConstraint.__eq__ | django/db/models/constraints.py UniqueConstraint.__eq__
+django__django-16560,django__django-16501,stays,django/db/models/constraints.py UniqueConstraint.validate
+django__django-16569,django__django-13097,stays,django/forms/formsets.py BaseFormSet.add_fields
+django__django-16569,django__django-14733,stays,django/forms/formsets.py BaseFormSet.add_fields
+django__django-16578,django__django-11991,stays,django/db/models/constraints.py UniqueConstraint.__init__
+django__django-16578,django__django-13115,stays,django/db/models/constraints.py UniqueConstraint.__init__
+django__django-16578,django__django-15828,stays,django/db/models/constraints.py BaseConstraint.__init__
+django__django-16578,django__django-16560,older bug has later code,django/db/models/constraints.py BaseConstraint.__init__ | django/db/models/constraints.py CheckConstraint.__init__ | django/db/models/constraints.py UniqueConstraint.__init__
+django__django-16588,django__django-11997,stays,django/template/defaultfilters.py floatformat
+django__django-16588,django__django-13528,stays,django/template/defaultfilters.py floatformat
+django__django-16588,django__django-14832,stays,django/template/defaultfilters.py floatformat
+django__django-16588,django__django-15863,stays,django/template/defaultfilters.py floatformat
+django__django-16588,django__django-16485,stays,django/template/defaultfilters.py floatformat
+django__django-16595,django__django-14996,stays,django/db/migrations/operations/fields.py AlterField.reduce
+django__django-16597,django__django-12519,stays,django/db/models/expressions.py ResolvedOuterRef.resolve_expression
+django__django-16603,django__django-15744,stays,django/core/handlers/asgi.py ASGIHandler.handle
+django__django-16612,django__django-14404,stays,django/contrib/admin/sites.py AdminSite.catch_all_view
+django__django-16629,django__django-14463,stays,django/db/models/fields/__init__.py Field.__init__
+django__django-16629,django__django-16092,older bug has later code,django/db/models/fields/__init__.py Field.__init__
+django__django-16642,django__django-11011,stays,django/http/response.py FileResponse.set_headers
+django__django-16649,django__django-16322,stays,django/db/models/sql/query.py Query.add_annotation
+django__django-16657,django__django-12299,stays,django/db/models/query.py QuerySet.update
+django__django-16657,django__django-14026,stays,django/db/backends/mysql/features.py DatabaseFeatures.django_test_skips
+django__django-16657,django__django-15747,stays,django/db/backends/mysql/features.py DatabaseFeatures.django_test_skips | django/db/models/query.py QuerySet.update
+django__django-16686,django__django-13617,stays,django/db/models/sql/query.py Query.set_values
+django__django-16686,django__django-16032,stays,django/db/models/sql/query.py Query.set_values
+django__django-16707,django__django-11399,stays,django/utils/functional.py lazy
+django__django-16707,django__django-13794,stays,django/utils/functional.py lazy
+django__django-16749,django__django-15744,stays,django/core/handlers/asgi.py ASGIHandler.handle
+django__django-16749,django__django-16603,stays,django/core/handlers/asgi.py ASGIHandler.handle
+django__django-16757,django__django-11551,stays,django/contrib/admin/checks.py ModelAdminChecks._check_list_display_item
+django__django-16759,django__django-11983,stays,django/contrib/admin/views/main.py ChangeList.get_filters
+django__django-16759,django__django-14313,stays,django/contrib/admin/views/main.py ChangeList.get_filters
+django__django-16759,django__django-16661,stays,django/contrib/admin/options.py BaseModelAdmin.lookup_allowed
+django__django-16786,django__django-8119,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16786,django__django-11299,stays,django/db/models/sql/query.py Query._add_q
+django__django-16786,django__django-11605,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16786,django__django-12185,stays,django/db/models/sql/query.py Query._add_q | django/db/models/sql/query.py Query.build_filter
+django__django-16786,django__django-13118,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16786,django__django-13170,stays,django/db/models/sql/query.py Query.add_filtered_relation
+django__django-16786,django__django-13606,stays,django/db/models/sql/datastructures.py BaseTable.equals | django/db/models/sql/datastructures.py Join.equals
+django__django-16786,django__django-15554,stays,django/db/models/sql/query.py Query.build_filter | django/db/models/sql/query.py Query.build_filtered_relation_q | django/db/models/sql/query.py Query.join | django/db/models/sql/query.py Query.setup_joins
+django__django-16786,django__django-16070,stays,django/db/models/sql/query.py Query.setup_joins
+django__django-16786,django__django-16076,stays,django/db/models/sql/query.py Query.build_filter
+django__django-16786,django__django-16263,stays,django/db/models/sql/query.py Query._add_q | django/db/models/sql/query.py Query.build_filter
+django__django-16810,django__django-14416,stays,django/middleware/locale.py LocaleMiddleware.process_response
+django__django-16810,django__django-16142,stays,django/middleware/locale.py LocaleMiddleware.get_fallback_language | django/middleware/locale.py LocaleMiddleware.process_request | django/middleware/locale.py LocaleMiddleware.process_response | django/utils/translation/trans_null.py get_language_from_request | django/utils/translation/trans_real.py get_language_from_request
+django__django-16810,django__django-16735,stays,django/urls/resolvers.py LocalePrefixPattern.language_prefix
+django__django-16816,django__django-11551,stays,django/contrib/admin/checks.py ModelAdminChecks._check_list_display_item
+django__django-16816,django__django-16757,stays,django/contrib/admin/checks.py ModelAdminChecks._check_list_display_item
+django__django-16820,django__django-13786,stays,django/db/migrations/operations/models.py CreateModel.reduce
+django__django-16820,django__django-15499,stays,django/db/migrations/operations/models.py CreateModel.reduce
+django__django-16824,django__django-12508,stays,django/core/management/commands/dbshell.py Command.handle
+django__django-16865,django__django-15669,stays,django/core/management/commands/makemigrations.py Command.write_to_last_migration_files
+django__django-16879,django__django-11062,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16879,django__django-14026,stays,django/db/models/aggregates.py Aggregate.resolve_expression
+django__django-16879,django__django-14430,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16879,django__django-14894,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16879,django__django-15375,stays,django/db/models/aggregates.py Aggregate.resolve_expression
+django__django-16879,django__django-16263,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16879,django__django-16322,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-16883,django__django-11260,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-16883,django__django-14463,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-16883,django__django-15037,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-16883,django__django-15819,stays,django/core/management/commands/inspectdb.py Command.handle_inspection
+django__django-16901,django__django-14480,stays,django/db/models/sql/where.py WhereNode.as_sql
+django__django-16903,django__django-16830,older bug has later code,django/db/models/base.py Model._save_parents
+django__django-16920,django__django-14034,stays,django/forms/boundfield.py BoundField.build_widget_attrs
+django__django-17046,django__django-12299,stays,django/db/models/query.py QuerySet.delete
+django__django-17046,django__django-13992,stays,django/db/models/query.py QuerySet.delete
+django__django-17046,django__django-14313,same issue text,django/contrib/admin/views/main.py ChangeList.get_queryset
+django__django-17046,django__django-15248,stays,django/db/models/query.py QuerySet.delete
+django__django-17051,django__django-11951,stays,django/db/models/query.py QuerySet._batched_insert
+django__django-17058,django__django-11808,stays,django/db/models/constraints.py UniqueConstraint.__eq__
+django__django-17058,django__django-11991,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._create_unique_sql | django/db/backends/base/schema.py BaseDatabaseSchemaEditor._delete_unique_sql | django/db/backends/base/schema.py BaseDatabaseSchemaEditor._unique_sql | django/db/models/base.py Model._check_constraints | django/db/models/constraints.py UniqueConstraint.__eq__ | django/db/models/constraints.py UniqueConstraint.__init__ | django/db/models/constraints.py UniqueConstraint.__repr__ | django/db/models/constraints.py UniqueConstraint.constraint_sql | django/db/models/constraints.py UniqueConstraint.create_sql | django/db/models/constraints.py UniqueConstraint.deconstruct | django/db/models/constraints.py UniqueConstraint.remove_sql
+django__django-17058,django__django-12396,stays,django/db/models/base.py Model._check_constraints
+django__django-17058,django__django-12856,stays,django/db/models/base.py Model._check_constraints
+django__django-17058,django__django-12953,stays,django/db/models/base.py Model._check_constraints
+django__django-17058,django__django-13115,stays,django/db/models/constraints.py UniqueConstraint.__init__
+django__django-17058,django__django-14019,stays,django/db/models/constraints.py UniqueConstraint.__repr__
+django__django-17058,django__django-14434,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._create_unique_sql
+django__django-17058,django__django-15732,stays,django/db/backends/base/schema.py BaseDatabaseSchemaEditor._create_unique_sql
+django__django-17058,django__django-15828,stays,django/db/models/constraints.py UniqueConstraint.__eq__
+django__django-17058,django__django-16501,stays,django/db/models/constraints.py UniqueConstraint.validate
+django__django-17058,django__django-16560,stays,django/db/models/constraints.py UniqueConstraint.__eq__ | django/db/models/constraints.py UniqueConstraint.__init__ | django/db/models/constraints.py UniqueConstraint.__repr__ | django/db/models/constraints.py UniqueConstraint.validate
+django__django-17058,django__django-16578,stays,django/db/models/constraints.py UniqueConstraint.__init__
+django__django-17065,django__django-14034,stays,django/forms/boundfield.py BoundField.build_widget_attrs
+django__django-17065,django__django-16920,stays,django/forms/boundfield.py BoundField.build_widget_attrs
+django__django-17066,django__django-16662,stays,django/db/migrations/writer.py MigrationWriter.as_string
+django__django-17084,django__django-11062,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-17084,django__django-14430,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-17084,django__django-14894,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-17084,django__django-16263,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-17084,django__django-16322,stays,django/db/models/sql/query.py Query.get_aggregation
+django__django-17084,django__django-16879,stays,django/db/models/sql/query.py Query.get_aggregation
