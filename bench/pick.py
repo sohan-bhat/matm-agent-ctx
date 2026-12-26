@@ -45,11 +45,11 @@ def screen(rows, agents):
     }
 
 
-def kept(results):
+def kept(results, round=2):
     out = {}
-    for i in data.issues("screen", 2):
+    for i in data.issues("screen", round):
         tries = [r for r in results if r["issue"] == i]
-        if 0 < sum(int(r["passed"]) for r in tries) < len(tries) and all(int(r["real_fix"]) for r in tries):
+        if 1 <= sum(int(r["passed"]) for r in tries) <= 3 and all(int(r["real_fix"]) for r in tries):
             out[i] = sum(int(r["passed"]) for r in tries)
     return out
 
