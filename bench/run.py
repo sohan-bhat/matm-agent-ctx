@@ -48,6 +48,28 @@ def patch_of(name, base):
     return docker("exec", "-w", "/testbed", name, "bash", "-c", f"git add -A && git diff --cached --binary {base} -- . ':(exclude)tests'")
 
 
+def chunk_for(stage, row, side):
+    s = STAGES[stage]
+    issue, chunks = row["instance_id"], memory.load(s.memory)
+    if side == "off":
+        return None
+    if side == "hand":
+        chunk = next((c for c in chunks if c["for"] == issue), None)
+        allowed = {x["older"] for x in data.bugs("test", s.round)["test"] if x["issue"] == issue}
+    elif side == "word":
+        dates = {r["instance_id"]: r["created_at"] for r in data.rows(s.round)}
+        chunk = memory.search(row["problem_statement"], memory.older(memory.load(STAGES["test2"].memory), row, dates, data.issues("test", s.round)))
+        allowed = data.issues("memory", 2)
+    else:
+        chunk = memory.search(row["problem_statement"], chunks)
+        allowed = data.issues("memory", s.round)
+    if chunk is None:
+        raise RunError(f"{s.memory} has no memory for {issue}. Fill the memory first.")
+    if chunk["issue"] not in allowed:
+        raise RunError(f"Chunk {chunk['id']} does not come from a memory issue.")
+    return chunk
+
+
 def prompt_for(row, chunk):
     return PROMPT.format(issue=row["problem_statement"].strip(), memory=memory.section(chunk))
 
@@ -145,14 +167,8 @@ def save(out, files):
 def run(stage, name, out):
     s = STAGES[stage]
     agent, issue, mem, n = parse(stage, name)
-    row = data.instance(issue)
-    chunk = None
-    if mem == "on":
-        chunk = memory.search(row["problem_statement"], memory.load(s.memory))
-        if chunk is None:
-            raise RunError(f"{s.memory} has no chunk for {issue}. Fill the memory first.")
-        if chunk["issue"] not in data.issues("memory", s.round):
-            raise RunError(f"Chunk {chunk['id']} does not come from a memory issue.")
+    row = data.instance(issue, s.round)
+    chunk = chunk_for(stage, row, mem)
     prompt = prompt_for(row, chunk)
     container = f"bench-{name}"
     with tempfile.TemporaryDirectory() as tmp:
@@ -174,7 +190,7 @@ def run(stage, name, out):
                   "image": docker("image", "inspect", "-f", "{{index .RepoDigests 0}}", row["image"]).strip(), "steps": steps, "answer": result.get("result", "")}
     files = {"row.json": json.dumps(record, indent=2) + "\n", "transcript.json": json.dumps(transcript, indent=2, ensure_ascii=False) + "\n",
              "prompt.txt": prompt, "patch.diff": patch, "tests.txt": tests}
-    if passed and s.part == "memory":
+    if passed and s.part == "memory" and s.memory:
         files["chunks.jsonl"] = memory.dump(memory.split(agent, issue, row["problem_statement"], steps))
     save(Path(out) / name, files)
     return record

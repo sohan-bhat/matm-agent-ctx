@@ -24,12 +24,16 @@ class Stage(NamedTuple):
 
 ONE = (RESULTS / "bench.csv", data.FOLDERS[1] / "memory.jsonl")
 TWO = (RESULTS / "round2.csv", data.FOLDERS[2] / "memory.jsonl")
+THREE = (RESULTS / "round3.csv", data.FOLDERS[3] / "memory.jsonl")
 STAGES = {
     "fill": Stage(1, "memory", *ONE),
     "test": Stage(1, "test", *ONE, sides=("off", "on"), tries=3),
     "screen2": Stage(2, "screen", RESULTS / "round2-screen.csv", agents=("haiku",), tries=4),
     "fill2": Stage(2, "memory", *TWO),
     "test2": Stage(2, "test", *TWO, sides=("off", "on"), tries=5),
+    "screen3": Stage(3, "screen", RESULTS / "round3-screen.csv", agents=("haiku",), tries=5),
+    "fill3": Stage(3, "memory", RESULTS / "round3-memory.csv", tries=2),
+    "test3": Stage(3, "test", *THREE, agents=("haiku",), sides=("off", "word", "hand"), tries=5),
 }
 
 
@@ -63,7 +67,7 @@ def rows(path):
 def left(stage):
     s = STAGES[stage]
     done = {key(r) for r in rows(s.csv)}
-    if s.part == "test":
+    if s.part == "test" and s.round < 3:
         fill = stage.replace("test", "fill")
         todo = [r for r in runs(fill) if r not in done]
         if todo:
