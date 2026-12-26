@@ -74,6 +74,10 @@ def left(stage):
             raise SystemExit(f"The memory needs {len(todo)} more {fill} runs. Start {fill} again.")
         if not memory.load(s.memory):
             raise SystemExit(f"No {fill} run passed, so the memory is empty and {stage} has nothing to compare. Read the {fill} transcripts first.")
+    if s.part == "test" and s.round == 3:
+        ready = {c["for"] for c in memory.load(s.memory)}
+        if gone := [i for i in data.issues("test", 3) if i not in ready]:
+            raise SystemExit(f"{len(gone)} test bugs have no hand-picked memory. Run bench.hand lock first.")
     return [r for r in runs(stage) if r not in done]
 
 

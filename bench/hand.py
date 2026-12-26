@@ -1,8 +1,14 @@
 import json
 import re
+import sys
 from pathlib import Path
 
+from . import data, memory, pair, pick, plan
+from .tasks import entry
+
 NEAR = 8
+SIZE = 10
+STRENGTH = ("strong", "medium", "weak")
 
 
 def hunks(patch):
@@ -70,4 +76,58 @@ def build(folder, older, newer, text):
     if not row["passed"] or row["issue"] != older:
         raise SystemExit(f"{run} is not a passing run of {older}. Choose another run.")
     steps = reads(json.loads((run / "transcript.json").read_text())["steps"], patch)
-    return {"id": run.name, "for": newer, "agent": row["agent"], "issue": older, "text": text, "first": 1, "steps": steps, "change": change(patch)}
+    return {"id": f"{row['agent']}-{plan.number(older)}-for-{plan.number(newer)}", "for": newer, "agent": row["agent"], "issue": older, "text": text,
+            "first": 1, "steps": steps, "change": change(patch)}
+
+
+def screened():
+    if todo := plan.left("screen3"):
+        raise SystemExit(f"The screening needs {len(todo)} more runs. Start screen3 again.")
+    fixes = pick.kept(plan.rows(plan.STAGES["screen3"].csv), 3)
+    pairs = [p | {"screen_fixes": fixes[p["issue"]]} for p in data.bugs("screen", 3)["screen"] if p["issue"] in fixes]
+    return sorted(pairs, key=lambda p: (STRENGTH.index(p["strength"]), int(plan.number(p["issue"]))))
+
+
+def fill(rows):
+    older = {p["older"] for p in screened()}
+    return {"memory": [entry(r) for r in pick.django(rows) if r["instance_id"] in older]}
+
+
+def choose(folder, p, bugs, skip):
+    row = bugs[p["older"]]
+    for name in (f"{a}-{plan.number(p['older'])}-off-{n}" for a in plan.STAGES["fill3"].agents for n in range(1, plan.STAGES["fill3"].tries + 1)):
+        run = Path(folder) / name
+        if name in skip or not run.exists() or not json.loads((run / "row.json").read_text())["passed"]:
+            continue
+        if pair.changed(row | {"patch": (run / "patch.diff").read_text()}) & set(p["functions"]):
+            return run
+    return None
+
+
+def lock(rows, folder, skip=()):
+    bugs, test, chunks = {r["instance_id"]: r for r in rows}, [], []
+    for p in screened():
+        if len(test) == SIZE:
+            break
+        run = choose(folder, p, bugs, skip)
+        if run is None or p["older"] in {t["issue"] for t in test} or p["issue"] in {t["older"] for t in test}:
+            continue
+        test.append(p | {"run": run.name})
+        chunks.append(build(run, p["older"], p["issue"], bugs[p["older"]]["problem_statement"]))
+    if len(test) < SIZE:
+        raise SystemExit(f"Only {len(test)} pairs have a memory. Start more fill3 runs or add pairs to screen.json.")
+    return {"skipped": sorted(skip), "test": sorted(test, key=lambda t: bugs[t["issue"]]["created_at"])}, chunks
+
+
+if __name__ == "__main__":
+    part, rest = sys.argv[1], sys.argv[2:]
+    path = data.FOLDERS[3] / {"fill": "fill.json", "lock": "tasks.json"}[part]
+    if path.exists():
+        raise SystemExit(f"{path} exists and stays frozen.")
+    if part == "fill":
+        made = fill(data.rows(3))
+    else:
+        made, chunks = lock(data.rows(3), rest[0], rest[1:])
+        plan.STAGES["test3"].memory.write_text(memory.dump(chunks))
+    path.write_text(json.dumps({"dataset": data.FULL[1], "revision": data.FULL[2]} | made, indent=2, ensure_ascii=False) + "\n")
+    print(f"Wrote {path}")
