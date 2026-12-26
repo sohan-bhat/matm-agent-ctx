@@ -1,1 +1,2 @@
 agent,issue,memory,try,passed,steps,tokens,minutes,chunk,input,cached,output,real_fix
+haiku,django__django-11239,off,1,1,4,19000,0.2,,5997,10758,2245,1
