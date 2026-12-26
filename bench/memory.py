@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from . import pair
 from .box import cut
 from .config import CHUNK_COMMAND_CHARS, CHUNK_OUTPUT_CHARS, CHUNK_STEPS, MEMORY
 
@@ -35,8 +36,11 @@ def item(chunk):
     return {"id": chunk["id"], "kind": "card", "body": body}
 
 
-def older(chunks, row, dates, tests):
-    return [c for c in chunks if dates[c["issue"]] < row["created_at"] and c["issue"] not in tests]
+def usable(chunks, row, rows, dates, tests):
+    bugs = {r["instance_id"]: r for r in rows}
+    early = [c for c in chunks if c["issue"] not in tests and pair.before(bugs[c["issue"]], row, dates)]
+    answers = {i: pair.answer(row, bugs[i]) for i in {c["issue"] for c in early}}
+    return [c for c in early if not any(x in pair.squash(section(c)) for x in answers[c["issue"]])]
 
 
 def search(text, chunks):
