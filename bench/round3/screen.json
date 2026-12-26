@@ -7,10 +7,10 @@
     "verified_pairs": 36,
     "full_pairs": 749,
     "later_code": 31,
-    "same_issue": 6,
-    "read": 130,
-    "helpful": 50,
-    "screen": 42
+    "same_issue": 7,
+    "read": 206,
+    "helpful": 86,
+    "screen": 57
   },
   "rules": [
     "The test holds the first 10 pairs in this order that Haiku fixes 1 to 3 times out of 5 and that have a memory",
@@ -28,10 +28,43 @@
         "django/db/backends/postgresql/client.py DatabaseClient.runshell_db"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "subprocess_env['PGPASSWORD'] = str(passwd)",
       "newer_fix": "subprocess_env['PGSSLMODE'] = str(sslmode)",
       "why": "The older fix passes the password to psql in an environment variable, and the SSL settings need the same"
+    },
+    {
+      "issue": "django__django-11734",
+      "created": "2019-09-01",
+      "title": "OuterRef in exclude() or ~Q() uses wrong model.",
+      "older": "django__django-11062",
+      "older_title": "Using an annotated field calculated with django.db.models.functions.Extract in aggregate results in ProgrammingError",
+      "functions": [
+        "django/db/models/sql/query.py Query.split_exclude"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "filter_expr = (filter_lhs, OuterRef(filter_rhs.name))",
+      "newer_fix": "filter_expr = (filter_lhs, OuterRef(filter_rhs))",
+      "why": "The older fix wraps F() in an OuterRef, and the newer fix wraps an OuterRef once more in the same place"
+    },
+    {
+      "issue": "django__django-11820",
+      "created": "2019-09-26",
+      "title": "models.E015 is raised when Meta.ordering contains \"pk\" of a related field.",
+      "older": "django__django-10287",
+      "older_title": "Add validation of related fields and lookups in model Meta.ordering",
+      "functions": [
+        "django/db/models/base.py Model._check_ordering"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "fld = _cls._meta.get_field(part)",
+      "newer_fix": "if part == 'pk':",
+      "why": "The older fix added the loop that looks up each part with get_field, which causes the newer bug"
     },
     {
       "issue": "django__django-12184",
@@ -43,6 +76,7 @@
         "django/urls/resolvers.py RegexPattern.match"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 6,
       "older_fix": "kwargs = {k: v for k, v in match.groupdict().items() if v is not None}",
       "newer_fix": "kwargs = {k: v for k, v in kwargs.items() if v is not None}",
@@ -58,6 +92,7 @@
         "django/db/models/expressions.py Subquery.__getstate__"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "state.pop('_constructor_args', None)",
       "newer_fix": "state['_constructor_args'] = args, kwargs",
@@ -73,10 +108,43 @@
         "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._field_should_be_altered"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "old_field.deconstruct()[1:] != new_field.deconstruct()[1:]",
       "newer_fix": "(old_path, old_args, old_kwargs) != (new_path, new_args, new_kwargs)",
       "why": "The older fix added the check that skips a field change, and the newer fix extends the same check"
+    },
+    {
+      "issue": "django__django-13448",
+      "created": "2020-09-22",
+      "title": "Test runner setup_databases crashes with \"TEST\": {\"MIGRATE\": False}.",
+      "older": "django__django-12062",
+      "older_title": "Allow disabling of all migrations during tests",
+      "functions": [
+        "django/db/backends/base/creation.py BaseDatabaseCreation.create_test_db"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "if self.connection.settings_dict['TEST']['MIGRATE']:",
+      "newer_fix": "if self.connection.settings_dict['TEST']['MIGRATE'] is False:",
+      "why": "The older fix skips the whole migrate step, which causes the newer bug"
+    },
+    {
+      "issue": "django__django-13466",
+      "created": "2020-09-29",
+      "title": "Required mutually exclusive groups don't work with boolean arguments.",
+      "older": "django__django-11749",
+      "older_title": "call_command fails when argument of required mutually exclusive group is passed in kwargs.",
+      "functions": [
+        "django/core/management/__init__.py call_command"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "'{}={}'.format(min(opt.option_strings), arg_options[opt.dest])",
+      "newer_fix": "if isinstance(opt, (_AppendConstAction, _CountAction, _StoreConstAction))",
+      "why": "The older fix passes the options of a required group as name=value text, which causes the newer bug for flags"
     },
     {
       "issue": "django__django-13490",
@@ -88,6 +156,7 @@
         "django/db/models/query.py QuerySet.get"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "clone = self._chain() if self.query.combinator else self.filter(*args, **kwargs)",
       "newer_fix": "if self.query.combinator and (args or kwargs):",
@@ -103,10 +172,43 @@
         "django/contrib/admin/utils.py display_for_field"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "return field.get_prep_value(value)",
       "newer_fix": "return json.dumps(value, ensure_ascii=False, cls=field.encoder)",
       "why": "The older fix added the line that prints JSON in the admin, which causes the newer bug"
+    },
+    {
+      "issue": "django__django-13589",
+      "created": "2020-10-22",
+      "title": "Saving parent object after setting on child leads to unexpected data loss in bulk_create().",
+      "older": "django__django-11383",
+      "older_title": "Saving parent object after setting on child leads to unexpected data loss",
+      "functions": [
+        "django/db/models/base.py Model.save"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "setattr(self, field.attname, obj.pk)",
+      "newer_fix": "def _prepare_related_fields_for_save(self, operation_name):",
+      "why": "The older fix takes a late primary key from the related object in save(), and the newer fix adds the same step to bulk_create()"
+    },
+    {
+      "issue": "django__django-13620",
+      "created": "2020-10-29",
+      "title": "Support for list arguments inside exclusive required groups",
+      "older": "django__django-13466",
+      "older_title": "Required mutually exclusive groups don't work with boolean arguments.",
+      "functions": [
+        "django/core/management/__init__.py call_command"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "else '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])",
+      "newer_fix": "parse_args += map(str, value)",
+      "why": "The older fix changes the line that turns each option into text, and a list goes wrong in that line"
     },
     {
       "issue": "django__django-14043",
@@ -118,6 +220,7 @@
         "django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "env['PGSERVICE'] = str(service)",
       "newer_fix": "env['PGPASSFILE'] = str(passfile)",
@@ -133,6 +236,7 @@
         "django/contrib/messages/storage/cookie.py CookieStorage._decode"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "except json.JSONDecodeError:",
       "newer_fix": "except (binascii.Error, json.JSONDecodeError):",
@@ -148,10 +252,61 @@
         "django/contrib/auth/tokens.py PasswordResetTokenGenerator.__init__"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "self.secret = self.secret or settings.SECRET_KEY",
       "newer_fix": "return self._secret or settings.SECRET_KEY",
       "why": "The older fix reads SECRET_KEY when the object is created, which is still too early"
+    },
+    {
+      "issue": "django__django-14832",
+      "created": "2021-09-03",
+      "title": "Make floatformat template filter independent of USE_L10N and allow forcing unlocalized format.",
+      "older": "django__django-13528",
+      "older_title": "Incorrect separators when chaining floatformat to intcomma in some locales",
+      "functions": [
+        "django/template/defaultfilters.py floatformat"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "if isinstance(arg, str) and arg.endswith('g'):",
+      "newer_fix": "elif last_char == 'u':",
+      "why": "The older fix reads a letter at the end of the argument, and the newer fix adds one more letter"
+    },
+    {
+      "issue": "django__django-14894",
+      "created": "2021-09-24",
+      "title": "Incorrect annotation value when doing a subquery with empty queryset",
+      "older": "django__django-14430",
+      "older_title": "Coalesce in Aggregations ignored when EmptyResultSet returned",
+      "functions": [
+        "django/db/models/expressions.py Value.empty_aggregate_value",
+        "django/db/models/functions/comparison.py Coalesce.empty_aggregate_value",
+        "django/db/models/sql/query.py Query.get_aggregation"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "empty_aggregate_value = NotImplemented",
+      "newer_fix": "empty_result_set_value = getattr(arg, 'empty_result_set_value', NotImplemented)",
+      "why": "The older fix added the value for an empty result that the newer fix extends"
+    },
+    {
+      "issue": "django__django-15135",
+      "created": "2021-11-27",
+      "title": "Saving parent object after setting on child leads to unexpected data loss in bulk_update().",
+      "older": "django__django-13589",
+      "older_title": "Saving parent object after setting on child leads to unexpected data loss in bulk_create().",
+      "functions": [
+        "django/db/models/base.py Model._prepare_related_fields_for_save"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "def _prepare_related_fields_for_save(self, operation_name):",
+      "newer_fix": "obj._prepare_related_fields_for_save(operation_name='bulk_update', fields=fields)",
+      "why": "The older fix created the function that the newer fix calls for bulk_update"
     },
     {
       "issue": "django__django-15154",
@@ -163,6 +318,7 @@
         "django/db/models/options.py Options.total_unique_constraints"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "if isinstance(constraint, UniqueConstraint) and constraint.condition is None",
       "newer_fix": "not constraint.contains_expressions",
@@ -178,10 +334,27 @@
         "django/template/autoreload.py template_changed"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "if template_dir in file_path.parents:",
       "newer_fix": "if file_path.suffix == '.py':",
       "why": "The older fix stops the restart for every file below a template folder, which causes the newer bug"
+    },
+    {
+      "issue": "django__django-15629",
+      "created": "2022-04-23",
+      "title": "Errors with db_collation – no propagation to foreignkeys",
+      "older": "django__django-13207",
+      "older_title": "Custom collations",
+      "functions": [
+        "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "fragment = self._alter_column_collation_sql(model, new_field, new_type, new_collation)",
+      "newer_fix": "if old_rel_collation != rel_collation:",
+      "why": "The older fix compares the collations of the changed column only, which causes the newer bug"
     },
     {
       "issue": "django__django-16002",
@@ -193,6 +366,7 @@
         "django/db/models/fields/__init__.py DecimalField.to_python"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "if math.isnan(value):",
       "newer_fix": "if not decimal_value.is_finite():",
@@ -212,10 +386,101 @@
         "django/utils/translation/trans_real.py get_language_from_request"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "return get_supported_language_variant(settings.LANGUAGE_CODE)",
       "newer_fix": "return get_supported_language_variant(settings.LANGUAGE_CODE)",
       "why": "The older fix removed the fallback that the newer fix restores"
+    },
+    {
+      "issue": "django__django-16816",
+      "created": "2023-04-30",
+      "title": "Error E108 does not cover some cases",
+      "older": "django__django-16757",
+      "older_title": "Admin check for reversed foreign key used in \"list_display\"",
+      "functions": [
+        "django/contrib/admin/checks.py ModelAdminChecks._check_list_display_item"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "getattr(field, \"rel\", None) and field.rel.field.many_to_one",
+      "newer_fix": "and (field.many_to_many or field.one_to_many)",
+      "why": "The older fix added the check for reverse relations that the newer fix extends"
+    },
+    {
+      "issue": "django__django-16820",
+      "created": "2023-05-02",
+      "title": "Squashing migrations with Meta.index_together -> indexes transition should remove deprecation warnings.",
+      "older": "django__django-15499",
+      "older_title": "Optimize CreateModel + AlterModelManagers to CreateModel",
+      "functions": [
+        "django/db/migrations/operations/models.py CreateModel.reduce"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "isinstance(operation, AlterModelManagers)",
+      "newer_fix": "isinstance(operation, IndexOperation)",
+      "why": "The older fix adds a branch for one more operation to the same function, and the newer fix does the same"
+    },
+    {
+      "issue": "django__django-16879",
+      "created": "2023-05-20",
+      "title": "Case-When aggregation over aggregated fields doesn't work since 4.2",
+      "older": "django__django-16322",
+      "older_title": "Django subtly produces incorrect query when the same keyword appears in both aggregate() and annotate()",
+      "functions": [
+        "django/db/models/sql/query.py Query.get_aggregation"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "aggregates[alias] = aggregate",
+      "newer_fix": "self.annotations[alias] = aggregate",
+      "why": "The older fix keeps the aggregates in a separate dict, which causes the newer bug"
+    },
+    {
+      "issue": "django__django-17046",
+      "created": "2023-07-04",
+      "title": "Deleting objects after searching related many to many field crashes the admin page",
+      "older": "django__django-13992",
+      "older_title": "Delete distinct produces an unexpected and potentially harmful SQL",
+      "functions": [
+        "django/db/models/query.py QuerySet.delete"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "if self.query.distinct or self.query.distinct_fields:",
+      "newer_fix": "if self.query.distinct_fields:",
+      "why": "The older fix blocks delete() after every distinct(), which causes the newer bug"
+    },
+    {
+      "issue": "django__django-17058",
+      "created": "2023-07-09",
+      "title": "Add support for NULLS [NOT] DISTINCT to UniqueConstraint",
+      "older": "django__django-11991",
+      "older_title": "Add support for adding non-key columns to indexes",
+      "functions": [
+        "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._create_unique_sql",
+        "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._delete_unique_sql",
+        "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._unique_sql",
+        "django/db/models/base.py Model._check_constraints",
+        "django/db/models/constraints.py UniqueConstraint.__eq__",
+        "django/db/models/constraints.py UniqueConstraint.__init__",
+        "django/db/models/constraints.py UniqueConstraint.__repr__",
+        "django/db/models/constraints.py UniqueConstraint.constraint_sql",
+        "django/db/models/constraints.py UniqueConstraint.create_sql",
+        "django/db/models/constraints.py UniqueConstraint.deconstruct",
+        "django/db/models/constraints.py UniqueConstraint.remove_sql"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "if condition or include:",
+      "newer_fix": "or nulls_distinct is not None",
+      "why": "The older fix shows each place that a new unique constraint option needs"
     },
     {
       "issue": "django__django-12185",
@@ -228,6 +493,7 @@
         "django/db/models/sql/query.py Query.check_filterable"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "self.check_filterable(value)",
       "newer_fix": "if check_filterable:",
@@ -243,6 +509,7 @@
         "django/db/models/fields/__init__.py Field.contribute_to_class"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 6,
       "older_fix": "if not hasattr(cls, 'get_%s_display' % self.name):",
       "newer_fix": "if 'get_%s_display' % self.name not in cls.__dict__:",
@@ -258,6 +525,7 @@
         "django/db/models/expressions.py Subquery.get_group_by_cols"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "return [Ref(alias, self)]",
       "newer_fix": "if any(col.possibly_multivalued for col in external_cols):",
@@ -273,6 +541,7 @@
         "django/db/models/sql/query.py Query.set_group_by"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "group_by_cols = annotation.get_group_by_cols(alias=alias)",
       "newer_fix": "if not allow_aliases or alias in column_names:",
@@ -288,6 +557,7 @@
         "django/db/models/sql/query.py Query.rewrite_cols"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "if selected_annotation == expr:",
       "newer_fix": "if selected_annotation is expr:",
@@ -303,6 +573,7 @@
         "django/db/models/fields/related.py ForeignObject.deconstruct"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "kwargs['to'] = self.remote_field.model.lower()",
       "newer_fix": "kwargs['to'] = '%s.%s' % (app_label, model_name.lower())",
@@ -318,6 +589,7 @@
         "django/db/models/expressions.py ExpressionWrapper.get_group_by_cols"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 5,
       "older_fix": "return self.expression.get_group_by_cols(alias=alias)",
       "newer_fix": "return expression.get_group_by_cols(alias=alias)",
@@ -333,6 +605,7 @@
         "django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "@SimpleLazyObject",
       "newer_fix": "context_kwargs[key] = lazy(access_value, type(value))()",
@@ -348,6 +621,7 @@
         "django/db/models/query.py QuerySet.query"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "def query(self, value):",
       "newer_fix": "if value.values_select:",
@@ -365,6 +639,7 @@
         "django/db/models/sql/query.py Query.has_results"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 5,
       "older_fix": "self.query = self.query.exists()",
       "newer_fix": "combined_query.exists(using, limit=limit_combined)",
@@ -380,6 +655,7 @@
         "django/db/models/base.py Model._prepare_related_fields_for_save"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 6,
       "older_fix": "elif getattr(self, field.attname) is None:",
       "newer_fix": "elif getattr(self, field.attname) in field.empty_values:",
@@ -395,6 +671,7 @@
         "django/utils/autoreload.py get_child_arguments"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "args += ['-m', __main__.__spec__.parent]",
       "newer_fix": "args += ['-m', name]",
@@ -410,6 +687,7 @@
         "django/template/autoreload.py get_template_directories"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "items.update(backend.engine.dirs)",
       "newer_fix": "items.update(Path.cwd() / to_path(dir) for dir in backend.engine.dirs)",
@@ -426,6 +704,7 @@
         "django/forms/models.py modelformset_factory"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "'absolute_max': absolute_max,",
       "newer_fix": "'edit_only': edit_only,",
@@ -441,6 +720,7 @@
         "django/db/models/aggregates.py Aggregate.resolve_expression"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "return Coalesce(c, default, output_field=c._output_field_or_none)",
       "newer_fix": "coalesce = Coalesce(c, default, output_field=c._output_field_or_none)",
@@ -456,6 +736,7 @@
         "django/contrib/admin/widgets.py AutocompleteMixin.__init__"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "self.i18n_name = SELECT2_TRANSLATIONS.get(get_language())",
       "newer_fix": "self.i18n_name = get_select2_language()",
@@ -471,6 +752,7 @@
         "django/db/models/base.py Model._prepare_related_fields_for_save"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 5,
       "older_fix": "if obj.pk is None:",
       "newer_fix": "if obj and obj.pk is None:",
@@ -486,6 +768,7 @@
         "django/db/models/sql/compiler.py SQLCompiler.find_ordering_name"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "results.append((item, False))",
       "newer_fix": "(item.prefix_references(f\"{name}{LOOKUP_SEP}\"), False)",
@@ -501,6 +784,7 @@
         "django/db/migrations/migration.py Migration.suggest_name"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 1,
       "older_fix": "fragments = [name for name in raw_fragments if name]",
       "newer_fix": "fragments = [re.sub(r\"\\W+\", \"_\", name) for name in raw_fragments if name]",
@@ -516,6 +800,7 @@
         "django/db/models/sql/compiler.py SQLCompiler.get_related_selections"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "\"local_setter\": partial(local_setter, final_field),",
       "newer_fix": "else local_setter_noop",
@@ -531,6 +816,7 @@
         "django/core/management/commands/makemigrations.py Command.write_to_last_migration_files"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 6,
       "older_fix": "leaf_migration.name[:4] + \"_\" + leaf_migration.suggest_name()",
       "newer_fix": "name_fragment = self.migration_name or leaf_migration.suggest_name()",
@@ -547,6 +833,7 @@
         "django/core/management/base.py BaseCommand.execute"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 6,
       "older_fix": "'--force-color', action='store_true',",
       "newer_fix": "'--skip-checks', action='store_true',",
@@ -562,6 +849,7 @@
         "django/utils/autoreload.py get_child_arguments"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "return [str(exe_entrypoint), *sys.argv[1:]]",
       "newer_fix": "return [exe_entrypoint, *sys.argv[1:]]",
@@ -577,6 +865,7 @@
         "django/db/migrations/serializer.py TypeSerializer.serialize"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "return \"%s.%s\" % (module, self.value.__qualname__), {\"import %s\" % module}",
       "newer_fix": "(models.Model, \"models.Model\", ['from django.db import models']),",
@@ -592,6 +881,7 @@
         "django/views/debug.py SafeExceptionReporterFilter.cleanse_setting"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "is_sensitive = self.hidden_settings.search(key)",
       "newer_fix": "if key == settings.SESSION_COOKIE_NAME:",
@@ -608,6 +898,7 @@
         "django/db/models/fields/json.py KeyTransformIsNull.as_sqlite"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "return HasKey(self.lhs.lhs, self.lhs.key_name).as_sql(",
       "newer_fix": "return HasKeyOrArrayIndex(self.lhs.lhs, self.lhs.key_name).as_sql(",
@@ -623,6 +914,7 @@
         "django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "if self.instance.pk is None:",
       "newer_fix": "if self.instance.pk is None:",
@@ -638,6 +930,7 @@
         "django/core/management/commands/migrate.py Command.handle"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 2,
       "older_fix": "if options['prune']:",
       "newer_fix": "if options[\"check_unapplied\"]:",
@@ -655,6 +948,7 @@
         "django/db/models/constraints.py UniqueConstraint.__repr__"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 3,
       "older_fix": "'' if not self.include else ' include=%s' % repr(self.include),",
       "newer_fix": "else \" violation_error_code=%r\" % self.violation_error_code",
@@ -672,6 +966,7 @@
         "django/db/migrations/operations/models.py CreateModel.reduce"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 8,
       "older_fix": "elif isinstance(operation, AlterModelOptions) and self.name_lower == operation.name_lower:",
       "newer_fix": "isinstance(operation, AlterModelManagers)",
@@ -688,6 +983,7 @@
         "django/db/models/fields/files.py FileField.deconstruct"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 8,
       "older_fix": "kwargs['storage'] = getattr(self, '_storage_callable', self.storage)",
       "newer_fix": "storage = getattr(self, \"_storage_callable\", self.storage)",
@@ -704,6 +1000,7 @@
         "django/db/models/sql/query.py Query.get_aggregation"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "or getattr(annotation, \"contains_over_clause\", True)",
       "newer_fix": "getattr(self.annotations[ref], \"contains_over_clause\", True)",
@@ -720,6 +1017,7 @@
         "django/db/models/sql/query.py Query.get_aggregation"
       ],
       "strength": "strong",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "getattr(self.annotations[ref], \"subquery\", False)",
       "newer_fix": "getattr(self.annotations[ref], \"contains_over_clause\", True)",
@@ -736,6 +1034,7 @@
         "django/db/models/expressions.py CombinedExpression.as_sql"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 4,
       "older_fix": "if self.connector == self.SUB and lhs_type in datetime_fields and lhs_type == rhs_type:",
       "newer_fix": "if self.connector == self.SUB and lhs_type in datetime_fields and lhs_type == rhs_type:",
@@ -752,6 +1051,7 @@
         "django/utils/html.py urlize"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 8,
       "older_fix": "middle_unescaped = html.unescape(middle)",
       "newer_fix": "punctuation_count = len(middle_unescaped) - len(stripped)",
@@ -768,6 +1068,7 @@
         "django/template/defaultfilters.py floatformat"
       ],
       "strength": "medium",
+      "list": 1,
       "public_fixes": 8,
       "older_fix": "input_val = str(text)",
       "newer_fix": "if not m and p <= 0:",
@@ -784,11 +1085,31 @@
         "django/db/models/fields/__init__.py Field.__hash__"
       ],
       "strength": "weak",
+      "list": 1,
       "public_fixes": 8,
       "older_fix": "return hash(self.creation_counter)",
       "newer_fix": "return hash(self.creation_counter)",
       "why": "The older fix changed the hash line that the newer fix restores",
       "reason": "All 8 public agents fix the bug"
+    },
+    {
+      "issue": "django__django-16263",
+      "created": "2022-11-06",
+      "title": "Strip unused annotations from count queries",
+      "older": "django__django-12185",
+      "older_title": "Window expression are not allowed in conditional statements used only in the SELECT clause.",
+      "functions": [
+        "django/db/models/query_utils.py Q.resolve_expression",
+        "django/db/models/sql/query.py Query._add_q",
+        "django/db/models/sql/query.py Query.build_filter"
+      ],
+      "strength": "weak",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "check_filterable=check_filterable,",
+      "newer_fix": "summarize=summarize,",
+      "why": "The older fix passes a new argument through the same three functions that the newer fix changes",
+      "reason": "Older bug 11062 helps more"
     }
   ]
 }
