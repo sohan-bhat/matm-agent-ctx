@@ -35,6 +35,10 @@ def item(chunk):
     return {"id": chunk["id"], "kind": "card", "body": body}
 
 
+def older(chunks, row, dates, tests):
+    return [c for c in chunks if dates[c["issue"]] < row["created_at"] and c["issue"] not in tests]
+
+
 def search(text, chunks):
     from matmctx import matm
 
@@ -45,5 +49,7 @@ def search(text, chunks):
 def section(chunk):
     if chunk is None:
         return ""
-    steps = "\n\n".join(f"Step {chunk['first'] + k}\nCommand\n{s['command']}\nOutput\n{s['output']}" for k, s in enumerate(chunk["steps"]))
-    return MEMORY.format(title=chunk["text"].strip().splitlines()[0].strip(), steps=steps)
+    parts = [f"Step {chunk['first'] + k}\nCommand\n{s['command']}\nOutput\n{s['output']}" for k, s in enumerate(chunk["steps"])]
+    if chunk.get("change"):
+        parts.append(f"Final change\n{chunk['change']}")
+    return MEMORY.format(title=chunk["text"].strip().splitlines()[0].strip(), steps="\n\n".join(parts))
