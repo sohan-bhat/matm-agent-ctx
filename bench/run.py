@@ -49,10 +49,10 @@ def patch_of(name, base):
 
 
 def chunk_for(stage, row, side):
-    s = STAGES[stage]
-    issue, chunks = row["instance_id"], memory.load(s.memory)
     if side == "off":
         return None
+    s = STAGES[stage]
+    issue, chunks = row["instance_id"], memory.load(s.memory)
     if side == "hand":
         chunk = next((c for c in chunks if c["for"] == issue), None)
         allowed = {x["older"] for x in data.bugs("test", s.round)["test"] if x["issue"] == issue}
