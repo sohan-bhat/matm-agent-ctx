@@ -1,0 +1,71 @@
+{
+  "dataset": "SWE-bench/SWE-bench",
+  "revision": "c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2",
+  "memory": [
+    {
+      "issue": "django__django-10939",
+      "created": "2019-02-05",
+      "title": "ModelAdmin with custom widgets, inlines, and filter_horizontal can merge media in broken order"
+    },
+    {
+      "issue": "django__django-11551",
+      "created": "2019-07-09",
+      "title": "admin.E108 is raised on fields accessible only via instance."
+    },
+    {
+      "issue": "django__django-11749",
+      "created": "2019-09-05",
+      "title": "call_command fails when argument of required mutually exclusive group is passed in kwargs."
+    },
+    {
+      "issue": "django__django-11885",
+      "created": "2019-10-08",
+      "title": "Combine fast delete queries"
+    },
+    {
+      "issue": "django__django-11991",
+      "created": "2019-10-30",
+      "title": "Add support for adding non-key columns to indexes"
+    },
+    {
+      "issue": "django__django-12062",
+      "created": "2019-11-13",
+      "title": "Allow disabling of all migrations during tests"
+    },
+    {
+      "issue": "django__django-12830",
+      "created": "2020-04-30",
+      "title": "Add an absolute_max parameter to formset_factory"
+    },
+    {
+      "issue": "django__django-13265",
+      "created": "2020-08-02",
+      "title": "AlterOrderWithRespectTo() with ForeignKey crash when _order is included in Index()."
+    },
+    {
+      "issue": "django__django-13589",
+      "created": "2020-10-22",
+      "title": "Saving parent object after setting on child leads to unexpected data loss in bulk_create()."
+    },
+    {
+      "issue": "django__django-13693",
+      "created": "2020-11-18",
+      "title": "django-admin runserver and get_child_arguments() crashes on Windows and Python < 3.8."
+    },
+    {
+      "issue": "django__django-14109",
+      "created": "2021-03-10",
+      "title": "Change automatic migration naming from date-based to operation-based"
+    },
+    {
+      "issue": "django__django-15037",
+      "created": "2021-10-30",
+      "title": "Foreign key to a specific field is not handled in inspectdb"
+    },
+    {
+      "issue": "django__django-15669",
+      "created": "2022-05-06",
+      "title": "Create --update flag for makemigrations management command, mimicking South's one."
+    }
+  ]
+}
