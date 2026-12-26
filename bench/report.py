@@ -6,7 +6,7 @@ from matplotlib.patches import Circle
 
 from . import data, pick, plan
 from .config import AGENTS
-from .table import gaps, summary
+from .table import SIDES, gaps, summary
 
 INK, SOFT, LINE, RING, FIXED = "#191919", "#666666", "#e7e7e7", "#b5b5b5", "#257de0"
 NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.6"}
@@ -37,9 +37,9 @@ class Page:
         self.fig.savefig(path, metadata={"Title": self.title, "Creator": None, "Producer": None, "CreationDate": None})
 
 
-def screen_page(rows, path):
-    bugs, kept = data.bugs("screen", 2), pick.kept(rows)
-    page = Page("Haiku 5.5 on 40 hard Django bugs", 1.75 + 0.225 * len(bugs["screen"]))
+def screen_page(rows, path, round=2):
+    bugs, kept = data.bugs("screen", round), pick.kept(rows, round)
+    page = Page(f"Haiku 5.5 on {len(bugs['screen'])} hard Django bugs", 1.75 + 0.225 * len(bugs["screen"]))
     legend(page)
     y = 1.5
     columns = (("Bug", LEFT, "left"), ("Title", 1.2, "left"), ("Fixed by public agents", 5.6, "center"), ("Tries", 6.75, "center"), ("Kept", RIGHT, "right"))
@@ -76,25 +76,31 @@ def grid_page(rows, path, round=1):
     if round == 1:
         title, height = "Django bugs fixed with and without shared memory", 11
         center, gap = {s: 2.95 + 1.4 * k + 0.15 * (k > 1) for k, s in enumerate(sides)}, 0.36
-    else:
+    elif round == 2:
         title, height = "Hard Django bugs fixed with and without shared memory", 5.6 + ROW * len(data.issues("test", round))
         center, gap = {s: 2.72 + 1.45 * k + 0.1 * (k > 1) for k, s in enumerate(sides)}, 0.28
+    else:
+        title, height = "Django bugs fixed with word-match and hand-picked memory", 4.0 + ROW * len(data.issues("test", round))
+        sides = [("haiku", m) for m in ("off", "word", "hand")]
+        center, gap = {s: 3.35 + 1.85 * k for k, s in enumerate(sides)}, 0.3
     page = Page(title, height)
     legend(page)
     y = 1.52
-    for a in AGENTS:
-        page.text((center[a, "off"] + center[a, "on"]) / 2, y, NAMES[a], "center", weight="bold")
+    for a in dict(sides):
+        x = [center[s] for s in sides if s[0] == a]
+        page.text((x[0] + x[-1]) / 2, y, NAMES[a], "center", weight="bold")
     y += 0.25
     for s in sides:
-        page.text(center[s], y, "memory" if s[1] == "on" else "no memory", "center", color=SOFT)
+        page.text(center[s], y, SIDES[s[1]], "center", color=SOFT)
     page.text(1.45, y, "memory from", color=SOFT)
-    for part, label in (("test", "Test bugs"), ("memory", "Bugs that filled the memory")):
+    for part, label in (("test", "Test bugs"), ("memory", "Bugs that filled the memory"))[:2 if round < 3 else 1]:
         page.text(LEFT, y, label, weight="bold")
         page.line(y + 0.18, INK)
         for issue in data.issues(part, round) if part == "test" or round == 1 else ():
             y += ROW
             page.text(LEFT, y + 0.03, plan.number(issue))
-            page.text(1.45, y + 0.03, " ".join(sorted({r["chunk"].split("-")[1] for r in rows if r["issue"] == issue and r["chunk"]})))
+            chunks = {r["memory"]: r["chunk"].split("-")[1] for r in rows if r["issue"] == issue and r["chunk"]}
+            page.text(1.45, y + 0.03, " ".join(chunks[m] for m in SIDES if m in chunks))
             for s in sides:
                 tries = sorted((r for r in rows if r["issue"] == issue and (r["agent"], r["memory"]) == s), key=lambda r: int(r["try"]))
                 for k, r in enumerate(tries):
@@ -118,7 +124,7 @@ def grid_page(rows, path, round=1):
             page.text(LEFT, y + 0.25, "without, average per bug", weight="bold")
             for g in gaps(rows, round):
                 if g["column"] == "passed":
-                    x = (center[g["agent"], "off"] + center[g["agent"], "on"]) / 2
+                    x = center[g["agent"], g["memory"]] if round == 3 else (center[g["agent"], "off"] + center[g["agent"], "on"]) / 2
                     page.text(x, y + 0.07, f"{points(g['gap'])} points", "center", weight="bold")
                     page.text(x, y + 0.25, f"95% range {points(g['low'])} to {points(g['high'])}", "center")
             y += 0.2
@@ -130,6 +136,6 @@ if __name__ == "__main__":
     stage = plan.STAGES[sys.argv[1] if len(sys.argv) > 1 else "test"]
     path = sys.argv[2] if len(sys.argv) > 2 else stage.csv.with_suffix(".pdf")
     if stage.part == "screen":
-        screen_page(plan.rows(stage.csv), path)
+        screen_page(plan.rows(stage.csv), path, stage.round)
     else:
         grid_page(plan.rows(stage.csv), path, stage.round)
