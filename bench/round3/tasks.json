@@ -1,0 +1,192 @@
+{
+  "dataset": "SWE-bench/SWE-bench",
+  "revision": "c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2",
+  "skipped": [
+    "sonnet-10939-off-1"
+  ],
+  "test": [
+    {
+      "issue": "django__django-13097",
+      "created": "2020-06-22",
+      "title": "formsets with can_delete=True shouldn't add delete field to extra forms",
+      "older": "django__django-12830",
+      "older_title": "Add an absolute_max parameter to formset_factory",
+      "functions": [
+        "django/forms/formsets.py formset_factory",
+        "django/forms/models.py inlineformset_factory",
+        "django/forms/models.py modelformset_factory"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "absolute_max=absolute_max)",
+      "newer_fix": "absolute_max=absolute_max, can_delete_extra=can_delete_extra)",
+      "why": "The older fix shows each place that passes a new argument through the formset functions",
+      "screen_fixes": 2,
+      "run": "sonnet-12830-off-1"
+    },
+    {
+      "issue": "django__django-13355",
+      "created": "2020-08-27",
+      "title": "Optimize django.forms.widgets.Media.__add__.",
+      "older": "django__django-10939",
+      "older_title": "ModelAdmin with custom widgets, inlines, and filter_horizontal can merge media in broken order",
+      "functions": [
+        "django/forms/widgets.py Media.__add__"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "combined._css_lists = self._css_lists + other._css_lists",
+      "newer_fix": "if item and item not in self._css_lists:",
+      "why": "The older fix joins the lists without a test for duplicates, which causes the newer bug",
+      "screen_fixes": 1,
+      "run": "sonnet-10939-off-2"
+    },
+    {
+      "issue": "django__django-13466",
+      "created": "2020-09-29",
+      "title": "Required mutually exclusive groups don't work with boolean arguments.",
+      "older": "django__django-11749",
+      "older_title": "call_command fails when argument of required mutually exclusive group is passed in kwargs.",
+      "functions": [
+        "django/core/management/__init__.py call_command"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "'{}={}'.format(min(opt.option_strings), arg_options[opt.dest])",
+      "newer_fix": "if isinstance(opt, (_AppendConstAction, _CountAction, _StoreConstAction))",
+      "why": "The older fix passes the options of a required group as name=value text, which causes the newer bug for flags",
+      "screen_fixes": 2,
+      "run": "haiku-11749-off-1"
+    },
+    {
+      "issue": "django__django-13915",
+      "created": "2021-01-19",
+      "title": "Drop support for Python 3.6 & 3.7.",
+      "older": "django__django-13693",
+      "older_title": "django-admin runserver and get_child_arguments() crashes on Windows and Python < 3.8.",
+      "functions": [
+        "django/utils/autoreload.py get_child_arguments"
+      ],
+      "strength": "weak",
+      "list": 1,
+      "public_fixes": 3,
+      "older_fix": "return [str(exe_entrypoint), *sys.argv[1:]]",
+      "newer_fix": "return [exe_entrypoint, *sys.argv[1:]]",
+      "why": "The older fix added the str() calls that the newer fix removes",
+      "screen_fixes": 1,
+      "run": "haiku-13693-off-1"
+    },
+    {
+      "issue": "django__django-14722",
+      "created": "2021-07-31",
+      "title": "Moving a unique constraint from unique_together to Field.unique generate an invalid migration.",
+      "older": "django__django-13265",
+      "older_title": "AlterOrderWithRespectTo() with ForeignKey crash when _order is included in Index().",
+      "functions": [
+        "django/db/migrations/autodetector.py MigrationAutodetector._detect_changes"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "self.generate_altered_order_with_respect_to()",
+      "newer_fix": "self.generate_removed_altered_unique_together()",
+      "why": "The older fix repairs a wrong order of operations by moving one call, and the newer fix does the same",
+      "screen_fixes": 1,
+      "run": "haiku-13265-off-2"
+    },
+    {
+      "issue": "django__django-14725",
+      "created": "2021-08-01",
+      "title": "Provide a way for model formsets to disallow new object creation",
+      "older": "django__django-12830",
+      "older_title": "Add an absolute_max parameter to formset_factory",
+      "functions": [
+        "django/forms/models.py inlineformset_factory",
+        "django/forms/models.py modelformset_factory"
+      ],
+      "strength": "medium",
+      "list": 1,
+      "public_fixes": 2,
+      "older_fix": "'absolute_max': absolute_max,",
+      "newer_fix": "'edit_only': edit_only,",
+      "why": "The older fix shows each place that passes a new argument through both formset functions",
+      "screen_fixes": 3,
+      "run": "sonnet-12830-off-1"
+    },
+    {
+      "issue": "django__django-15135",
+      "created": "2021-11-27",
+      "title": "Saving parent object after setting on child leads to unexpected data loss in bulk_update().",
+      "older": "django__django-13589",
+      "older_title": "Saving parent object after setting on child leads to unexpected data loss in bulk_create().",
+      "functions": [
+        "django/db/models/base.py Model._prepare_related_fields_for_save"
+      ],
+      "strength": "strong",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "def _prepare_related_fields_for_save(self, operation_name):",
+      "newer_fix": "obj._prepare_related_fields_for_save(operation_name='bulk_update', fields=fields)",
+      "why": "The older fix created the function that the newer fix calls for bulk_update",
+      "screen_fixes": 2,
+      "run": "haiku-13589-off-1"
+    },
+    {
+      "issue": "django__django-15819",
+      "created": "2022-07-04",
+      "title": "inspectdb should generate related_name on same relation links.",
+      "older": "django__django-15037",
+      "older_title": "Foreign key to a specific field is not handled in inspectdb",
+      "functions": [
+        "django/core/management/commands/inspectdb.py Command.handle_inspection"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "extra_params['to_field'] = ref_db_column",
+      "newer_fix": "extra_params[\"related_name\"] = \"%s_%s_set\" % (",
+      "why": "The older fix adds a field option through extra_params, and the newer fix adds one more option the same way",
+      "screen_fixes": 2,
+      "run": "haiku-15037-off-1"
+    },
+    {
+      "issue": "django__django-16117",
+      "created": "2022-09-26",
+      "title": "Generated migration file is not detected by django because of the name of newly generated migration file",
+      "older": "django__django-14109",
+      "older_title": "Change automatic migration naming from date-based to operation-based",
+      "functions": [
+        "django/db/migrations/migration.py Migration.suggest_name"
+      ],
+      "strength": "medium",
+      "list": 1,
+      "public_fixes": 1,
+      "older_fix": "fragments = [name for name in raw_fragments if name]",
+      "newer_fix": "fragments = [re.sub(r\"\\W+\", \"_\", name) for name in raw_fragments if name]",
+      "why": "The older fix builds the file name from the operations, which causes the newer bug",
+      "screen_fixes": 2,
+      "run": "sonnet-14109-off-3"
+    },
+    {
+      "issue": "django__django-16757",
+      "created": "2023-04-12",
+      "title": "Admin check for reversed foreign key used in \"list_display\"",
+      "older": "django__django-11551",
+      "older_title": "admin.E108 is raised on fields accessible only via instance.",
+      "functions": [
+        "django/contrib/admin/checks.py ModelAdminChecks._check_list_display_item"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "field = getattr(obj.model, item)",
+      "newer_fix": "getattr(field, \"rel\", None) and field.rel.field.many_to_one",
+      "why": "The older fix takes the attribute from the model but tests only for many-to-many fields, which causes the newer bug",
+      "screen_fixes": 1,
+      "run": "haiku-11551-off-1"
+    }
+  ]
+}
