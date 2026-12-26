@@ -48,7 +48,7 @@ def bug(n, patch, date):
 def test_pairs_share_a_changed_function(source):
     docs = PATCH.split("@@")[0] + '@@ -10,3 +10,3 @@ class Client:\n     def stop(self):\n-        """Stop the client."""\n+        """Stop the client now."""\n         return None\n'
     rows = [bug(3, PATCH, "2021-01-01"), bug(1, PATCH, "2020-01-01"), bug(2, docs, "2020-06-01")]
-    assert pair.pairs(rows) == [("django__django-3", "django__django-1", ["client.py Client.run"])]
+    assert [(a["instance_id"], b["instance_id"], c) for a, b, c in pair.pairs(rows)] == [("django__django-3", "django__django-1", ["client.py Client.run"])]
 
 
 def test_hand_memory_holds_the_read_step_and_the_change(tmp_path):
@@ -69,10 +69,26 @@ def test_hand_memory_holds_the_read_step_and_the_change(tmp_path):
         hand.build(tmp_path, "django__django-1", "django__django-3", "")
 
 
-def test_word_memory_is_older_than_the_bug():
-    chunks = [{"id": str(n), "issue": f"django__django-{n}"} for n in (1, 2, 3, 4)]
-    dates = {f"django__django-{n}": f"202{n}-01-01T00:00:00Z" for n in (1, 2, 3, 4)}
-    assert [c["id"] for c in memory.older(chunks, bug(3, "", "2023-01-01T00:00:00Z"), dates, ["django__django-2"])] == ["1"]
+def test_status_drops_later_code_and_one_issue_text():
+    old, new = (bug(n, "", f"202{n}-01-01") | {"problem_statement": f"Title {n}\n\nText"} for n in (1, 2))
+    dates = {"django__django-1": "2021-01-01", "django__django-2": "2022-01-01"}
+    assert pair.status(new, old, dates) == "stays"
+    assert pair.status(new, old | {"problem_statement": "Title 2"}, dates) == "same issue text"
+    assert pair.status(new, old, dates | {"django__django-1": "2023-01-01"}) == "older bug has later code"
+
+
+def test_answer_holds_lines_that_only_the_newer_fix_has():
+    old = bug(1, PATCH, "2020-01-01")
+    fix = '+    env["PGPASSWORD"] = password\n+    # a comment that is long enough\n+    parser.add_argument(\n+    env["PGSSLMODE"] = str(mode)\n+    x = 1'
+    assert pair.answer(bug(2, fix, "2021-01-01"), old) == {"env['PGSSLMODE'] = str(mode)"}
+
+
+def test_word_memory_is_older_and_holds_no_answer():
+    rows = [bug(n, "+        env['PGSSLMODE'] = str(mode)" if n == 4 else "", f"202{n}-01-01") for n in (1, 2, 3, 4, 5)]
+    chunks = [{"id": str(n), "issue": f"django__django-{n}", "text": "T", "first": 1, "steps": []} for n in (1, 2, 3, 4, 5)]
+    chunks.append(chunks[0] | {"id": "6", "steps": [{"command": 'env["PGSSLMODE"] =  str(mode)', "output": ""}]})
+    dates = {f"django__django-{n}": f"202{n}-01-01" for n in (1, 2, 4, 5)} | {"django__django-3": "2029-01-01"}
+    assert [c["id"] for c in memory.usable(chunks, rows[3], rows, dates, ["django__django-2"])] == ["1"]
 
 
 def test_rounds_1_and_2_keep_the_same_data():
@@ -100,7 +116,7 @@ def save_screen(fixes):
 
 
 def save_run(folder, name, patch=PATCH, passed=1):
-    run = folder / name
+    run = folder / name / name
     run.mkdir(parents=True)
     agent, n = name.split("-")[:2]
     (run / "row.json").write_text(json.dumps({"passed": passed, "issue": f"django__django-{n}", "agent": agent}))
@@ -109,7 +125,8 @@ def save_run(folder, name, patch=PATCH, passed=1):
 
 
 def test_lock_takes_the_strongest_pair_with_a_passing_run(round3):
-    rows = [bug(1, PATCH, "2020-01-01") | {"problem_statement": "Use PGPASSWORD"}, *(bug(n, PATCH, f"202{n}-01-01") | {"problem_statement": "New"} for n in (3, 4, 5))]
+    fix = PATCH.replace("env['PGPASSWORD'] = password", "env['PGPASSWORD'] = str(password)")
+    rows = [bug(1, PATCH, "2020-01-01") | {"problem_statement": "Use PGPASSWORD"}, *(bug(n, fix, f"202{n}-01-01") | {"problem_statement": "New"} for n in (3, 4, 5))]
     save_screen({3: 2, 4: 3})
     with pytest.raises(SystemExit, match="needs 5 more runs"):
         hand.fill(rows)
@@ -117,12 +134,20 @@ def test_lock_takes_the_strongest_pair_with_a_passing_run(round3):
     assert [x["issue"] for x in hand.fill(rows)["memory"]] == ["django__django-1"]
     save_run(round3 / "runs", "haiku-1-off-1", passed=0)
     save_run(round3 / "runs", "haiku-1-off-2", PATCH.replace("def run", "def other").split("@@")[0])
+    save_run(round3 / "runs", "haiku-1-off-3", fix)
     save_run(round3 / "runs", "sonnet-1-off-1")
     made, chunks = hand.lock(rows, round3 / "runs")
     assert [(t["issue"], t["run"], t["screen_fixes"]) for t in made["test"]] == [("django__django-4", "sonnet-1-off-1", 3)]
     assert [(c["id"], c["for"], c["issue"]) for c in chunks] == [("sonnet-1-for-4", "django__django-4", "django__django-1")]
-    with pytest.raises(SystemExit, match="Only 0 pairs"):
+    with pytest.raises(SystemExit, match="Only 0 pairs have a memory. Start more fill3 runs for 1\\."):
         hand.lock(rows, round3 / "runs", ["sonnet-1-off-1"])
+
+
+def test_start_takes_more_than_one_text(round3):
+    save_screen({3: 0, 4: 0})
+    assert plan.start("screen3", "off-1 django") == ["haiku-5-off-1"]
+    assert plan.start("screen3", "5-off-2 5-off-4") == ["haiku-5-off-2", "haiku-5-off-4"]
+    assert len(plan.start("screen3")) == 5
 
 
 def test_test3_needs_a_memory_for_every_bug(round3):
