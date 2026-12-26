@@ -10,7 +10,7 @@
     "same_issue": 7,
     "read": 206,
     "helpful": 86,
-    "screen": 57
+    "screen": 73
   },
   "rules": [
     "The test holds the first 10 pairs in this order that Haiku fixes 1 to 3 times out of 5 and that have a memory",
@@ -483,6 +483,23 @@
       "why": "The older fix shows each place that a new unique constraint option needs"
     },
     {
+      "issue": "django__django-11019",
+      "created": "2019-02-23",
+      "title": "Merging 3 or more media objects can throw unnecessary MediaOrderConflictWarnings",
+      "older": "django__django-10939",
+      "older_title": "ModelAdmin with custom widgets, inlines, and filter_horizontal can merge media in broken order",
+      "functions": [
+        "django/forms/widgets.py Media._css",
+        "django/forms/widgets.py Media._js"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "js = self.merge(js, obj)",
+      "newer_fix": "return self.merge(*self._js_lists)",
+      "why": "The older fix keeps the lists apart but still merges two at a time, and the newer fix merges all at once"
+    },
+    {
       "issue": "django__django-12185",
       "created": "2019-12-05",
       "title": "Window expression are not allowed in conditional statements used only in the SELECT clause.",
@@ -548,6 +565,39 @@
       "why": "The older fix puts the alias into GROUP BY, which causes the newer bug"
     },
     {
+      "issue": "django__django-12748",
+      "created": "2020-04-18",
+      "title": "Add support to reset sequences on SQLite",
+      "older": "django__django-12733",
+      "older_title": "Use PostgreSQL TRUNCATE … RESTART IDENTITY keyword to reset sequences in sql_flush()",
+      "functions": [
+        "django/db/backends/sqlite3/operations.py DatabaseOperations.sql_flush"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "def sql_flush(self, style, tables, *, reset_sequences=False, allow_cascade=False):",
+      "newer_fix": "if reset_sequences:",
+      "why": "The older fix added the reset_sequences argument that SQLite does not use yet"
+    },
+    {
+      "issue": "django__django-12910",
+      "created": "2020-05-13",
+      "title": "Replace Command.requires_system_checks = True by something like Command.required_system_checks = '__all__'",
+      "older": "django__django-12869",
+      "older_title": "collectstatic doesn't run staticfiles checks.",
+      "functions": [
+        "django/contrib/staticfiles/management/commands/collectstatic.py Command.add_arguments",
+        "django/contrib/staticfiles/management/commands/collectstatic.py Command.handle"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "self.check(tags=[Tags.staticfiles])",
+      "newer_fix": "requires_system_checks = [Tags.staticfiles]",
+      "why": "The older fix added the skip option and the check call that the newer fix replaces with one list of tags"
+    },
+    {
       "issue": "django__django-12912",
       "created": "2020-05-14",
       "title": "Alias used in aggregate filtering is incorrect.",
@@ -562,6 +612,56 @@
       "older_fix": "if selected_annotation == expr:",
       "newer_fix": "if selected_annotation is expr:",
       "why": "The older fix compares expressions with ==, which causes the newer bug"
+    },
+    {
+      "issue": "django__django-12928",
+      "created": "2020-05-17",
+      "title": "Implement autoreload behaviour for cached template loader",
+      "older": "django__django-11584",
+      "older_title": "[FATAL] FileNotFoundError with runserver command inside Docker container",
+      "functions": [
+        "django/utils/translation/reloader.py watch_for_translation_changes"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "sender.watch_dir(path, '**/*.mo')",
+      "newer_fix": "sender.watch_dir(directory, '**/*')",
+      "why": "The older fix shows how the translation handler watches folders, and the newer fix adds the same kind of handler for templates"
+    },
+    {
+      "issue": "django__django-12953",
+      "created": "2020-05-22",
+      "title": "Check that CheckConstraint.check and UniqueConstraint.condition don't span joins.",
+      "older": "django__django-12856",
+      "older_title": "Add check for fields of UniqueConstraints.",
+      "functions": [
+        "django/db/models/base.py Model._check_constraints"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "errors.extend(cls._check_local_fields(fields, 'constraints'))",
+      "newer_fix": "fields.add(field_name)",
+      "why": "The older fix checks the fields of a constraint, and the newer fix sends more fields to the same check"
+    },
+    {
+      "issue": "django__django-13097",
+      "created": "2020-06-22",
+      "title": "formsets with can_delete=True shouldn't add delete field to extra forms",
+      "older": "django__django-12830",
+      "older_title": "Add an absolute_max parameter to formset_factory",
+      "functions": [
+        "django/forms/formsets.py formset_factory",
+        "django/forms/models.py inlineformset_factory",
+        "django/forms/models.py modelformset_factory"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "absolute_max=absolute_max)",
+      "newer_fix": "absolute_max=absolute_max, can_delete_extra=can_delete_extra)",
+      "why": "The older fix shows each place that passes a new argument through the formset functions"
     },
     {
       "issue": "django__django-13112",
@@ -612,6 +712,22 @@
       "why": "The older fix added the lazy wrapper, which causes the newer bug, and shows why the wrapper exists"
     },
     {
+      "issue": "django__django-13355",
+      "created": "2020-08-27",
+      "title": "Optimize django.forms.widgets.Media.__add__.",
+      "older": "django__django-10939",
+      "older_title": "ModelAdmin with custom widgets, inlines, and filter_horizontal can merge media in broken order",
+      "functions": [
+        "django/forms/widgets.py Media.__add__"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "combined._css_lists = self._css_lists + other._css_lists",
+      "newer_fix": "if item and item not in self._css_lists:",
+      "why": "The older fix joins the lists without a test for duplicates, which causes the newer bug"
+    },
+    {
       "issue": "django__django-13406",
       "created": "2020-09-10",
       "title": "Queryset with values()/values_list() crashes when recreated from a pickled query.",
@@ -626,6 +742,25 @@
       "older_fix": "def query(self, value):",
       "newer_fix": "if value.values_select:",
       "why": "The older fix added the setter where the newer fix goes"
+    },
+    {
+      "issue": "django__django-13495",
+      "created": "2020-10-05",
+      "title": "Trunc() function take tzinfo param into account only when DateTimeField() are used as output_field",
+      "older": "django__django-11138",
+      "older_title": "TIME_ZONE value in DATABASES settings is not used when making dates timezone-aware on MySQL, SQLite, and Oracle.",
+      "functions": [
+        "django/db/backends/mysql/operations.py DatabaseOperations._convert_field_to_tz",
+        "django/db/backends/oracle/operations.py DatabaseOperations._convert_field_to_tz",
+        "django/db/backends/sqlite3/base.py DatabaseWrapper.get_new_connection",
+        "django/db/backends/sqlite3/operations.py DatabaseOperations._convert_tznames_to_sql"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "field_name = \"CONVERT_TZ(%s, '%s', '%s')\" % (field_name, self.connection.timezone_name, tzname)",
+      "newer_fix": "field_name = self._convert_field_to_tz(field_name, tzname)",
+      "why": "The older fix shows how each database converts a column to another time zone"
     },
     {
       "issue": "django__django-13667",
@@ -694,6 +829,41 @@
       "why": "The older fix compares raw folder settings with full paths, which causes the newer bug"
     },
     {
+      "issue": "django__django-14463",
+      "created": "2021-05-29",
+      "title": "Add the ability to define comments in table / columns",
+      "older": "django__django-13207",
+      "older_title": "Custom collations",
+      "functions": [
+        "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field",
+        "django/db/backends/mysql/introspection.py DatabaseIntrospection.get_table_description",
+        "django/db/backends/oracle/introspection.py DatabaseIntrospection.get_table_description",
+        "django/db/backends/postgresql/introspection.py DatabaseIntrospection.get_table_description"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "sql += self._collate_sql(collation)",
+      "newer_fix": "yield self._comment_sql(field.db_comment)",
+      "why": "The older fix shows each place that a new column option needs"
+    },
+    {
+      "issue": "django__django-14722",
+      "created": "2021-07-31",
+      "title": "Moving a unique constraint from unique_together to Field.unique generate an invalid migration.",
+      "older": "django__django-13265",
+      "older_title": "AlterOrderWithRespectTo() with ForeignKey crash when _order is included in Index().",
+      "functions": [
+        "django/db/migrations/autodetector.py MigrationAutodetector._detect_changes"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "self.generate_altered_order_with_respect_to()",
+      "newer_fix": "self.generate_removed_altered_unique_together()",
+      "why": "The older fix repairs a wrong order of operations by moving one call, and the newer fix does the same"
+    },
+    {
       "issue": "django__django-14725",
       "created": "2021-08-01",
       "title": "Provide a way for model formsets to disallow new object creation",
@@ -709,6 +879,22 @@
       "older_fix": "'absolute_max': absolute_max,",
       "newer_fix": "'edit_only': edit_only,",
       "why": "The older fix shows each place that passes a new argument through both formset functions"
+    },
+    {
+      "issue": "django__django-15018",
+      "created": "2021-10-22",
+      "title": "call_command() fails when required mutually exclusive arguments use the same `dest`.",
+      "older": "django__django-11749",
+      "older_title": "call_command fails when argument of required mutually exclusive group is passed in kwargs.",
+      "functions": [
+        "django/core/management/__init__.py call_command"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "(opt.required or opt in mutually_exclusive_required_options)",
+      "newer_fix": "opt_dest_count = sum(v == opt.dest for v in opt_mapping.values())",
+      "why": "The older fix adds every option of a required group to the arguments, which causes the newer bug"
     },
     {
       "issue": "django__django-15375",
@@ -775,6 +961,43 @@
       "why": "The older fix adds the ordering without the name of the relation, which causes the newer bug"
     },
     {
+      "issue": "django__django-15819",
+      "created": "2022-07-04",
+      "title": "inspectdb should generate related_name on same relation links.",
+      "older": "django__django-15037",
+      "older_title": "Foreign key to a specific field is not handled in inspectdb",
+      "functions": [
+        "django/core/management/commands/inspectdb.py Command.handle_inspection"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "extra_params['to_field'] = ref_db_column",
+      "newer_fix": "extra_params[\"related_name\"] = \"%s_%s_set\" % (",
+      "why": "The older fix adds a field option through extra_params, and the newer fix adds one more option the same way"
+    },
+    {
+      "issue": "django__django-16092",
+      "created": "2022-09-24",
+      "title": "Add Field.db_default for defining database defaults",
+      "older": "django__django-14463",
+      "older_title": "Add the ability to define comments in table / columns",
+      "functions": [
+        "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._alter_field",
+        "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._iter_column_sql",
+        "django/db/backends/oracle/introspection.py DatabaseIntrospection.get_table_description",
+        "django/db/models/fields/__init__.py Field.__init__",
+        "django/db/models/fields/__init__.py Field.check",
+        "django/db/models/fields/__init__.py Field.deconstruct"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "yield self._comment_sql(field.db_comment)",
+      "newer_fix": "yield f\"DEFAULT {default_sql}\"",
+      "why": "The older fix shows each place that a new database option of a field needs"
+    },
+    {
       "issue": "django__django-16117",
       "created": "2022-09-26",
       "title": "Generated migration file is not detected by django because of the name of newly generated migration file",
@@ -791,6 +1014,38 @@
       "why": "The older fix builds the file name from the operations, which causes the newer bug"
     },
     {
+      "issue": "django__django-16263",
+      "created": "2022-11-06",
+      "title": "Strip unused annotations from count queries",
+      "older": "django__django-11062",
+      "older_title": "Using an annotated field calculated with django.db.models.functions.Extract in aggregate results in ProgrammingError",
+      "functions": [
+        "django/db/models/sql/query.py Query.get_aggregation"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "if getattr(annotation, 'contains_aggregate', True)",
+      "newer_fix": "getattr(annotation, \"contains_aggregate\", True)",
+      "why": "The older fix checks each annotation for an aggregate, and the newer fix needs the same check"
+    },
+    {
+      "issue": "django__django-16322",
+      "created": "2022-11-23",
+      "title": "Django subtly produces incorrect query when the same keyword appears in both aggregate() and annotate()",
+      "older": "django__django-16263",
+      "older_title": "Strip unused annotations from count queries",
+      "functions": [
+        "django/db/models/sql/query.py Query.get_aggregation"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "annotation_mask |= inner_query.annotations[name].get_refs()",
+      "newer_fix": "annotation_mask |= aggregate.get_refs()",
+      "why": "The older fix tells new aggregates and annotations apart by name only, which causes the newer bug"
+    },
+    {
       "issue": "django__django-16408",
       "created": "2022-12-29",
       "title": "Multi-level FilteredRelation with select_related() may set wrong related object.",
@@ -805,6 +1060,22 @@
       "older_fix": "\"local_setter\": partial(local_setter, final_field),",
       "newer_fix": "else local_setter_noop",
       "why": "The older fix changes the setter that sets the wrong object"
+    },
+    {
+      "issue": "django__django-16757",
+      "created": "2023-04-12",
+      "title": "Admin check for reversed foreign key used in \"list_display\"",
+      "older": "django__django-11551",
+      "older_title": "admin.E108 is raised on fields accessible only via instance.",
+      "functions": [
+        "django/contrib/admin/checks.py ModelAdminChecks._check_list_display_item"
+      ],
+      "strength": "medium",
+      "list": 2,
+      "public_fixes": 0,
+      "older_fix": "field = getattr(obj.model, item)",
+      "newer_fix": "getattr(field, \"rel\", None) and field.rel.field.many_to_one",
+      "why": "The older fix takes the attribute from the model but tests only for many-to-many fields, which causes the newer bug"
     },
     {
       "issue": "django__django-16865",
