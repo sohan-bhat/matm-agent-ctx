@@ -57,7 +57,8 @@ def chunk_for(stage, row, side):
         chunk = next((c for c in chunks if c["for"] == issue), None)
         allowed = {x["older"] for x in data.bugs("test", s.round)["test"] if x["issue"] == issue}
     elif side == "word":
-        store = memory.usable(memory.load(STAGES["test2"].memory), row, data.rows(s.round), data.dates(), data.issues("test", s.round))
+        locked = data.bugs("test", s.round)
+        store = memory.usable(memory.load(STAGES["test2"].memory), row, data.rows(s.round), data.dates(), [t["issue"] for t in locked["test"]], locked["skipped"])
         chunk = memory.search(row["problem_statement"], store)
         allowed = data.issues("memory", 2)
     else:
