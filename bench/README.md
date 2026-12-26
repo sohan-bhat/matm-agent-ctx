@@ -33,7 +33,7 @@ Round 2 uses 40 harder bugs, keeps the bugs Haiku fixes 1 to 3 times out of 4, a
     .venv/bin/python -m bench.table test2
     .venv/bin/python -m bench.report test2
 
-Round 3 pairs each test bug with an older bug whose fix changed the same function, and tests no memory, the word-match memory from round 2 and a memory picked by hand with the real fixes.
+Round 3 pairs each test bug with an older bug whose fix changed the same function, and tests no memory, the word-match memory from round 2 and a memory picked by hand with the real fixes. Both memories leave out steps with a line that only the newer fix has.
 
     .venv/bin/python -m bench.pair
     gh workflow run round3.yml -f stage=screen3
@@ -41,7 +41,7 @@ Round 3 pairs each test bug with an older bug whose fix changed the same functio
     .venv/bin/python -m bench.table screen3
     .venv/bin/python -m bench.hand fill
     git add bench/round3 && git commit -m "Add the older bugs" && git push
-    gh workflow run round3.yml -f stage=fill3
+    gh workflow run round3.yml -f stage=fill3 -f match=off-1
     gh run download RUN_ID --dir runs
     .venv/bin/python -m bench.hand lock runs
     git add bench/round3 && git commit -m "Lock round 3 pairs" && git push
