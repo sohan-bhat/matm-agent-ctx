@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from bench import data, draw, memory, plan, run
+from bench import data, draw, memory, plan, run, table
 
 
 def bug(n, date, text="", patch=""):
@@ -122,3 +122,37 @@ def test_every_try_uses_the_locked_chunk(round4, monkeypatch):
         assert section and run.prompt_for(row, run.chunk_for("test4", row, m)).replace(section, "") == run.prompt_for(row, None)
     with pytest.raises(run.RunError, match="has no memory for django__django-5"):
         run.chunk_for("test4", bug(5, "2021-01-01"), "random")
+
+
+def ten(n, off, word, other):
+    return [{"agent": "haiku", "issue": f"django__django-{n}", "memory": m, "try": k, "passed": int(k <= fixed), "steps": steps, "tokens": 1000 * steps, "minutes": 1, "chunk": ""}
+            for m, fixed, steps in (("off", off, 4), ("word", word, 6), ("random", other, 7)) for k in range(1, 11)]
+
+
+def test_table_shows_only_the_count_until_every_run_is_done(round4):
+    (round4 / "tasks.json").write_text(json.dumps({"test": [{"issue": f"django__django-{n}"} for n in (8, 5, 3)]}))
+    rows = ten(8, 1, 5, 2) + ten(5, 2, 4, 3) + ten(3, 3, 9, 4)
+    assert table.markdown("test4") == "0 of 90 runs finished"
+    save("test4", rows[:-1])
+    assert table.markdown("test4") == "89 of 90 runs finished"
+    save("test4", rows)
+    text = table.markdown("test4")
+    assert "| haiku | no memory | 6 of 30 | 4.0 | 4,000 | 1.0 |" in text and "| haiku | random memory | 9 of 30 | 7.0 | 7,000 | 1.0 |" in text
+    lines = [x for x in text.split("\n") if " minus " in x and "| fixed |" in x]
+    assert [x.split(" | ")[1:4] for x in lines] == [["word-match memory minus no memory", "fixed", "+40 points"], ["word-match memory minus random memory", "fixed", "+30 points"],
+                                                    ["random memory minus no memory", "fixed", "+10 points"]]
+    assert lines[2].endswith("| +10 points to +10 points |") and lines[0].endswith("| -10 points to +90 points |")
+
+
+def test_screening_table_counts_kept_bugs(round4):
+    save("screen4", tries(8, (1, 0)) + tries(3, (1, 1)))
+    text = table.markdown("screen4").split("\n")
+    assert text[0] == "4 runs finished, 1 of 2 bugs kept"
+    assert text[-2:] == ["| 8 | 1 of 2 | 5.0 | 100 | 2 of 2 | yes |", "| 3 | 2 of 2 | 5.0 | 100 | 2 of 2 | no |"]
+
+
+def test_round4_workflow_starts_by_hand_and_lists_both_stages():
+    text = (data.HERE.parent / ".github" / "workflows" / "round4.yml").read_text()
+    assert text.split("\non:\n")[1].startswith("  workflow_dispatch:\n") and "pull_request" not in text and "schedule" not in text
+    options = text.split("options:\n")[1].split("      match:")[0].split()
+    assert [x for x in options if x != "-"] == [name for name, s in plan.STAGES.items() if s.round == 4]
