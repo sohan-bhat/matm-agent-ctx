@@ -1,0 +1,2 @@
+agent,issue,memory,try,passed,steps,tokens,minutes,chunk,input,cached,output,edit
+sonnet,django__django-13448,off,1,1,2,21017,0.4,,8997,9533,2487,2
