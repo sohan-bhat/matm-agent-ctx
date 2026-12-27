@@ -9,12 +9,13 @@ REVISION = "78f471bf655a3137b2e8a75af1501690ec009ec3"
 SHA256 = "030cfd7f2a704c4c0226e7f104c725a3b41230b1d3517f9c915ad7ea5be3fa25"
 VERIFIED = ("verified", DATASET, REVISION, SHA256)
 FULL = ("full", "SWE-bench/SWE-bench", "c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2", "d4f5a245c75319fa8240c540674958c4d491e82edf274b144d43836bdcbc4567")
-SETS = {1: VERIFIED, 2: VERIFIED, 3: FULL, 4: FULL}
+SETS = {1: VERIFIED, 2: VERIFIED, 3: FULL, 4: FULL, 5: FULL}
 CACHE = Path(os.environ.get("BENCH_CACHE", Path.home() / ".cache" / "matm-bench"))
 HERE = Path(__file__).resolve().parent
 TASKS = HERE / "tasks.json"
-FOLDERS = {1: HERE, 2: HERE / "round2", 3: HERE / "round3", 4: HERE / "round4"}
-FILES = {(2, "screen"): "screen.json", (3, "screen"): "screen.json", (3, "memory"): "fill.json", (4, "screen"): "screen.json"}
+FOLDERS = {1: HERE, 2: HERE / "round2", 3: HERE / "round3", 4: HERE / "round4", 5: HERE / "round5"}
+MAKERS = {4: "draw", 5: "same"}
+FILES = {(2, "screen"): "screen.json", (3, "screen"): "screen.json", (3, "memory"): "fill.json", (4, "screen"): "screen.json", (5, "memory"): "fill.json"}
 
 
 def parquet(round=1):
@@ -47,7 +48,7 @@ def dates():
 def bugs(part, round=1):
     path = FOLDERS[round] / FILES.get((round, part), "tasks.json")
     if not path.exists():
-        raise SystemExit(f"{path} does not exist. Make the list with bench.{'draw' if round == 4 else 'pick'} first.")
+        raise SystemExit(f"{path} does not exist. Make the list with bench.{MAKERS.get(round, 'pick')} first.")
     return json.loads(path.read_text())
 
 
