@@ -23,9 +23,10 @@ def collect(stage, folder):
             chunks[c["id"]] = c
     names = [r for x, y in plan.STAGES.items() if y.csv == s.csv for r in plan.runs(x)]
     order = {k: n for n, k in enumerate(names)}
+    more = ["real_fix"] if s.part == "screen" else ["edit"] if stage == "fill5" else []
     s.csv.parent.mkdir(parents=True, exist_ok=True)
     with open(s.csv, "w", newline="") as out:
-        w = csv.DictWriter(out, plan.COLUMNS + (["real_fix"] if s.part == "screen" else []), lineterminator="\n")
+        w = csv.DictWriter(out, plan.COLUMNS + more, lineterminator="\n")
         w.writeheader()
         w.writerows(sorted(rows.values(), key=lambda r: order[plan.key(r)]))
     if chunks:

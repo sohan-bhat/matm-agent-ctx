@@ -48,16 +48,28 @@ def patch_of(name, base):
     return docker("exec", "-w", "/testbed", name, "bash", "-c", f"git add -A && git diff --cached --binary {base} -- . ':(exclude)tests'")
 
 
+def first_edit(image, name, steps):
+    try:
+        start(image, name)
+        for k, s in enumerate(steps, 1):
+            boxes.bash(name, s["command"])
+            if docker("exec", "-w", "/testbed", name, "git", "status", "--porcelain", "--", "django").strip():
+                return k
+    finally:
+        docker("rm", "-f", name, check=False)
+    raise RunError("No command changed the source in a second container.")
+
+
 def chunk_for(stage, row, side):
     if side == "off":
         return None
     s = STAGES[stage]
     source = s.memory or STAGES["test2"].memory
     issue, chunks = row["instance_id"], memory.load(source)
-    if s.round == 4:
+    if s.round > 3:
         locked = next(t for t in data.bugs("test", s.round)["test"] if t["issue"] == issue)
         chunk = next((c for c in chunks if c["id"] == locked[side]), None)
-        allowed = data.issues("memory", 2)
+        allowed = data.issues("memory", 2) if s.round == 4 else [issue]
     elif side == "hand":
         chunk = next((c for c in chunks if c["for"] == issue), None)
         allowed = {x["older"] for x in data.bugs("test", s.round)["test"] if x["issue"] == issue}
@@ -188,10 +200,11 @@ def run(stage, name, out):
         passed, tests = grade(row, patch, tmp, name)
         real = {"real_fix": int(grade(row, row["patch"], tmp, f"{name}-real")[0])} if s.part == "screen" else {}
     steps = steps_of(events)
+    edit = {"edit": first_edit(row["image"], container, steps) if passed else ""} if stage == "fill5" else {}
     use = result["modelUsage"][AGENTS[agent]]
     tokens = {"input": use["inputTokens"] + use["cacheCreationInputTokens"], "cached": use["cacheReadInputTokens"], "output": use["outputTokens"]}
     record = {"agent": agent, "issue": issue, "memory": mem, "try": n, "passed": int(passed), "steps": len(steps), "tokens": sum(tokens.values()),
-              "minutes": round(result["duration_ms"] / 60000, 1), "chunk": chunk["id"] if chunk else "", **tokens, **real}
+              "minutes": round(result["duration_ms"] / 60000, 1), "chunk": chunk["id"] if chunk else "", **tokens, **real, **edit}
     transcript = {"model": AGENTS[agent], "claude_code": CLAUDE_CODE, "effort": EFFORT, "end": result["subtype"],
                   "image": docker("image", "inspect", "-f", "{{index .RepoDigests 0}}", row["image"]).strip(), "steps": steps, "answer": result.get("result", "")}
     files = {"row.json": json.dumps(record, indent=2) + "\n", "transcript.json": json.dumps(transcript, indent=2, ensure_ascii=False) + "\n",
