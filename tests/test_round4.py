@@ -195,3 +195,15 @@ def test_no_page_before_every_run_is_done(round4, monkeypatch):
     with pytest.raises(SystemExit, match="1 test4 runs are left"):
         runpy.run_module("bench.report", run_name="__main__")
     assert not list(round4.glob("*.pdf"))
+
+
+def test_lock_matches_the_screening():
+    lock, dates = data.bugs("test", 4)["test"], data.dates()
+    kept = draw.kept(plan.rows(plan.STAGES["screen4"].csv))
+    assert plan.left("screen4") == [] and len(kept) == 32
+    assert {t["issue"] for t in lock} == {*kept, *draw.MORE} and len(plan.runs("test4")) == 30 * len(lock) == 1290
+    issue = {c["id"]: c["issue"] for c in memory.load(plan.STAGES["test2"].memory)}
+    created = {x["issue"]: x["created"] for x in data.bugs("memory", 2)["memory"]}
+    for t in lock:
+        older = {issue[t["word"]], issue[t["random"]]}
+        assert len(older) == 2 and all(created[i] <= t["created"] and dates[i] <= dates[t["issue"]] for i in older)
