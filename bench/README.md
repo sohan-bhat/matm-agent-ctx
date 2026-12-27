@@ -64,6 +64,21 @@ Round 4 tests the word-match memory against no memory and a random memory, with 
     .venv/bin/python -m bench.table test4
     .venv/bin/python -m bench.report test4
 
+Round 5 measures how much a memory from the same bug helps, and uses the 28 round 4 bugs that Haiku fixed 7 times or fewer out of 10 with no memory. Sonnet tries each bug 4 times, and the lowest numbered passing try with a step before the first source edit gives two memories. The first memory holds up to 5 steps right before that edit, and the second memory holds the same steps with the final patch. A bug with no such try is dropped. The lock stops if the steps show a line that the final patch or the official fix adds and the old code does not have. Both memories come from the same bug, so the result is an upper limit and not a MATM result. The table shows only the number of finished runs until all runs are done.
+
+    .venv/bin/python -m bench.same fill
+    git add bench/round5 && git commit -m "Save the 28 bugs" && git push
+    gh workflow run round5.yml -f stage=fill5
+    gh run download RUN_ID --dir runs
+    git pull
+    .venv/bin/python -m bench.table fill5
+    .venv/bin/python -m bench.same lock runs
+    git add bench/round5 && git commit -m "Lock same-bug memories" && git push
+    gh workflow run round5.yml -f stage=test5
+    git pull
+    .venv/bin/python -m bench.table test5
+    .venv/bin/python -m bench.report test5
+
 One run on this computer needs Docker and a signed in Claude Code 2.1.358.
 
     uv pip install --python .venv/bin/python -e ".[bench]"
