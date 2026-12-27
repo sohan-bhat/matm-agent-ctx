@@ -1,0 +1,1854 @@
+{
+  "dataset": "SWE-bench/SWE-bench",
+  "revision": "c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2",
+  "seed": 4,
+  "first": 306,
+  "keep": 42,
+  "screen": [
+    {
+      "issue": "django__django-14387",
+      "created": "2021-05-13",
+      "title": "Incorrect SQL generation filtering OR-combined queries"
+    },
+    {
+      "issue": "django__django-14309",
+      "created": "2021-04-24",
+      "title": "Combining an empty Q with a negated Exists un-negates the Exists lookup"
+    },
+    {
+      "issue": "django__django-17065",
+      "created": "2023-07-11",
+      "title": "BoundField.as_widget() ignores aria-describedby in attrs argument"
+    },
+    {
+      "issue": "django__django-16400",
+      "created": "2022-12-23",
+      "title": "migrate management command does not respect database parameter when adding Permissions."
+    },
+    {
+      "issue": "django__django-16076",
+      "created": "2022-09-20",
+      "title": "Registering lookups on relation fields should be supported."
+    },
+    {
+      "issue": "django__django-14602",
+      "created": "2021-07-07",
+      "title": "Tighten up the regular expression used by parse_time to accept less 'invalid' options."
+    },
+    {
+      "issue": "django__django-13744",
+      "created": "2020-12-03",
+      "title": "Deprecate MemcachedCache."
+    },
+    {
+      "issue": "django__django-14672",
+      "created": "2021-07-20",
+      "title": "Missing call `make_hashable` on `through_fields` in `ManyToManyRel`"
+    },
+    {
+      "issue": "django__django-16281",
+      "created": "2022-11-10",
+      "title": "Migration changing ManyToManyField target to 'self' doesn't work correctly"
+    },
+    {
+      "issue": "django__django-15136",
+      "created": "2021-11-28",
+      "title": "Admin foreign key raw inputs are too small when referring to a UUID field"
+    },
+    {
+      "issue": "django__django-16858",
+      "created": "2023-05-15",
+      "title": "`get_prep_value` no longer called for JSONField"
+    },
+    {
+      "issue": "django__django-15744",
+      "created": "2022-05-30",
+      "title": "Request body is closed prematurely by the ASGI handler"
+    },
+    {
+      "issue": "django__django-13743",
+      "created": "2020-12-03",
+      "title": "ConnectionAbortedError should be treated as a broken pipe error in the development server"
+    },
+    {
+      "issue": "django__django-14634",
+      "created": "2021-07-13",
+      "title": "Allow delete to provide a success message through a mixin."
+    },
+    {
+      "issue": "django__django-13447",
+      "created": "2020-09-22",
+      "title": "Added model class to app_list context"
+    },
+    {
+      "issue": "django__django-13800",
+      "created": "2020-12-21",
+      "title": "Not RFC 6265 compliant cookies in contrib.messages."
+    },
+    {
+      "issue": "django__django-14077",
+      "created": "2021-03-04",
+      "title": "QuerySet.values()/values_list() with JSONField returns integers instead of booleans on SQLite."
+    },
+    {
+      "issue": "django__django-13794",
+      "created": "2020-12-19",
+      "title": "add filter is unable to concatenate strings with lazy string"
+    },
+    {
+      "issue": "django__django-15423",
+      "created": "2022-02-13",
+      "title": "LazyObject defines attribute that don't exist on wrapped object"
+    },
+    {
+      "issue": "django__django-14539",
+      "created": "2021-06-19",
+      "title": "urlize() does not handle html escaped string and trailing punctuation correctly"
+    },
+    {
+      "issue": "django__django-15108",
+      "created": "2021-11-22",
+      "title": "Window(order_by) should allow usage of descending string syntax to be used"
+    },
+    {
+      "issue": "django__django-15671",
+      "created": "2022-05-08",
+      "title": "Allow overriding FormSet's error messages for too few and too many forms."
+    },
+    {
+      "issue": "django__django-14997",
+      "created": "2021-10-15",
+      "title": "Remaking table with unique constraint crashes on SQLite."
+    },
+    {
+      "issue": "django__django-15752",
+      "created": "2022-06-02",
+      "title": "Deprecate make_random_password()."
+    },
+    {
+      "issue": "django__django-15111",
+      "created": "2021-11-22",
+      "title": "django-admin start[project|app] doesn't send proper user agent header when HTTP(S) url is sent."
+    },
+    {
+      "issue": "django__django-14368",
+      "created": "2021-05-08",
+      "title": "Support spaces separaters in ISO-8601 datetimes between times and timezone strings"
+    },
+    {
+      "issue": "django__django-16883",
+      "created": "2023-05-21",
+      "title": "Allow to override table2model conversion for inspectdb command"
+    },
+    {
+      "issue": "django__django-15481",
+      "created": "2022-03-04",
+      "title": "set_cookie and set_signed_cookie should accept timedelta object for max_age argument"
+    },
+    {
+      "issue": "django__django-14916",
+      "created": "2021-09-30",
+      "title": "Investigate feasibility of improving WhereNode clone performance"
+    },
+    {
+      "issue": "django__django-15774",
+      "created": "2022-06-16",
+      "title": "Django detects HTTP Accept-Language header in case-sensitive manner"
+    },
+    {
+      "issue": "django__django-14124",
+      "created": "2021-03-14",
+      "title": "handler500 as a Class-based view raises SystemCheckError"
+    },
+    {
+      "issue": "django__django-16254",
+      "created": "2022-11-04",
+      "title": "Adding ManyToManyField on SQLite rebuilds table."
+    },
+    {
+      "issue": "django__django-14534",
+      "created": "2021-06-17",
+      "title": "BoundWidget.id_for_label ignores id set by ChoiceWidget.options"
+    },
+    {
+      "issue": "django__django-15382",
+      "created": "2022-02-01",
+      "title": "filter on exists-subquery with empty queryset removes whole WHERE block"
+    },
+    {
+      "issue": "django__django-16667",
+      "created": "2023-03-20",
+      "title": "SelectDateWidget can crash with OverflowError."
+    },
+    {
+      "issue": "django__django-15491",
+      "created": "2022-03-08",
+      "title": "Builtin csrf_failure() view uses wrong charset"
+    },
+    {
+      "issue": "django__django-14199",
+      "created": "2021-03-28",
+      "title": "Value() with DecimalField crashes on SQLite."
+    },
+    {
+      "issue": "django__django-15925",
+      "created": "2022-08-06",
+      "title": "RemoveField on indexed fields crashes on SQLite 3.35.5+"
+    },
+    {
+      "issue": "django__django-13682",
+      "created": "2020-11-14",
+      "title": "Improve error messages from forgetting to call .as_view() on a CBV"
+    },
+    {
+      "issue": "django__django-14441",
+      "created": "2021-05-24",
+      "title": "Prevent get_image_dimensions() crash on nonexistent images."
+    },
+    {
+      "issue": "django__django-16369",
+      "created": "2022-12-07",
+      "title": "Choose which items are displayed per language in Sitemap"
+    },
+    {
+      "issue": "django__django-16661",
+      "created": "2023-03-18",
+      "title": "ModelAdmin.lookup_allowed() incorrectly raises DisallowedModelAdminLookup lookup with foreign key as primary key"
+    },
+    {
+      "issue": "django__django-15347",
+      "created": "2022-01-22",
+      "title": "Messages framework incorrectly serializes/deserializes extra_tags when it's an empty string"
+    },
+    {
+      "issue": "django__django-13786",
+      "created": "2020-12-17",
+      "title": "squashmigrations does not unset model options when optimizing CreateModel and AlterModelOptions"
+    },
+    {
+      "issue": "django__django-16902",
+      "created": "2023-05-30",
+      "title": "Right() function on Oracle and SQLite returns improper value when the length is zero."
+    },
+    {
+      "issue": "django__django-14122",
+      "created": "2021-03-13",
+      "title": "Meta.ordering fields must not be included in GROUP BY clause"
+    },
+    {
+      "issue": "django__django-16597",
+      "created": "2023-02-24",
+      "title": "Subquery referencing WINDOW expression breaks query compilation"
+    },
+    {
+      "issue": "django__django-15031",
+      "created": "2021-10-28",
+      "title": "Django admin allows filtering using the field lookups such as \"in\", but it is impossible to include a value that contains a comma"
+    },
+    {
+      "issue": "django__django-13886",
+      "created": "2021-01-13",
+      "title": "Add system checks for invalid model field names for functional indexes in Meta.indexes."
+    },
+    {
+      "issue": "django__django-16649",
+      "created": "2023-03-13",
+      "title": "Querysets: annotate() columns are forced into a certain position which may disrupt union()"
+    },
+    {
+      "issue": "django__django-13592",
+      "created": "2020-10-23",
+      "title": "ManyToManyField does not respect the PositiveBigIntegerField in m2m intermediate table."
+    },
+    {
+      "issue": "django__django-15561",
+      "created": "2022-04-01",
+      "title": "AlterField operation should be noop when adding/changing choices on SQLite."
+    },
+    {
+      "issue": "django__django-15297",
+      "created": "2022-01-10",
+      "title": "ResolverMatch repr is incorrect for Class Based Views"
+    },
+    {
+      "issue": "django__django-14935",
+      "created": "2021-10-04",
+      "title": "Add makemigrations warning for unique fields with callable defaults"
+    },
+    {
+      "issue": "django__django-15731",
+      "created": "2022-05-24",
+      "title": "inspect.signature() returns incorrect signature on manager methods."
+    },
+    {
+      "issue": "django__django-16629",
+      "created": "2023-03-05",
+      "title": "Added support for direct usage of Choices classes on model fields"
+    },
+    {
+      "issue": "django__django-14717",
+      "created": "2021-07-29",
+      "title": "Time-related _check_fix_default_value() methods can be optimized / simplified and have a bug"
+    },
+    {
+      "issue": "django__django-14011",
+      "created": "2021-02-15",
+      "title": "LiveServerTestCase's ThreadedWSGIServer doesn't close database connections after each thread"
+    },
+    {
+      "issue": "django__django-16317",
+      "created": "2022-11-22",
+      "title": "QuerySet.bulk_create() crashes on \"pk\" in unique_fields."
+    },
+    {
+      "issue": "django__django-13670",
+      "created": "2020-11-12",
+      "title": "dateformat.y() doesn't support years < 1000."
+    },
+    {
+      "issue": "django__django-15292",
+      "created": "2022-01-07",
+      "title": "Technical 404 debug page reported incorrect view name for CBVs."
+    },
+    {
+      "issue": "django__django-15342",
+      "created": "2022-01-21",
+      "title": "Migration autodetector crashes on models with field named _order, but not using order_with_respect_to."
+    },
+    {
+      "issue": "django__django-15467",
+      "created": "2022-02-27",
+      "title": "ModelAdmin with defined radio_fields override empty_label"
+    },
+    {
+      "issue": "django__django-15781",
+      "created": "2022-06-18",
+      "title": "Customizable management command formatters."
+    },
+    {
+      "issue": "django__django-15526",
+      "created": "2022-03-18",
+      "title": "view_on_site redirect does not work for custom admin site."
+    },
+    {
+      "issue": "django__django-16491",
+      "created": "2023-01-19",
+      "title": "Exists annotations can return non-boolean results (i.e. None) if used with an empty QuerySet."
+    },
+    {
+      "issue": "django__django-13689",
+      "created": "2020-11-17",
+      "title": "Aggregating when grouping on an ExpressionWrapper omits the expression from the group by"
+    },
+    {
+      "issue": "django__django-13837",
+      "created": "2021-01-04",
+      "title": "Allow autoreloading of `python -m pkg_other_than_django runserver`"
+    },
+    {
+      "issue": "django__django-16379",
+      "created": "2022-12-13",
+      "title": "FileBasedCache has_key is susceptible to race conditions"
+    },
+    {
+      "issue": "django__django-16366",
+      "created": "2022-12-07",
+      "title": "Drop support for SQLite < 3.21.0"
+    },
+    {
+      "issue": "django__django-14681",
+      "created": "2021-07-22",
+      "title": "CSRF failure incorrectly reported on upload when there is a problem with storage"
+    },
+    {
+      "issue": "django__django-16786",
+      "created": "2023-04-20",
+      "title": "FilteredRelation resolves its conditions too late which can result in unknown alias references at SQL compilation time"
+    },
+    {
+      "issue": "django__django-14372",
+      "created": "2021-05-10",
+      "title": "Saving a FileField raises SuspiciousFileOperation in some scenarios."
+    },
+    {
+      "issue": "django__django-13722",
+      "created": "2020-11-26",
+      "title": "Add a hook to customize the admin's formsets parameters"
+    },
+    {
+      "issue": "django__django-15213",
+      "created": "2021-12-19",
+      "title": "ExpressionWrapper for ~Q(pk__in=[]) crashes."
+    },
+    {
+      "issue": "django__django-14453",
+      "created": "2021-05-26",
+      "title": "Added message when user mispells 'urlpatterns' in some 'urls' module"
+    },
+    {
+      "issue": "django__django-15401",
+      "created": "2022-02-05",
+      "title": "Deprecate passing unsaved objects to related filters."
+    },
+    {
+      "issue": "django__django-15497",
+      "created": "2022-03-10",
+      "title": "Add support for multiple values for the x-forwarded-proto header"
+    },
+    {
+      "issue": "django__django-15180",
+      "created": "2021-12-10",
+      "title": "path()/re_path() should raise a TypeError when kwargs is not a dict."
+    },
+    {
+      "issue": "django__django-16493",
+      "created": "2023-01-20",
+      "title": "Callable storage on FileField fails to deconstruct when it returns default_storage"
+    },
+    {
+      "issue": "django__django-17029",
+      "created": "2023-06-29",
+      "title": "Apps.clear_cache() does not clear get_swappable_settings_name cache."
+    },
+    {
+      "issue": "django__django-15789",
+      "created": "2022-06-23",
+      "title": "Add an encoder parameter to django.utils.html.json_script()."
+    },
+    {
+      "issue": "django__django-16260",
+      "created": "2022-11-05",
+      "title": "model.refresh_from_db() doesn't clear cached generic foreign keys"
+    },
+    {
+      "issue": "django__django-13617",
+      "created": "2020-10-27",
+      "title": "Aggregation over subquery annotation GROUP BY produces wrong results"
+    },
+    {
+      "issue": "django__django-15790",
+      "created": "2022-06-23",
+      "title": "check_for_template_tags_with_the_same_name with libraries in TEMPLATES"
+    },
+    {
+      "issue": "django__django-16070",
+      "created": "2022-09-17",
+      "title": "QuerySet.order_by() silently skips non-existing fields on related fields with Meta.ordering."
+    },
+    {
+      "issue": "django__django-16759",
+      "created": "2023-04-13",
+      "title": "lookup_allowed fails to consider dynamic list_filter"
+    },
+    {
+      "issue": "django__django-13884",
+      "created": "2021-01-12",
+      "title": "i18n.set_language unquotes next_url and produces wrong url for url params containing \"&\" character"
+    },
+    {
+      "issue": "django__django-15869",
+      "created": "2022-07-22",
+      "title": "Deprecate length_is template filter in favor of length."
+    },
+    {
+      "issue": "django__django-13741",
+      "created": "2020-12-02",
+      "title": "Set disabled prop on ReadOnlyPasswordHashField"
+    },
+    {
+      "issue": "django__django-15863",
+      "created": "2022-07-20",
+      "title": "Filter floatformat drops precision in decimal numbers"
+    },
+    {
+      "issue": "django__django-14014",
+      "created": "2021-02-17",
+      "title": "Introspection doesn't return column order for unique constraints on SQLite."
+    },
+    {
+      "issue": "django__django-15799",
+      "created": "2022-06-27",
+      "title": "SelectMultiple in ModelAdminForm display help text when allow_multiple_selected is False."
+    },
+    {
+      "issue": "django__django-16670",
+      "created": "2023-03-21",
+      "title": "ASGIStaticFilesHandler raises warning."
+    },
+    {
+      "issue": "django__django-16693",
+      "created": "2023-03-28",
+      "title": "Improve error message for incorrect context processors"
+    },
+    {
+      "issue": "django__django-16686",
+      "created": "2023-03-25",
+      "title": "values() doesn't mention annotations as valid choices on resolving error"
+    },
+    {
+      "issue": "django__django-15521",
+      "created": "2022-03-17",
+      "title": "makemessages command skips the nl-nl-x-informal folder"
+    },
+    {
+      "issue": "django__django-11692",
+      "created": "2019-08-21",
+      "title": "Can't use OuterRef in union Subquery"
+    },
+    {
+      "issue": "django__django-16046",
+      "created": "2022-09-10",
+      "title": "Fix numberformat.py \"string index out of range\" when null"
+    },
+    {
+      "issue": "django__django-16595",
+      "created": "2023-02-24",
+      "title": "Migration optimizer does not reduce multiple AlterField"
+    },
+    {
+      "issue": "django__django-16311",
+      "created": "2022-11-20",
+      "title": "Mitigate the BREACH attack"
+    },
+    {
+      "issue": "django__django-16983",
+      "created": "2023-06-16",
+      "title": "Add system check for filter_horizontal/filter_vertical on ManyToManyFields with intermediary models."
+    },
+    {
+      "issue": "django__django-12933",
+      "created": "2020-05-18",
+      "title": "Raise CommandError when clearsessions is called on a backend not implementing clear_expired()"
+    },
+    {
+      "issue": "django__django-13671",
+      "created": "2020-11-12",
+      "title": "Allow cache.get_or_set() to cache a None result"
+    },
+    {
+      "issue": "django__django-16910",
+      "created": "2023-05-31",
+      "title": "QuerySet.only() doesn't work with select_related() on a reverse OneToOneField relation."
+    },
+    {
+      "issue": "django__django-17051",
+      "created": "2023-07-07",
+      "title": "Allow returning IDs in QuerySet.bulk_create() when updating conflicts."
+    },
+    {
+      "issue": "django__django-16899",
+      "created": "2023-05-26",
+      "title": "ModelAdmin: Error message for readonly_fields's check does not include the field name"
+    },
+    {
+      "issue": "django__django-16614",
+      "created": "2023-03-02",
+      "title": "Make URLField assume \"https\"."
+    },
+    {
+      "issue": "django__django-15199",
+      "created": "2021-12-14",
+      "title": "Deprecate cached_property's name argument"
+    },
+    {
+      "issue": "django__django-15572",
+      "created": "2022-04-09",
+      "title": "Django 3.2.4+ autoreload breaks on empty string in TEMPLATES DIRS."
+    },
+    {
+      "issue": "django__django-14155",
+      "created": "2021-03-19",
+      "title": "ResolverMatch.__repr__() doesn't handle functools.partial() nicely."
+    },
+    {
+      "issue": "django__django-14315",
+      "created": "2021-04-26",
+      "title": "database client runshell doesn't respect os.environ values in some cases"
+    },
+    {
+      "issue": "django__django-12553",
+      "created": "2020-03-10",
+      "title": "Increase default password salt size in BasePasswordHasher."
+    },
+    {
+      "issue": "django__django-15038",
+      "created": "2021-10-30",
+      "title": "--squashed-name can overwrite existing migration files"
+    },
+    {
+      "issue": "django__django-16745",
+      "created": "2023-04-09",
+      "title": "StepValueValidator does not take into account min_value"
+    },
+    {
+      "issue": "django__django-14608",
+      "created": "2021-07-07",
+      "title": "Add `nonform` CSS class for non form errors in FormSets"
+    },
+    {
+      "issue": "django__django-14056",
+      "created": "2021-02-26",
+      "title": "Make `collectstatic` warn (rather than blow up) on missing directories"
+    },
+    {
+      "issue": "django__django-16136",
+      "created": "2022-09-29",
+      "title": "object HttpResponseNotAllowed can't be used in 'await' expression"
+    },
+    {
+      "issue": "django__django-14017",
+      "created": "2021-02-18",
+      "title": "Q(...) & Exists(...) raises a TypeError"
+    },
+    {
+      "issue": "django__django-14861",
+      "created": "2021-09-16",
+      "title": "Conditionally changing ModelAdmin inlines based on object's field breaks when changing object and new inlines should appear."
+    },
+    {
+      "issue": "django__django-14730",
+      "created": "2021-08-03",
+      "title": "Prevent developers from defining a related_name on symmetrical ManyToManyFields"
+    },
+    {
+      "issue": "django__django-14805",
+      "created": "2021-08-27",
+      "title": "Add output to makemigrations and migrate commands with --noinput"
+    },
+    {
+      "issue": "django__django-14451",
+      "created": "2021-05-26",
+      "title": "adding support for self closing tags in syndication feeds"
+    },
+    {
+      "issue": "django__django-15902",
+      "created": "2022-08-02",
+      "title": "\"default.html\" deprecation warning raised for ManagementForm's"
+    },
+    {
+      "issue": "django__django-15102",
+      "created": "2021-11-19",
+      "title": "startproject should honor umask"
+    },
+    {
+      "issue": "django__django-14164",
+      "created": "2021-03-21",
+      "title": "to_locale should be idempotent"
+    },
+    {
+      "issue": "django__django-14271",
+      "created": "2021-04-15",
+      "title": "Cannot combine two queryset in a subquery"
+    },
+    {
+      "issue": "django__django-16532",
+      "created": "2023-02-07",
+      "title": "Duplicate model names in M2M relationship causes RenameModel migration failure"
+    },
+    {
+      "issue": "django__django-15380",
+      "created": "2022-01-31",
+      "title": "Migration autodetector crashes when renaming a model and field."
+    },
+    {
+      "issue": "django__django-15104",
+      "created": "2021-11-19",
+      "title": "KeyError with migration autodetector and FK field with hardcoded reference"
+    },
+    {
+      "issue": "django__django-15703",
+      "created": "2022-05-17",
+      "title": "Deprecate Model.Meta.index_together in favour of Model.Meta.indexes"
+    },
+    {
+      "issue": "django__django-14373",
+      "created": "2021-05-10",
+      "title": "DateFormat.Y() is not zero-padded."
+    },
+    {
+      "issue": "django__django-16072",
+      "created": "2022-09-18",
+      "title": "update_or_create should utilize update_fields on update"
+    },
+    {
+      "issue": "django__django-15087",
+      "created": "2021-11-14",
+      "title": "SQLite schema introspection should use PRAGMA instead of parsing to retrieve foreign keys"
+    },
+    {
+      "issue": "django__django-15204",
+      "created": "2021-12-15",
+      "title": "Durationfield.clean fails to handle broken data"
+    },
+    {
+      "issue": "django__django-16603",
+      "created": "2023-02-27",
+      "title": "ASGI http.disconnect not handled on requests with body."
+    },
+    {
+      "issue": "django__django-15766",
+      "created": "2022-06-07",
+      "title": "Supporting robust on_commit handlers."
+    },
+    {
+      "issue": "django__django-16830",
+      "created": "2023-05-06",
+      "title": "force_insert flag is not passed when saving parents on inherited models."
+    },
+    {
+      "issue": "django__django-8630",
+      "created": "2017-06-11",
+      "title": "Add next_page to LoginView"
+    },
+    {
+      "issue": "django__django-14880",
+      "created": "2021-09-22",
+      "title": "Improve error messages for reverse accessor clashes."
+    },
+    {
+      "issue": "django__django-16082",
+      "created": "2022-09-21",
+      "title": "Resolve output_field when combining numeric expressions with MOD operator."
+    },
+    {
+      "issue": "django__django-15061",
+      "created": "2021-11-04",
+      "title": "Remove \"for = ...\" from MultiWidget's <label>."
+    },
+    {
+      "issue": "django__django-14919",
+      "created": "2021-09-30",
+      "title": "Do not ignore transaction durability errors within TestCase"
+    },
+    {
+      "issue": "django__django-14495",
+      "created": "2021-06-05",
+      "title": "KeyError when trying to migrate backward to a replaced migration"
+    },
+    {
+      "issue": "django__django-16398",
+      "created": "2022-12-23",
+      "title": "QuerySet.select_related() with multiple filtered relations to the OneToOneField sets the last one."
+    },
+    {
+      "issue": "django__django-15576",
+      "created": "2022-04-11",
+      "title": "clear select fields for `.exists()` of distinct, non-sliced querysets"
+    },
+    {
+      "issue": "django__django-16501",
+      "created": "2023-01-26",
+      "title": "Validation of UniqueConstraint with ordered expressions crashes."
+    },
+    {
+      "issue": "django__django-13774",
+      "created": "2020-12-14",
+      "title": "prefetch_related_objects() does not work for reused model instances."
+    },
+    {
+      "issue": "django__django-16145",
+      "created": "2022-10-03",
+      "title": "`runserver 0`'s \"Starting development server at <address>\" doesn't work"
+    },
+    {
+      "issue": "django__django-15741",
+      "created": "2022-05-28",
+      "title": "django.utils.formats.get_format should allow lazy parameter"
+    },
+    {
+      "issue": "django__django-15240",
+      "created": "2021-12-26",
+      "title": "Delete nonexistent migrations from django_migrations table"
+    },
+    {
+      "issue": "django__django-14089",
+      "created": "2021-03-06",
+      "title": "Allow calling reversed() on an OrderedSet"
+    },
+    {
+      "issue": "django__django-13684",
+      "created": "2020-11-15",
+      "title": "Misleading error when loading a database backend fails with ImportError"
+    },
+    {
+      "issue": "django__django-15248",
+      "created": "2021-12-28",
+      "title": "Add ability to know where an object was deleted from to pre/post delete signals"
+    },
+    {
+      "issue": "django__django-16333",
+      "created": "2022-11-27",
+      "title": "UserCreationForm should save data from ManyToMany form fields"
+    },
+    {
+      "issue": "django__django-14954",
+      "created": "2021-10-07",
+      "title": "createsuperuser doesn't work in non-interactive mode if a ManyToManyField is in REQUIRED_FIELDS."
+    },
+    {
+      "issue": "django__django-14059",
+      "created": "2021-02-28",
+      "title": "Can create model instance with conflicting args and kwargs value for the same field"
+    },
+    {
+      "issue": "django__django-15272",
+      "created": "2022-01-01",
+      "title": "Add a management command to optimize a migration"
+    },
+    {
+      "issue": "django__django-15442",
+      "created": "2022-02-18",
+      "title": "django.utils.safestring.mark_safe forces evaluation of lazy objects"
+    },
+    {
+      "issue": "django__django-15318",
+      "created": "2022-01-14",
+      "title": "Unify reverse foreign key and m2m unsaved model querying"
+    },
+    {
+      "issue": "django__django-15103",
+      "created": "2021-11-19",
+      "title": "Make the element_id argument of json_script optional"
+    },
+    {
+      "issue": "django__django-17087",
+      "created": "2023-07-17",
+      "title": "Class methods from nested classes cannot be used as Field.default."
+    },
+    {
+      "issue": "django__django-14151",
+      "created": "2021-03-19",
+      "title": "CsrfViewMiddleware assumes referer header can be parsed"
+    },
+    {
+      "issue": "django__django-14291",
+      "created": "2021-04-21",
+      "title": "caches.W002 check does not support tuples in STATICFILES_DIRS"
+    },
+    {
+      "issue": "django__django-16041",
+      "created": "2022-09-09",
+      "title": "Rendering empty_form crashes when empty_permitted is passed to form_kwargs"
+    },
+    {
+      "issue": "django__django-15678",
+      "created": "2022-05-10",
+      "title": "Deprecate CryptPasswordHasher."
+    },
+    {
+      "issue": "django__django-15166",
+      "created": "2021-12-09",
+      "title": "DatabaseCache backend doesn't quote all fields in queries"
+    },
+    {
+      "issue": "django__django-14434",
+      "created": "2021-05-23",
+      "title": "Statement created by _create_unique_sql makes references_column always false"
+    },
+    {
+      "issue": "django__django-16429",
+      "created": "2023-01-05",
+      "title": "timesince() raises TypeError with USE_TZ=True and >1 month interval."
+    },
+    {
+      "issue": "django__django-16588",
+      "created": "2023-02-22",
+      "title": "floatformat() crashes on \"0.0000\""
+    },
+    {
+      "issue": "django__django-16642",
+      "created": "2023-03-11",
+      "title": "Improper guessing of Mime Type for \"br\" and \"Z\" file types"
+    },
+    {
+      "issue": "django__django-15498",
+      "created": "2022-03-10",
+      "title": "Fix handling empty string for If-Modified-Since header"
+    },
+    {
+      "issue": "django__django-16707",
+      "created": "2023-03-30",
+      "title": "DateField.input_formats cannot be printed"
+    },
+    {
+      "issue": "django__django-16032",
+      "created": "2022-09-06",
+      "title": "__in doesn't clear selected fields on the RHS when QuerySet.alias() is used after annotate()."
+    },
+    {
+      "issue": "django__django-16306",
+      "created": "2022-11-17",
+      "title": "BaseForm.__getitem__() does unneeded work in the happy path"
+    },
+    {
+      "issue": "django__django-14765",
+      "created": "2021-08-12",
+      "title": "ProjectState.__init__() can assume its real_apps argument is a set"
+    },
+    {
+      "issue": "django__django-15607",
+      "created": "2022-04-16",
+      "title": "Unnecessary redirect in LogoutView when ?next=... contains \"unsafe\" URL"
+    },
+    {
+      "issue": "django__django-14762",
+      "created": "2021-08-11",
+      "title": "prefetch_related() for deleted GenericForeignKey is not consistent."
+    },
+    {
+      "issue": "django__django-14182",
+      "created": "2021-03-25",
+      "title": "Add support for precision argument to Round"
+    },
+    {
+      "issue": "django__django-16888",
+      "created": "2023-05-23",
+      "title": "Querying for decimals larger than max_digits crashes on SQLite"
+    },
+    {
+      "issue": "django__django-14241",
+      "created": "2021-04-09",
+      "title": "QuerySet.values()/values_list() crash on combined querysets ordered by unannotated columns."
+    },
+    {
+      "issue": "django__django-13797",
+      "created": "2020-12-21",
+      "title": "Add support for fixtures compression in dumpdata"
+    },
+    {
+      "issue": "django__django-14053",
+      "created": "2021-02-25",
+      "title": "HashedFilesMixin's post_process() yields multiple times for the same file"
+    },
+    {
+      "issue": "django__django-14404",
+      "created": "2021-05-17",
+      "title": "catch_all_view() does not support FORCE_SCRIPT_NAME."
+    },
+    {
+      "issue": "django__django-14016",
+      "created": "2021-02-17",
+      "title": "\"TypeError: cannot pickle\" when applying | operator to a Q object"
+    },
+    {
+      "issue": "django__django-15620",
+      "created": "2022-04-20",
+      "title": "Add SQL comment to describe deliberately no-op migration operations"
+    },
+    {
+      "issue": "django__django-16824",
+      "created": "2023-05-03",
+      "title": "dbshell management command can crash if DATABASES[\"name\"] is a PosixPath"
+    },
+    {
+      "issue": "django__django-16100",
+      "created": "2022-09-24",
+      "title": "Add transaction handling to Changelist list_editable processing."
+    },
+    {
+      "issue": "django__django-14031",
+      "created": "2021-02-22",
+      "title": "Ticket #29138 breaks autocomplete for inherited models"
+    },
+    {
+      "issue": "django__django-14034",
+      "created": "2021-02-22",
+      "title": "MultiValueField ignores a required value of a sub field"
+    },
+    {
+      "issue": "django__django-15324",
+      "created": "2022-01-17",
+      "title": "File upload crash when a file extension contains null characters."
+    },
+    {
+      "issue": "django__django-13606",
+      "created": "2020-10-25",
+      "title": "Use EXISTS to exclude multi-valued relationships"
+    },
+    {
+      "issue": "django__django-13841",
+      "created": "2021-01-04",
+      "title": "Access __file__ lazily rather than at module level"
+    },
+    {
+      "issue": "django__django-16657",
+      "created": "2023-03-16",
+      "title": "QuerySet.update() on querysets in descending order by annotations."
+    },
+    {
+      "issue": "django__django-13995",
+      "created": "2021-02-10",
+      "title": "Add @cached_property in admindocs"
+    },
+    {
+      "issue": "django__django-16819",
+      "created": "2023-05-01",
+      "title": "Reduce Add/RemoveIndex migration operations."
+    },
+    {
+      "issue": "django__django-15996",
+      "created": "2022-08-25",
+      "title": "Support for serialization of combination of Enum flags."
+    },
+    {
+      "issue": "django__django-15483",
+      "created": "2022-03-05",
+      "title": "AppAdmin class for customizing app listing in admin index"
+    },
+    {
+      "issue": "django__django-16901",
+      "created": "2023-05-30",
+      "title": "On databases lacking XOR, Q(…) ^ Q(…) ^ Q(…) wrongly interpreted as exactly-one rather than parity"
+    },
+    {
+      "issue": "django__django-14411",
+      "created": "2021-05-19",
+      "title": "Label for ReadOnlyPasswordHashWidget points to non-labelable element."
+    },
+    {
+      "issue": "django__django-14007",
+      "created": "2021-02-13",
+      "title": "Database converters (from_db_value) not called for returning_fields on insert"
+    },
+    {
+      "issue": "django__django-16569",
+      "created": "2023-02-17",
+      "title": "Formsets' add_fields() method fails in some circumstances if the argument index is None."
+    },
+    {
+      "issue": "django__django-16517",
+      "created": "2023-02-01",
+      "title": "Mixed-case views/templates names causes 404 on :view:/:template: directive."
+    },
+    {
+      "issue": "django__django-14399",
+      "created": "2021-05-14",
+      "title": "Documentation: hypercorn and static files"
+    },
+    {
+      "issue": "django__django-15651",
+      "created": "2022-05-02",
+      "title": "Implement RenameIndex in a backwards compatible way"
+    },
+    {
+      "issue": "django__django-14019",
+      "created": "2021-02-18",
+      "title": "Make Index and Constraint __repr__ consistent."
+    },
+    {
+      "issue": "django__django-15400",
+      "created": "2022-02-05",
+      "title": "SimpleLazyObject doesn't implement __radd__"
+    },
+    {
+      "issue": "django__django-14518",
+      "created": "2021-06-11",
+      "title": "Include in CsrfViewMiddleware's bad CSRF token message where the token is from"
+    },
+    {
+      "issue": "django__django-16142",
+      "created": "2022-10-02",
+      "title": "get_language_from_request should not fallback to settings.LANGUAGE_CODE"
+    },
+    {
+      "issue": "django__django-14983",
+      "created": "2021-10-12",
+      "title": "makemigrations generates \"wrong\" numbered migration file if squashed migrations are in place"
+    },
+    {
+      "issue": "django__django-14396",
+      "created": "2021-05-14",
+      "title": "Make Sitemap's protocol default to \"https\"."
+    },
+    {
+      "issue": "django__django-16662",
+      "created": "2023-03-18",
+      "title": "Migration import ordering violates coding style and isort defaults"
+    },
+    {
+      "issue": "django__django-15682",
+      "created": "2022-05-11",
+      "title": "Depracate passing False to OrderBy's nulls_first and nulls_last."
+    },
+    {
+      "issue": "django__django-14667",
+      "created": "2021-07-19",
+      "title": "QuerySet.defer() doesn't clear deferred field when chaining with only()."
+    },
+    {
+      "issue": "django__django-15433",
+      "created": "2022-02-16",
+      "title": "ManyToManyField to lowercased swappable setting causes generating infinite migrations."
+    },
+    {
+      "issue": "django__django-16139",
+      "created": "2022-09-30",
+      "title": "Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken (404)"
+    },
+    {
+      "issue": "django__django-16027",
+      "created": "2022-09-03",
+      "title": "timesince - wrong results for 11 months + several weeks"
+    },
+    {
+      "issue": "django__django-16511",
+      "created": "2023-01-31",
+      "title": "Support create defaults for update_or_create"
+    },
+    {
+      "issue": "django__django-14030",
+      "created": "2021-02-22",
+      "title": "Admin never_cache decorators needs method_decorator"
+    },
+    {
+      "issue": "django__django-15814",
+      "created": "2022-07-03",
+      "title": "QuerySet.only() after select_related() crash on proxy models."
+    },
+    {
+      "issue": "django__django-14558",
+      "created": "2021-06-24",
+      "title": "JSONField.bound_data raises TypeError when data is None"
+    },
+    {
+      "issue": "django__django-16750",
+      "created": "2023-04-10",
+      "title": "Annotating with Chr raises ValueError"
+    },
+    {
+      "issue": "django__django-16948",
+      "created": "2023-06-06",
+      "title": "Deprecate format_html calls without args or kwargs"
+    },
+    {
+      "issue": "django__django-17066",
+      "created": "2023-07-11",
+      "title": "Migration serializer for sets results in non-deterministic order."
+    },
+    {
+      "issue": "django__django-13807",
+      "created": "2020-12-23",
+      "title": "loaddata crashes on SQLite when table names are SQL keywords."
+    },
+    {
+      "issue": "django__django-15052",
+      "created": "2021-11-03",
+      "title": "Aggregate filtered by an Exists subquery crashes"
+    },
+    {
+      "issue": "django__django-14812",
+      "created": "2021-08-30",
+      "title": "ModelAdmin for proxy model with InlineModelAdmin for proxy superclass reference results in admin.E202"
+    },
+    {
+      "issue": "django__django-17045",
+      "created": "2023-07-04",
+      "title": "Add a system check for unmatched URL paths' < / >"
+    },
+    {
+      "issue": "django__django-15202",
+      "created": "2021-12-15",
+      "title": "URLField throws ValueError instead of ValidationError on clean"
+    },
+    {
+      "issue": "django__django-13660",
+      "created": "2020-11-09",
+      "title": "shell command crashes when passing (with -c) the python code with functions."
+    },
+    {
+      "issue": "django__django-16514",
+      "created": "2023-01-31",
+      "title": "Admin Site shall filter LogEntries by registered models"
+    },
+    {
+      "issue": "django__django-13665",
+      "created": "2020-11-10",
+      "title": "Dabase creation backend should use base_manager to serialize database"
+    },
+    {
+      "issue": "django__django-13757",
+      "created": "2020-12-09",
+      "title": "Using __isnull=True on a KeyTransform should not match JSON null on SQLite and Oracle"
+    },
+    {
+      "issue": "django__django-16411",
+      "created": "2022-12-29",
+      "title": "ManifestStaticFilesStorage should expose a \"hash\" of the manifest file."
+    },
+    {
+      "issue": "django__django-15630",
+      "created": "2022-04-25",
+      "title": "Unnecessary column in a GROUP BY clause with QuerySet.exists()"
+    },
+    {
+      "issue": "django__django-14416",
+      "created": "2021-05-19",
+      "title": "An incorrect language is sometimes displayed - redirects adding a language code to a path can be inappropriate cached by HTTP caches"
+    },
+    {
+      "issue": "django__django-13952",
+      "created": "2021-01-29",
+      "title": "Migrate signals verbose stdout emissions are not capturable"
+    },
+    {
+      "issue": "django__django-14444",
+      "created": "2021-05-24",
+      "title": "Make covering and deferrable UniqueConstraint on SQLite a noop."
+    },
+    {
+      "issue": "django__django-13714",
+      "created": "2020-11-24",
+      "title": "SQLite3 bad filepath raising as JSON extension error."
+    },
+    {
+      "issue": "django__django-15747",
+      "created": "2022-05-31",
+      "title": "QuerySet.update() raises FieldError on queryset ordered by an annotated field."
+    },
+    {
+      "issue": "django__django-16343",
+      "created": "2022-11-30",
+      "title": "Deprecate passing positional arguments to Signer."
+    },
+    {
+      "issue": "django__django-14336",
+      "created": "2021-04-30",
+      "title": "case sensitive issue on subquery aliases generated"
+    },
+    {
+      "issue": "django__django-16920",
+      "created": "2023-06-01",
+      "title": "Fields’ help text and errors should be associated with input"
+    },
+    {
+      "issue": "django__django-15320",
+      "created": "2022-01-14",
+      "title": "Subquery.as_sql() generates invalid SQL."
+    },
+    {
+      "issue": "django__django-15742",
+      "created": "2022-05-29",
+      "title": "Blocktranslate asvar escapes variables, but stores the result as str instance, leading to double escaping"
+    },
+    {
+      "issue": "django__django-13820",
+      "created": "2020-12-28",
+      "title": "Permit migrations in non-namespace packages that don't have __file__"
+    },
+    {
+      "issue": "django__django-14471",
+      "created": "2021-05-31",
+      "title": "Reject requests earlier if the CSRF cookie token has the wrong format"
+    },
+    {
+      "issue": "django__django-13616",
+      "created": "2020-10-27",
+      "title": "Unclear error raised by makemessages when /locale does not exist under app directory"
+    },
+    {
+      "issue": "django__django-14341",
+      "created": "2021-05-03",
+      "title": "Database cache.delete uses cursor after it is closed"
+    },
+    {
+      "issue": "django__django-12187",
+      "created": "2019-12-05",
+      "title": "Allow configuration of where to save staticfiles manifest."
+    },
+    {
+      "issue": "django__django-16037",
+      "created": "2022-09-08",
+      "title": "QuerySet.annotate() with subquery and aggregation crashes."
+    },
+    {
+      "issue": "django__django-16746",
+      "created": "2023-04-10",
+      "title": "Error messages customization and internationalization in Paginator class"
+    },
+    {
+      "issue": "django__django-13809",
+      "created": "2020-12-24",
+      "title": "Add --skip-checks option to the runserver command."
+    },
+    {
+      "issue": "django__django-15738",
+      "created": "2022-05-27",
+      "title": "Models migration with change field foreign to many and deleting unique together."
+    },
+    {
+      "issue": "django__django-16612",
+      "created": "2023-03-02",
+      "title": "AdminSite.catch_all_view() drops query string in redirects"
+    },
+    {
+      "issue": "django__django-15278",
+      "created": "2022-01-03",
+      "title": "Adding nullable OneToOneField crashes on SQLite."
+    },
+    {
+      "issue": "django__django-14599",
+      "created": "2021-07-06",
+      "title": "CsrfViewMiddleware.process_response()'s csrf_cookie_needs_reset and csrf_cookie_set logic isn't right"
+    },
+    {
+      "issue": "django__django-14071",
+      "created": "2021-03-02",
+      "title": "Admin's raw_id_field check admin.E002 doesn't catch .attname mis-references"
+    },
+    {
+      "issue": "django__django-16600",
+      "created": "2023-02-27",
+      "title": "Field position reference for aggregate ends up in group-by clause"
+    },
+    {
+      "issue": "django__django-15560",
+      "created": "2022-03-31",
+      "title": "createsuperuser does not validate usernames that use a UniqueConstraint."
+    },
+    {
+      "issue": "django__django-14374",
+      "created": "2021-05-10",
+      "title": "Update usage of now() & co"
+    },
+    {
+      "issue": "django__django-14802",
+      "created": "2021-08-26",
+      "title": "Add a helper function to make and validate cache keys."
+    },
+    {
+      "issue": "django__django-13808",
+      "created": "2020-12-23",
+      "title": "Allow postgresql database connections to use postgres services"
+    },
+    {
+      "issue": "django__django-15413",
+      "created": "2022-02-08",
+      "title": "\"Synchronous middleware ... adapted\" is not logged for synchronous middleware"
+    },
+    {
+      "issue": "django__django-14169",
+      "created": "2021-03-23",
+      "title": "Extra dot in cloned test database file names on SQLite when using --parallel."
+    },
+    {
+      "issue": "django__django-16229",
+      "created": "2022-10-26",
+      "title": "ModelForm fields with callable defaults don't correctly propagate default values"
+    },
+    {
+      "issue": "django__django-16527",
+      "created": "2023-02-05",
+      "title": "\"show_save_as_new\" in admin can add without this permission"
+    },
+    {
+      "issue": "django__django-16208",
+      "created": "2022-10-20",
+      "title": "Log when DB transactions are commited and rollbacked."
+    },
+    {
+      "issue": "django__django-13607",
+      "created": "2020-10-25",
+      "title": "BaseFormSet.is_valid() produces ValidationError when there is no management form"
+    },
+    {
+      "issue": "django__django-14996",
+      "created": "2021-10-15",
+      "title": "Renaming field and providing prior field name to db_column should be an SQL noop"
+    },
+    {
+      "issue": "django__django-14779",
+      "created": "2021-08-18",
+      "title": "Custom tags with missing context param and no other params throw an unhelpful IndexError"
+    },
+    {
+      "issue": "django__django-13814",
+      "created": "2020-12-27",
+      "title": "Raising InvalidTemplateLibrary completely masks out real exception in get_package_libraries"
+    },
+    {
+      "issue": "django__django-16255",
+      "created": "2022-11-04",
+      "title": "Sitemaps without items raise ValueError on callable lastmod."
+    },
+    {
+      "issue": "django__django-13691",
+      "created": "2020-11-18",
+      "title": "Error with values with JSON path lookup in Sqlite when value is numeric."
+    },
+    {
+      "issue": "django__django-16802",
+      "created": "2023-04-26",
+      "title": "\"random\" template filter crashes on an empty list."
+    },
+    {
+      "issue": "django__django-15643",
+      "created": "2022-04-29",
+      "title": "Migrations changes to implicit primary key when primary key is altered on SQLite."
+    },
+    {
+      "issue": "django__django-16735",
+      "created": "2023-04-06",
+      "title": "i18n_patterns() not respecting prefix_default_language=False"
+    },
+    {
+      "issue": "django__django-14324",
+      "created": "2021-04-28",
+      "title": "Migration autodetector changes related_name for self-referential ManyToManyField."
+    },
+    {
+      "issue": "django__django-14999",
+      "created": "2021-10-16",
+      "title": "RenameModel with db_table should be a noop."
+    },
+    {
+      "issue": "django__django-14026",
+      "created": "2021-02-21",
+      "title": "Support a default value for Sum (and possibly other aggregation functions)"
+    },
+    {
+      "issue": "django__django-14513",
+      "created": "2021-06-10",
+      "title": "Better Indication of Squash Migration State in showmigrations"
+    },
+    {
+      "issue": "django__django-14751",
+      "created": "2021-08-07",
+      "title": "Make makemigrations scriptable / script-friendly"
+    },
+    {
+      "issue": "django__django-14493",
+      "created": "2021-06-05",
+      "title": "ManifestStaticFilesStorage crashes with max_post_process_passes = 0."
+    },
+    {
+      "issue": "django__django-13773",
+      "created": "2020-12-13",
+      "title": "squashmigrations optimizer crashes when fields' names are swapped using a temporary name"
+    },
+    {
+      "issue": "django__django-13924",
+      "created": "2021-01-21",
+      "title": "Migrations are marked applied even if deferred SQL fails to execute"
+    },
+    {
+      "issue": "django__django-14969",
+      "created": "2021-10-11",
+      "title": "Raise an error if a string is passed into has_perms() instead of a list"
+    },
+    {
+      "issue": "django__django-14385",
+      "created": "2021-05-12",
+      "title": "simplify_regex only removes some metacharacters from regex patterns"
+    },
+    {
+      "issue": "django__django-16143",
+      "created": "2022-10-02",
+      "title": "TransactionManagmentError isn't helpful for tracking down cause"
+    },
+    {
+      "issue": "django__django-14960",
+      "created": "2021-10-08",
+      "title": "createsuperuser does not validate REQUIRED_FIELDS values in interactive mode when passed by command-line."
+    },
+    {
+      "issue": "django__django-15499",
+      "created": "2022-03-10",
+      "title": "Optimize CreateModel + AlterModelManagers to CreateModel"
+    },
+    {
+      "issue": "django__django-15127",
+      "created": "2021-11-25",
+      "title": "LEVEL_TAGS not updated when using @override_settings"
+    },
+    {
+      "issue": "django__django-14349",
+      "created": "2021-05-04",
+      "title": "URLValidator tests failing on Python versions patched for bpo-43882"
+    },
+    {
+      "issue": "django__django-16873",
+      "created": "2023-05-19",
+      "title": "Template filter `join` should not escape the joining string if `autoescape` is `off`"
+    },
+    {
+      "issue": "django__django-15525",
+      "created": "2022-03-18",
+      "title": "loaddata fails on non-default database when natural keys uses foreign keys."
+    },
+    {
+      "issue": "django__django-14395",
+      "created": "2021-05-14",
+      "title": "CacheHandler initialize unused caches."
+    },
+    {
+      "issue": "django__django-16578",
+      "created": "2023-02-20",
+      "title": "Make BaseConstraint arguments keyword-only"
+    },
+    {
+      "issue": "django__django-16952",
+      "created": "2023-06-07",
+      "title": "Creating objects with nested MTI crashes."
+    },
+    {
+      "issue": "django__django-14382",
+      "created": "2021-05-11",
+      "title": "django-admin startapp with trailing slash in directory name results in error"
+    },
+    {
+      "issue": "django__django-14149",
+      "created": "2021-03-19",
+      "title": "Validate the type of ALLOWED_HOSTS"
+    },
+    {
+      "issue": "django__django-15062",
+      "created": "2021-11-04",
+      "title": "Case() and ExpressionWrapper() doesn't work with DecimalField on SQLite."
+    },
+    {
+      "issue": "django__django-15689",
+      "created": "2022-05-12",
+      "title": "APPEND_SLASH adds significant latency to all requests not ending in / (even if successful)"
+    },
+    {
+      "issue": "django__django-16053",
+      "created": "2022-09-13",
+      "title": "ContentTypes and Permissions mix English with other languages in __str__"
+    },
+    {
+      "issue": "django__django-15987",
+      "created": "2022-08-23",
+      "title": "Fixture dirs duplicates undetected if dir is Path instance"
+    },
+    {
+      "issue": "django__django-16631",
+      "created": "2023-03-06",
+      "title": "SECRET_KEY_FALLBACKS is not used for sessions"
+    },
+    {
+      "issue": "django__django-15648",
+      "created": "2022-05-02",
+      "title": "views.Feed methods cannot be decorated"
+    },
+    {
+      "issue": "django__django-13710",
+      "created": "2020-11-23",
+      "title": "Use Admin Inline verbose_name as default for Inline verbose_name_plural"
+    },
+    {
+      "issue": "django__django-13810",
+      "created": "2020-12-26",
+      "title": "MiddlewareNotUsed leaves undesired side effects when loading middleware in ASGI context"
+    },
+    {
+      "issue": "django__django-13708",
+      "created": "2020-11-22",
+      "title": "Add a 'durable' flag to transaction.atomic()"
+    },
+    {
+      "issue": "django__django-14641",
+      "created": "2021-07-15",
+      "title": "Move special-case logic in BoundField.initial() to BaseForm.get_initial_for_field()"
+    },
+    {
+      "issue": "django__django-14878",
+      "created": "2021-09-21",
+      "title": "Primary key constraints aren't detected on SQLite."
+    },
+    {
+      "issue": "django__django-14500",
+      "created": "2021-06-08",
+      "title": "Squashed migration is not marked as unapplied"
+    },
+    {
+      "issue": "django__django-14238",
+      "created": "2021-04-08",
+      "title": "DEFAULT_AUTO_FIELD subclass check fails for subclasses of BigAutoField and SmallAutoField."
+    },
+    {
+      "issue": "django__django-15586",
+      "created": "2022-04-12",
+      "title": "Enable cached template loader in development."
+    },
+    {
+      "issue": "django__django-15492",
+      "created": "2022-03-08",
+      "title": "Allow syncing user attributes on every authentication with RemoteUserBackend."
+    },
+    {
+      "issue": "django__django-14785",
+      "created": "2021-08-21",
+      "title": "NaN can be stored in DecimalField but cannot be retrieved"
+    },
+    {
+      "issue": "django__django-16485",
+      "created": "2023-01-18",
+      "title": "floatformat() crashes on \"0.00\"."
+    },
+    {
+      "issue": "django__django-15474",
+      "created": "2022-03-03",
+      "title": "Unapplying ContentType migration 0002 does not populate legacy name field on non-default database"
+    },
+    {
+      "issue": "django__django-15414",
+      "created": "2022-02-09",
+      "title": "QuerySet.bulk_update() should perform atomic writes against routed db_for_write."
+    },
+    {
+      "issue": "django__django-16749",
+      "created": "2023-04-10",
+      "title": "ASGIRequest doesn't respect settings.FORCE_SCRIPT_NAME."
+    },
+    {
+      "issue": "django__django-15851",
+      "created": "2022-07-18",
+      "title": "dbshell additional parameters should be passed before dbname on PostgreSQL."
+    },
+    {
+      "issue": "django__django-14915",
+      "created": "2021-09-29",
+      "title": "ModelChoiceIteratorValue is not hashable."
+    },
+    {
+      "issue": "django__django-16302",
+      "created": "2022-11-16",
+      "title": "Cannot define CharField with unlimited length"
+    },
+    {
+      "issue": "django__django-14792",
+      "created": "2021-08-24",
+      "title": "Reverse time zone conversion in Trunc()/Extract() database functions."
+    },
+    {
+      "issue": "django__django-12504",
+      "created": "2020-02-27",
+      "title": "Logout link should be protected"
+    },
+    {
+      "issue": "django__django-14855",
+      "created": "2021-09-14",
+      "title": "Wrong URL generated by get_admin_url for readonly field in custom Admin Site"
+    },
+    {
+      "issue": "django__django-16111",
+      "created": "2022-09-25",
+      "title": "Add support for microseconds to Now() on MySQL and SQLite."
+    },
+    {
+      "issue": "django__django-13822",
+      "created": "2020-12-30",
+      "title": "fields.E305 is raised on ManyToManyFields with related_name='+' in models in different apps but with the same name."
+    },
+    {
+      "issue": "django__django-14752",
+      "created": "2021-08-07",
+      "title": "Refactor AutocompleteJsonView to support extra fields in autocomplete response"
+    },
+    {
+      "issue": "django__django-15698",
+      "created": "2022-05-17",
+      "title": "Templates crash when calling methods for built-in types."
+    },
+    {
+      "issue": "django__django-14559",
+      "created": "2021-06-26",
+      "title": "Include number of rows matched in bulk_update() return value"
+    },
+    {
+      "issue": "django__django-14334",
+      "created": "2021-04-29",
+      "title": "LocaleMiddleware not recognising properly zh-Hant-HK from the accept-language header"
+    },
+    {
+      "issue": "django__django-14584",
+      "created": "2021-07-02",
+      "title": "django.db.backends logging output should include the database alias"
+    },
+    {
+      "issue": "django__django-15828",
+      "created": "2022-07-07",
+      "title": "BaseConstraint.deconstruct() and __eq__ operators don't take violation_error_message into account."
+    },
+    {
+      "issue": "django__django-15316",
+      "created": "2022-01-14",
+      "title": "simplify_regex() doesn't handle non-capturing groups"
+    },
+    {
+      "issue": "django__django-15044",
+      "created": "2021-11-01",
+      "title": "CacheMiddleware and FetchFromCacheMiddleware are not thread safe."
+    },
+    {
+      "issue": "django__django-16502",
+      "created": "2023-01-26",
+      "title": "After #26052 runserver returns response body for HTTP HEAD requests"
+    },
+    {
+      "issue": "django__django-13821",
+      "created": "2020-12-29",
+      "title": "Drop support for SQLite < 3.9.0"
+    },
+    {
+      "issue": "django__django-15206",
+      "created": "2021-12-16",
+      "title": "never_cache()/cache_control() decorators raise error on duck-typed requests."
+    },
+    {
+      "issue": "django__django-16599",
+      "created": "2023-02-25",
+      "title": "Querying with an integer larger than SQLite supports crashes with OverflowError"
+    },
+    {
+      "issue": "django__django-16903",
+      "created": "2023-05-30",
+      "title": "Diamond inheritance causes duplicated PK error when creating an object, if the primary key field has a default."
+    },
+    {
+      "issue": "django__django-14890",
+      "created": "2021-09-23",
+      "title": "\"&\" and \"|\" operators are silently ignored after QuerySet.union(), intersection(), and difference()."
+    },
+    {
+      "issue": "django__django-14267",
+      "created": "2021-04-14",
+      "title": "Combining Q() objects with boolean expressions crashes."
+    },
+    {
+      "issue": "django__django-14376",
+      "created": "2021-05-10",
+      "title": "MySQL backend uses deprecated \"db\" and \"passwd\" kwargs."
+    },
+    {
+      "issue": "django__django-14727",
+      "created": "2021-08-02",
+      "title": "Naming an incompletely applied squashed migration as a migration target fails with bare NodeNotFoundError"
+    },
+    {
+      "issue": "django__django-14645",
+      "created": "2021-07-15",
+      "title": "decimal.InvalidOperation error on DecimalField form field"
+    },
+    {
+      "issue": "django__django-16635",
+      "created": "2023-03-07",
+      "title": "Migrations tries to add constraint before adding a foreign key."
+    },
+    {
+      "issue": "django__django-13658",
+      "created": "2020-11-09",
+      "title": "ManagementUtility instantiates CommandParser without passing already-computed prog argument"
+    },
+    {
+      "issue": "django__django-14430",
+      "created": "2021-05-22",
+      "title": "Coalesce in Aggregations ignored when EmptyResultSet returned"
+    },
+    {
+      "issue": "django__django-14664",
+      "created": "2021-07-19",
+      "title": "ResolverMatch with some views is not pickleable"
+    },
+    {
+      "issue": "django__django-13992",
+      "created": "2021-02-09",
+      "title": "Delete distinct produces an unexpected and potentially harmful SQL"
+    },
+    {
+      "issue": "django__django-14313",
+      "created": "2021-04-26",
+      "title": "Deleting objects after searching related many to many field crashes the admin page"
+    },
+    {
+      "issue": "django__django-14733",
+      "created": "2021-08-03",
+      "title": "Allow overriding of deletion widget in formsets"
+    },
+    {
+      "issue": "django__django-15139",
+      "created": "2021-11-29",
+      "title": "Deprecate PickleSerializer and move it out of core"
+    },
+    {
+      "issue": "django__django-16067",
+      "created": "2022-09-16",
+      "title": "DecimalValidator fails to validate 0 in scientific notation (0E+1 or 0E+2)"
+    },
+    {
+      "issue": "django__django-15993",
+      "created": "2022-08-24",
+      "title": "RenameModel with db_table should be a noop."
+    },
+    {
+      "issue": "django__django-14447",
+      "created": "2021-05-25",
+      "title": "Database cache counts the DB size twice at a performance penalty"
+    },
+    {
+      "issue": "django__django-13768",
+      "created": "2020-12-12",
+      "title": "Log exceptions handled in Signal.send_robust()"
+    },
+    {
+      "issue": "django__django-14787",
+      "created": "2021-08-23",
+      "title": "method_decorator() should preserve wrapper assignments"
+    },
+    {
+      "issue": "django__django-16116",
+      "created": "2022-09-25",
+      "title": "makemigrations --check generating migrations is inconsistent with other uses of --check"
+    },
+    {
+      "issue": "django__django-15370",
+      "created": "2022-01-27",
+      "title": "Introduce empty __slots__ protocol for SafeString & SafeData"
+    },
+    {
+      "issue": "django__django-13615",
+      "created": "2020-10-27",
+      "title": "Add warning in makemessages command if the localecode with `l` flag is not correct"
+    },
+    {
+      "issue": "django__django-13791",
+      "created": "2020-12-19",
+      "title": "parse_duration() ISO string sign is ignored when the timedelta only has days"
+    },
+    {
+      "issue": "django__django-13824",
+      "created": "2020-12-30",
+      "title": "Django adds spurious \"/\" prefix to settings.STATIC_URL=\"http://server/\""
+    },
+    {
+      "issue": "django__django-14179",
+      "created": "2021-03-25",
+      "title": "Handle request.get_host() raising DisallowedHost in CsrfViewMiddleware._origin_verified()"
+    },
+    {
+      "issue": "django__django-15737",
+      "created": "2022-05-27",
+      "title": "Avoid unnecessary clear of cached reference"
+    },
+    {
+      "issue": "django__django-15334",
+      "created": "2022-01-19",
+      "title": "Support prefetch_related() with Queryset.iterator()"
+    },
+    {
+      "issue": "django__django-13933",
+      "created": "2021-01-26",
+      "title": "ModelChoiceField does not provide value of invalid choice when raising ValidationError"
+    },
+    {
+      "issue": "django__django-14871",
+      "created": "2021-09-20",
+      "title": "Select2 doesn't load translations with subtags."
+    },
+    {
+      "issue": "django__django-14508",
+      "created": "2021-06-09",
+      "title": "Overwriting a property with field during model inheritance."
+    }
+  ]
+}
