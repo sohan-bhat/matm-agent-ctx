@@ -7,8 +7,9 @@ from . import data, draw, pick, plan
 from .config import AGENTS
 
 
-SIDES = {"off": "no memory", "on": "memory", "word": "word-match memory", "hand": "hand-picked memory", "random": "random memory"}
-PAIRS = {4: (("word", "off"), ("word", "random"), ("random", "off"))}
+SIDES = {"off": "no memory", "on": "memory", "word": "word-match memory", "hand": "hand-picked memory", "random": "random memory",
+         "steps": "same-bug steps", "fix": "same-bug steps and fix"}
+PAIRS = {4: (("word", "off"), ("word", "random"), ("random", "off")), 5: (("steps", "off"), ("fix", "off"), ("fix", "steps"))}
 
 
 def summary(rows, part="test", round=1):
@@ -76,7 +77,7 @@ def markdown(stage="test"):
     rows = plan.rows(s.csv)
     if s.part == "screen":
         return screening4(rows) if s.round == 4 else screening(rows, s.round)
-    if s.round == 4 and plan.left(stage):
+    if s.part == "test" and s.round > 3 and plan.left(stage):
         return f"{len(rows)} of {len(plan.runs(stage))} runs finished"
     lines = ["| agent | memory | bugs fixed | average steps | average tokens | average minutes |", "|---|---|---|---|---|---|"]
     for x in summary(rows, s.part, s.round):
@@ -85,8 +86,8 @@ def markdown(stage="test"):
         lines += ["", "| agent | memory | average difference per bug with memory | difference | 95% range |" if s.round < 4 else
                   "| agent | memory | average difference per bug | difference | 95% range |", "|---|---|---|---|---|"]
         for g in gaps(rows, s.round):
-            name, unit, show = {"passed": ("fixed", 100, "{:+.1f} points" if s.round == 4 else "{:+.0f} points"), "steps": ("steps", 1, "{:+.1f}"), "tokens": ("tokens", 1, "{:+,.0f}")}[g["column"]]
-            side = SIDES[g["memory"]] + (f" minus {SIDES[g['base']]}" if s.round == 4 else "")
+            name, unit, show = {"passed": ("fixed", 100, "{:+.1f} points" if s.round > 3 else "{:+.0f} points"), "steps": ("steps", 1, "{:+.1f}"), "tokens": ("tokens", 1, "{:+,.0f}")}[g["column"]]
+            side = SIDES[g["memory"]] + (f" minus {SIDES[g['base']]}" if s.round > 3 else "")
             lines.append(f"| {g['agent']} | {side} | {name} | {show.format(unit * g['gap'])} | {show.format(unit * g['low'])} to {show.format(unit * g['high'])} |")
     return "\n".join(lines)
 

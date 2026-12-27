@@ -6,7 +6,7 @@ from matplotlib.patches import Circle
 
 from . import data, pick, plan
 from .config import AGENTS
-from .table import SIDES, gaps, summary
+from .table import PAIRS, SIDES, gaps, summary
 
 INK, SOFT, LINE, RING, FIXED = "#191919", "#666666", "#e7e7e7", "#b5b5b5", "#257de0"
 NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.6"}
@@ -60,11 +60,11 @@ def screen_page(rows, path, round=2):
     page.save(path)
 
 
-def legend(page):
-    page.chip(LEFT + 0.125, 1.04, 9, True)
-    page.text(LEFT + 0.32, 1.04, "fixed in 9 steps", color=SOFT)
-    page.chip(LEFT + 1.75, 1.04, 9, False)
-    page.text(LEFT + 1.95, 1.04, "not fixed in 9 steps", color=SOFT)
+def legend(page, y=1.04):
+    page.chip(LEFT + 0.125, y, 9, True)
+    page.text(LEFT + 0.32, y, "fixed in 9 steps", color=SOFT)
+    page.chip(LEFT + 1.75, y, 9, False)
+    page.text(LEFT + 1.95, y, "not fixed in 9 steps", color=SOFT)
 
 
 def points(x, places=0):
@@ -134,13 +134,21 @@ def grid_page(rows, path, round=1):
     page.save(path)
 
 
-def round4_page(rows, path):
-    issues, step = data.issues("test", 4), 0.215
-    page = Page("Django bugs fixed with word-match and random memory", 4.95 + step * len(issues))
-    legend(page)
-    center, source = {"off": 2.16, "word": 4.57, "random": 6.98}, {"word": 3.2, "random": 5.61}
-    y = 1.52
-    page.text(center["word"], y, NAMES["haiku"], "center", weight="bold")
+def round4_page(rows, path, round=4):
+    issues, step, down, dropped = data.issues("test", round), 0.215, 0, data.bugs("test", round).get("dropped", [])
+    if round == 4:
+        title, note = "Django bugs fixed with word-match and random memory", ""
+        center, source = {"off": 2.16, "word": 4.57, "random": 6.98}, {"word": 3.2, "random": 5.61}
+    else:
+        title, note = "Django bugs fixed with a memory from the same bug", "Both memories come from the same bug, so this is an upper limit and not a MATM result"
+        center, source, down = {"off": 2.5, "steps": 4.72, "fix": 6.94}, {}, 0.32
+    _, middle, last = center.values()
+    page = Page(title, 4.95 + down + 0.72 * bool(dropped) + step * len(issues))
+    if note:
+        page.text(LEFT, 0.96, note)
+    legend(page, 1.04 + down)
+    y = 1.52 + down
+    page.text(middle, y, NAMES["haiku"], "center", weight="bold")
     y += 0.25
     page.text(LEFT, y, "Test bugs", weight="bold")
     for m, x in center.items():
@@ -160,7 +168,7 @@ def round4_page(rows, path):
                 page.chip(x + 0.186 * (k - (len(tries) - 1) / 2), y, r["steps"], int(r["passed"]), 0.083, 6)
         page.line(y + step / 2)
     y += 0.06
-    sides = summary(rows, "test", 4)
+    sides = summary(rows, "test", round)
     for name, show in (("Fixed", lambda t: f"{t['fixed']} of {t['runs']}"), ("Steps per run", lambda t: f"{t['steps']:.1f}"),
                        ("Tokens per run", lambda t: f"{t['tokens']:,.0f}"), ("Minutes per run", lambda t: f"{t['minutes']:.1f}")):
         y += 0.24
@@ -170,26 +178,31 @@ def round4_page(rows, path):
             page.text(center[t["memory"]], y, show(t), "center", weight=weight)
     y += 0.5
     page.text(LEFT, y, "Fixed, average difference per bug", weight="bold")
-    page.text(center["word"], y, "difference", "center", color=SOFT)
-    page.text(center["random"], y, "95% range", "center", color=SOFT)
+    page.text(middle, y, "difference", "center", color=SOFT)
+    page.text(last, y, "95% range", "center", color=SOFT)
     page.line(y + 0.18, INK)
     y += 0.08
-    for g in (g for g in gaps(rows, 4) if g["column"] == "passed"):
+    for g in (g for g in gaps(rows, round) if g["column"] == "passed"):
         y += 0.25
-        weight = "bold" if (g["memory"], g["base"]) == ("word", "off") else "normal"
+        weight = "bold" if (g["memory"], g["base"]) == PAIRS[round][0] else "normal"
         page.text(LEFT, y, f"{SIDES[g['memory']]} minus {SIDES[g['base']]}", weight=weight)
-        page.text(center["word"], y, f"{points(g['gap'], 1)} points", "center", weight=weight)
-        page.text(center["random"], y, f"{points(g['low'], 1)} to {points(g['high'], 1)}", "center", weight=weight)
+        page.text(middle, y, f"{points(g['gap'], 1)} points", "center", weight=weight)
+        page.text(last, y, f"{points(g['low'], 1)} to {points(g['high'], 1)}", "center", weight=weight)
+    if dropped:
+        page.text(LEFT, y + 0.5, "Dropped bugs", weight="bold")
+        page.text(LEFT + 1.1, y + 0.5, "  ".join(map(plan.number, dropped)))
+        page.text(LEFT, y + 0.72, "No Sonnet run passed with a step before the first source edit", color=SOFT)
     page.save(path)
 
 
 if __name__ == "__main__":
-    stage = plan.STAGES[sys.argv[1] if len(sys.argv) > 1 else "test"]
+    name = sys.argv[1] if len(sys.argv) > 1 else "test"
+    stage = plan.STAGES[name]
     path = sys.argv[2] if len(sys.argv) > 2 else stage.csv.with_suffix(".pdf")
-    if stage.round == 4:
-        if stage.part == "screen" or (todo := plan.left("test4")):
-            raise SystemExit("screen4 has a table and no page. Run bench.table screen4." if stage.part == "screen" else f"{len(todo)} test4 runs are left. Start test4 again first.")
-        round4_page(plan.rows(stage.csv), path)
+    if stage.round > 3:
+        if stage.part != "test" or (todo := plan.left(name)):
+            raise SystemExit(f"{name} has a table and no page. Run bench.table {name}." if stage.part != "test" else f"{len(todo)} {name} runs are left. Start {name} again first.")
+        round4_page(plan.rows(stage.csv), path, stage.round)
     elif stage.part == "screen":
         screen_page(plan.rows(stage.csv), path, stage.round)
     else:
