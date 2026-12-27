@@ -34,6 +34,8 @@ STAGES = {
     "screen3": Stage(3, "screen", RESULTS / "round3-screen.csv", agents=("haiku",), tries=5),
     "fill3": Stage(3, "memory", RESULTS / "round3-memory.csv", tries=4),
     "test3": Stage(3, "test", *THREE, agents=("haiku",), sides=("off", "word", "hand"), tries=5),
+    "screen4": Stage(4, "screen", RESULTS / "round4-screen.csv", agents=("haiku",), tries=2),
+    "test4": Stage(4, "test", RESULTS / "round4.csv", agents=("haiku",), sides=("off", "word", "random"), tries=10),
 }
 
 
