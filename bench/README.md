@@ -50,6 +50,20 @@ Round 3 pairs each test bug with an older bug whose fix changed the same functio
     .venv/bin/python -m bench.table test3
     .venv/bin/python -m bench.report test3
 
+Round 4 tests the word-match memory against no memory and a random memory, with 10 tries per bug. The test holds newer bugs that Haiku fixed in 1 of 2 tries and 11 bugs from round 3. The main result is word-match memory minus no memory, and the table shows only the number of finished runs until all runs are done. One start holds at most 256 runs, so start each stage until no runs are left.
+
+    .venv/bin/python -m bench.draw screen
+    git add bench/round4 && git commit -m "Save the screening order" && git push
+    gh workflow run round4.yml -f stage=screen4
+    git pull
+    .venv/bin/python -m bench.table screen4
+    .venv/bin/python -m bench.draw lock
+    git add bench/round4 && git commit -m "Lock round 4 bugs" && git push
+    gh workflow run round4.yml -f stage=test4
+    git pull
+    .venv/bin/python -m bench.table test4
+    .venv/bin/python -m bench.report test4
+
 One run on this computer needs Docker and a signed in Claude Code 2.1.358.
 
     uv pip install --python .venv/bin/python -e ".[bench]"
