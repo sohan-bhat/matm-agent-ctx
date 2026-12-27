@@ -1278,3 +1278,14 @@ haiku,django__django-16635,off,10,0,14,192911,0.8,,19794,164458,8659
 haiku,django__django-16635,word,10,0,6,65541,0.5,haiku-11740-2,9678,51709,4154
 haiku,django__django-16635,random,10,0,10,129674,0.8,sonnet-11848-1,12114,110169,7391
 haiku,django__django-16824,off,10,0,7,39977,0.2,,5253,32532,2192
+haiku,django__django-16824,word,10,1,2,15206,0.1,sonnet-11087-2,3313,10590,1303
+haiku,django__django-16824,random,10,1,6,42877,0.3,haiku-11133-1,5572,34506,2799
+haiku,django__django-16865,off,10,0,5,27257,0.2,,5641,19704,1912
+haiku,django__django-16865,word,10,1,7,48527,0.3,haiku-12754-1,5263,41668,1596
+haiku,django__django-16865,random,10,1,10,92221,0.5,sonnet-12708-1,8200,80071,3950
+haiku,django__django-16903,off,10,1,11,145004,0.9,,15536,119061,10407
+haiku,django__django-16903,word,10,0,18,405287,8.2,sonnet-12209-1,23686,364849,16752
+haiku,django__django-16903,random,10,1,8,92132,0.8,haiku-11555-3,10856,72933,8343
+haiku,django__django-16948,off,10,0,4,14800,0.1,,2930,10309,1561
+haiku,django__django-16948,word,10,1,9,93095,0.7,sonnet-11276-1,6488,82771,3836
+haiku,django__django-16948,random,10,1,6,49582,0.5,haiku-13028-1,4442,42371,2769
