@@ -1,0 +1,174 @@
+{
+  "dataset": "SWE-bench/SWE-bench",
+  "revision": "c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2",
+  "memory": [
+    {
+      "issue": "django__django-13448",
+      "created": "2020-09-22",
+      "title": "Test runner setup_databases crashes with \"TEST\": {\"MIGRATE\": False}.",
+      "round4_fixes": "3 of 10"
+    },
+    {
+      "issue": "django__django-13794",
+      "created": "2020-12-19",
+      "title": "add filter is unable to concatenate strings with lazy string",
+      "round4_fixes": "0 of 10"
+    },
+    {
+      "issue": "django__django-13800",
+      "created": "2020-12-21",
+      "title": "Not RFC 6265 compliant cookies in contrib.messages.",
+      "round4_fixes": "2 of 10"
+    },
+    {
+      "issue": "django__django-13884",
+      "created": "2021-01-12",
+      "title": "i18n.set_language unquotes next_url and produces wrong url for url params containing \"&\" character",
+      "round4_fixes": "1 of 10"
+    },
+    {
+      "issue": "django__django-14534",
+      "created": "2021-06-17",
+      "title": "BoundWidget.id_for_label ignores id set by ChoiceWidget.options",
+      "round4_fixes": "3 of 10"
+    },
+    {
+      "issue": "django__django-14634",
+      "created": "2021-07-13",
+      "title": "Allow delete to provide a success message through a mixin.",
+      "round4_fixes": "3 of 10"
+    },
+    {
+      "issue": "django__django-14751",
+      "created": "2021-08-07",
+      "title": "Make makemigrations scriptable / script-friendly",
+      "round4_fixes": "1 of 10"
+    },
+    {
+      "issue": "django__django-14832",
+      "created": "2021-09-03",
+      "title": "Make floatformat template filter independent of USE_L10N and allow forcing unlocalized format.",
+      "round4_fixes": "5 of 10"
+    },
+    {
+      "issue": "django__django-14880",
+      "created": "2021-09-22",
+      "title": "Improve error messages for reverse accessor clashes.",
+      "round4_fixes": "0 of 10"
+    },
+    {
+      "issue": "django__django-14960",
+      "created": "2021-10-08",
+      "title": "createsuperuser does not validate REQUIRED_FIELDS values in interactive mode when passed by command-line.",
+      "round4_fixes": "7 of 10"
+    },
+    {
+      "issue": "django__django-15206",
+      "created": "2021-12-16",
+      "title": "never_cache()/cache_control() decorators raise error on duck-typed requests.",
+      "round4_fixes": "0 of 10"
+    },
+    {
+      "issue": "django__django-15316",
+      "created": "2022-01-14",
+      "title": "simplify_regex() doesn't handle non-capturing groups",
+      "round4_fixes": "1 of 10"
+    },
+    {
+      "issue": "django__django-15334",
+      "created": "2022-01-19",
+      "title": "Support prefetch_related() with Queryset.iterator()",
+      "round4_fixes": "0 of 10"
+    },
+    {
+      "issue": "django__django-15352",
+      "created": "2022-01-24",
+      "title": "Session ID should be cleansed from error reporting",
+      "round4_fixes": "7 of 10"
+    },
+    {
+      "issue": "django__django-15433",
+      "created": "2022-02-16",
+      "title": "ManyToManyField to lowercased swappable setting causes generating infinite migrations.",
+      "round4_fixes": "6 of 10"
+    },
+    {
+      "issue": "django__django-15651",
+      "created": "2022-05-02",
+      "title": "Implement RenameIndex in a backwards compatible way",
+      "round4_fixes": "6 of 10"
+    },
+    {
+      "issue": "django__django-15752",
+      "created": "2022-06-02",
+      "title": "Deprecate make_random_password().",
+      "round4_fixes": "5 of 10"
+    },
+    {
+      "issue": "django__django-15766",
+      "created": "2022-06-07",
+      "title": "Supporting robust on_commit handlers.",
+      "round4_fixes": "0 of 10"
+    },
+    {
+      "issue": "django__django-15781",
+      "created": "2022-06-18",
+      "title": "Customizable management command formatters.",
+      "round4_fixes": "3 of 10"
+    },
+    {
+      "issue": "django__django-15869",
+      "created": "2022-07-22",
+      "title": "Deprecate length_is template filter in favor of length.",
+      "round4_fixes": "7 of 10"
+    },
+    {
+      "issue": "django__django-15969",
+      "created": "2022-08-18",
+      "title": "Performance issues with `on_delete=models.SET_NULL` on large tables",
+      "round4_fixes": "5 of 10"
+    },
+    {
+      "issue": "django__django-16002",
+      "created": "2022-08-26",
+      "title": "\"NaN\" can be stored in DecimalField but cannot be retrieved",
+      "round4_fixes": "7 of 10"
+    },
+    {
+      "issue": "django__django-16072",
+      "created": "2022-09-18",
+      "title": "update_or_create should utilize update_fields on update",
+      "round4_fixes": "5 of 10"
+    },
+    {
+      "issue": "django__django-16100",
+      "created": "2022-09-24",
+      "title": "Add transaction handling to Changelist list_editable processing.",
+      "round4_fixes": "6 of 10"
+    },
+    {
+      "issue": "django__django-16311",
+      "created": "2022-11-20",
+      "title": "Mitigate the BREACH attack",
+      "round4_fixes": "2 of 10"
+    },
+    {
+      "issue": "django__django-16635",
+      "created": "2023-03-07",
+      "title": "Migrations tries to add constraint before adding a foreign key.",
+      "round4_fixes": "3 of 10"
+    },
+    {
+      "issue": "django__django-16824",
+      "created": "2023-05-03",
+      "title": "dbshell management command can crash if DATABASES[\"name\"] is a PosixPath",
+      "round4_fixes": "6 of 10"
+    },
+    {
+      "issue": "django__django-16865",
+      "created": "2023-05-17",
+      "title": "makemigrations --update should respect the --name option.",
+      "round4_fixes": "7 of 10"
+    }
+  ]
+}
