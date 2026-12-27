@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from bench import data, draw, memory, plan
+from bench import data, draw, memory, plan, run
 
 
 def bug(n, date, text="", patch=""):
@@ -108,3 +108,17 @@ def test_random_chunk_never_comes_from_the_word_bug(round4, monkeypatch):
     made = draw.lock(rows, {r["instance_id"]: r["created_at"] for r in rows}, chunks)["test"]
     assert {t["word"] for t in made} == {"haiku-12-1"}
     assert {t["random"] for t in made} == {c["id"] for c in chunks if c["issue"] != "django__django-12"}
+
+
+def test_every_try_uses_the_locked_chunk(round4, monkeypatch):
+    (round4 / "tasks.json").write_text(json.dumps({"test": [{"issue": "django__django-8", "word": "haiku-12143-1", "random": "sonnet-12193-1"}, {"issue": "django__django-5", "word": "haiku-12143-1", "random": "haiku-1-1"}]}))
+    monkeypatch.setattr(memory, "search", None)
+    row = bug(8, "2021-01-01")
+    assert plan.runs("test4")[:3] == ["haiku-8-off-1", "haiku-8-word-1", "haiku-8-random-1"] and len(plan.runs("test4")) == 60
+    assert run.chunk_for("test4", row, "off") is None
+    assert [run.chunk_for("test4", row, m)["id"] for m in ("word", "random")] == ["haiku-12143-1", "sonnet-12193-1"]
+    for m in ("word", "random"):
+        section = memory.section(run.chunk_for("test4", row, m))
+        assert section and run.prompt_for(row, run.chunk_for("test4", row, m)).replace(section, "") == run.prompt_for(row, None)
+    with pytest.raises(run.RunError, match="has no memory for django__django-5"):
+        run.chunk_for("test4", bug(5, "2021-01-01"), "random")

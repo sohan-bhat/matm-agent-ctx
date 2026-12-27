@@ -52,8 +52,13 @@ def chunk_for(stage, row, side):
     if side == "off":
         return None
     s = STAGES[stage]
-    issue, chunks = row["instance_id"], memory.load(s.memory)
-    if side == "hand":
+    source = s.memory or STAGES["test2"].memory
+    issue, chunks = row["instance_id"], memory.load(source)
+    if s.round == 4:
+        locked = next(t for t in data.bugs("test", s.round)["test"] if t["issue"] == issue)
+        chunk = next((c for c in chunks if c["id"] == locked[side]), None)
+        allowed = data.issues("memory", 2)
+    elif side == "hand":
         chunk = next((c for c in chunks if c["for"] == issue), None)
         allowed = {x["older"] for x in data.bugs("test", s.round)["test"] if x["issue"] == issue}
     elif side == "word":
@@ -65,7 +70,7 @@ def chunk_for(stage, row, side):
         chunk = memory.search(row["problem_statement"], chunks)
         allowed = data.issues("memory", s.round)
     if chunk is None:
-        raise RunError(f"{s.memory} has no memory for {issue}. Fill the memory first.")
+        raise RunError(f"{source} has no memory for {issue}. Fill the memory first.")
     if chunk["issue"] not in allowed:
         raise RunError(f"Chunk {chunk['id']} does not come from a memory issue.")
     return chunk
