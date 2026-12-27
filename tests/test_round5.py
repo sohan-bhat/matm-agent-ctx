@@ -268,3 +268,17 @@ def test_round5_workflow_starts_by_hand_and_lists_both_stages():
     assert text.split("\non:\n")[1].startswith("  workflow_dispatch:\n") and "pull_request" not in text and "schedule" not in text
     options = text.split("options:\n")[1].split("      match:")[0].split()
     assert [x for x in options if x != "-"] == [name for name, s in plan.STAGES.items() if s.round == 5]
+
+
+def test_lock_matches_the_fill_runs():
+    lock, picked = data.bugs("test", 5), same.chosen(plan.rows(plan.STAGES["fill5"].csv))
+    assert plan.left("fill5") == [] and lock["dropped"] == [i for i, r in picked.items() if r is None] == ["django__django-15766"]
+    assert {t["issue"]: (t["run"], t["edit"]) for t in lock["test"]} == {i: (plan.key(r), int(r["edit"])) for i, r in picked.items() if r}
+    path = plan.STAGES["test5"].memory
+    chunks = {c["id"]: c for c in memory.load(path)}
+    assert memory.dump(chunks.values()) == path.read_text() and len(chunks) == 54 and len(plan.runs("test5")) == 810
+    for t in lock["test"]:
+        steps, fix = chunks[f"{t['run']}-steps"], chunks[f"{t['run']}-fix"]
+        assert (steps["id"], fix["id"], steps["issue"]) == (t["steps"], t["fix"], t["issue"])
+        assert 1 <= len(steps["steps"]) <= 5 and steps["first"] + len(steps["steps"]) == t["edit"] and "change" not in steps
+        assert fix == steps | {"id": fix["id"], "change": fix["change"]} and fix["change"].startswith("diff --git a/")
