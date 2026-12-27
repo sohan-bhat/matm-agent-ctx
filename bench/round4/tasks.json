@@ -1,0 +1,351 @@
+{
+  "dataset": "SWE-bench/SWE-bench",
+  "revision": "c6fe717fd7a4c3ac1daa4055a4fd082c6a1d28a2",
+  "seed": 4,
+  "test": [
+    {
+      "issue": "django__django-12519",
+      "created": "2020-03-02",
+      "title": "Subquery annotations are omitted in group by query section if multiple annotation are declared",
+      "screen_fixes": "4 of 5",
+      "word": "haiku-11265-3",
+      "random": "haiku-11433-1"
+    },
+    {
+      "issue": "django__django-13165",
+      "created": "2020-07-08",
+      "title": "ExpressionWrapper loses output_field for combined expression without an output_field.",
+      "screen_fixes": "4 of 5",
+      "word": "sonnet-13121-2",
+      "random": "haiku-11490-2"
+    },
+    {
+      "issue": "django__django-13448",
+      "created": "2020-09-22",
+      "title": "Test runner setup_databases crashes with \"TEST\": {\"MIGRATE\": False}.",
+      "screen_fixes": "1 of 5",
+      "word": "sonnet-11087-1",
+      "random": "sonnet-11138-1"
+    },
+    {
+      "issue": "django__django-13722",
+      "created": "2020-11-26",
+      "title": "Add a hook to customize the admin's formsets parameters",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-12143-1",
+      "random": "haiku-13121-1"
+    },
+    {
+      "issue": "django__django-13794",
+      "created": "2020-12-19",
+      "title": "add filter is unable to concatenate strings with lazy string",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-11276-1",
+      "random": "sonnet-11885-1"
+    },
+    {
+      "issue": "django__django-13800",
+      "created": "2020-12-21",
+      "title": "Not RFC 6265 compliant cookies in contrib.messages.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-13195-1",
+      "random": "haiku-12143-1"
+    },
+    {
+      "issue": "django__django-13884",
+      "created": "2021-01-12",
+      "title": "i18n.set_language unquotes next_url and produces wrong url for url params containing \"&\" character",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12419-1",
+      "random": "haiku-11206-2"
+    },
+    {
+      "issue": "django__django-14043",
+      "created": "2021-02-24",
+      "title": "Add support for PostgreSQL passfile to dbshell.",
+      "screen_fixes": "4 of 5",
+      "word": "sonnet-10973-1",
+      "random": "haiku-11138-1"
+    },
+    {
+      "issue": "django__django-14149",
+      "created": "2021-03-19",
+      "title": "Validate the type of ALLOWED_HOSTS",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-13195-1",
+      "random": "haiku-11095-1"
+    },
+    {
+      "issue": "django__django-14282",
+      "created": "2021-04-19",
+      "title": "Cannot run makemigrations management command without a SECRET_KEY",
+      "screen_fixes": "4 of 5",
+      "word": "sonnet-11292-1",
+      "random": "sonnet-10880-1"
+    },
+    {
+      "issue": "django__django-14407",
+      "created": "2021-05-17",
+      "title": "Template changes cause dev server to reload",
+      "screen_fixes": "4 of 5",
+      "word": "haiku-12965-1",
+      "random": "haiku-11885-1"
+    },
+    {
+      "issue": "django__django-14534",
+      "created": "2021-06-17",
+      "title": "BoundWidget.id_for_label ignores id set by ChoiceWidget.options",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12193-1",
+      "random": "haiku-12406-1"
+    },
+    {
+      "issue": "django__django-14634",
+      "created": "2021-07-13",
+      "title": "Allow delete to provide a success message through a mixin.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-13212-1",
+      "random": "sonnet-11477-1"
+    },
+    {
+      "issue": "django__django-14751",
+      "created": "2021-08-07",
+      "title": "Make makemigrations scriptable / script-friendly",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11292-1",
+      "random": "haiku-13343-1"
+    },
+    {
+      "issue": "django__django-14832",
+      "created": "2021-09-03",
+      "title": "Make floatformat template filter independent of USE_L10N and allow forcing unlocalized format.",
+      "screen_fixes": "4 of 5",
+      "word": "haiku-10097-2",
+      "random": "sonnet-13195-1"
+    },
+    {
+      "issue": "django__django-14880",
+      "created": "2021-09-22",
+      "title": "Improve error messages for reverse accessor clashes.",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-10097-1",
+      "random": "sonnet-11095-1"
+    },
+    {
+      "issue": "django__django-14960",
+      "created": "2021-10-08",
+      "title": "createsuperuser does not validate REQUIRED_FIELDS values in interactive mode when passed by command-line.",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-13109-1",
+      "random": "sonnet-11276-2"
+    },
+    {
+      "issue": "django__django-14983",
+      "created": "2021-10-12",
+      "title": "makemigrations generates \"wrong\" numbered migration file if squashed migrations are in place",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12125-2",
+      "random": "sonnet-12273-1"
+    },
+    {
+      "issue": "django__django-15206",
+      "created": "2021-12-16",
+      "title": "never_cache()/cache_control() decorators raise error on duck-typed requests.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12419-1",
+      "random": "sonnet-12276-1"
+    },
+    {
+      "issue": "django__django-15316",
+      "created": "2022-01-14",
+      "title": "simplify_regex() doesn't handle non-capturing groups",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11728-1",
+      "random": "haiku-11740-2"
+    },
+    {
+      "issue": "django__django-15334",
+      "created": "2022-01-19",
+      "title": "Support prefetch_related() with Queryset.iterator()",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11138-2",
+      "random": "sonnet-11477-1"
+    },
+    {
+      "issue": "django__django-15352",
+      "created": "2022-01-24",
+      "title": "Session ID should be cleansed from error reporting",
+      "screen_fixes": "4 of 5",
+      "word": "haiku-12143-1",
+      "random": "haiku-13279-1"
+    },
+    {
+      "issue": "django__django-15433",
+      "created": "2022-02-16",
+      "title": "ManyToManyField to lowercased swappable setting causes generating infinite migrations.",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-11740-1",
+      "random": "haiku-11239-1"
+    },
+    {
+      "issue": "django__django-15651",
+      "created": "2022-05-02",
+      "title": "Implement RenameIndex in a backwards compatible way",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12754-1",
+      "random": "haiku-11138-2"
+    },
+    {
+      "issue": "django__django-15682",
+      "created": "2022-05-11",
+      "title": "Depracate passing False to OrderBy's nulls_first and nulls_last.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11551-1",
+      "random": "sonnet-11400-1"
+    },
+    {
+      "issue": "django__django-15738",
+      "created": "2022-05-27",
+      "title": "Models migration with change field foreign to many and deleting unique together.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11740-1",
+      "random": "haiku-11276-2"
+    },
+    {
+      "issue": "django__django-15752",
+      "created": "2022-06-02",
+      "title": "Deprecate make_random_password().",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-13279-1",
+      "random": "haiku-10914-1"
+    },
+    {
+      "issue": "django__django-15766",
+      "created": "2022-06-07",
+      "title": "Supporting robust on_commit handlers.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12419-1",
+      "random": "sonnet-13028-1"
+    },
+    {
+      "issue": "django__django-15781",
+      "created": "2022-06-18",
+      "title": "Customizable management command formatters.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11292-1",
+      "random": "haiku-7530-1"
+    },
+    {
+      "issue": "django__django-15869",
+      "created": "2022-07-22",
+      "title": "Deprecate length_is template filter in favor of length.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12209-1",
+      "random": "haiku-11400-1"
+    },
+    {
+      "issue": "django__django-15969",
+      "created": "2022-08-18",
+      "title": "Performance issues with `on_delete=models.SET_NULL` on large tables",
+      "screen_fixes": "2 of 5",
+      "word": "sonnet-11087-1",
+      "random": "haiku-13343-1"
+    },
+    {
+      "issue": "django__django-15996",
+      "created": "2022-08-25",
+      "title": "Support for serialization of combination of Enum flags.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11815-1",
+      "random": "sonnet-11433-1"
+    },
+    {
+      "issue": "django__django-16002",
+      "created": "2022-08-26",
+      "title": "\"NaN\" can be stored in DecimalField but cannot be retrieved",
+      "screen_fixes": "4 of 5",
+      "word": "sonnet-11087-1",
+      "random": "sonnet-11265-3"
+    },
+    {
+      "issue": "django__django-16072",
+      "created": "2022-09-18",
+      "title": "update_or_create should utilize update_fields on update",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11087-2",
+      "random": "haiku-11239-1"
+    },
+    {
+      "issue": "django__django-16100",
+      "created": "2022-09-24",
+      "title": "Add transaction handling to Changelist list_editable processing.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12143-1",
+      "random": "haiku-11532-1"
+    },
+    {
+      "issue": "django__django-16208",
+      "created": "2022-10-20",
+      "title": "Log when DB transactions are commited and rollbacked.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11066-1",
+      "random": "haiku-11490-1"
+    },
+    {
+      "issue": "django__django-16311",
+      "created": "2022-11-20",
+      "title": "Mitigate the BREACH attack",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-11133-1",
+      "random": "haiku-12754-2"
+    },
+    {
+      "issue": "django__django-16366",
+      "created": "2022-12-07",
+      "title": "Drop support for SQLite < 3.21.0",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-11138-1",
+      "random": "haiku-13128-1"
+    },
+    {
+      "issue": "django__django-16635",
+      "created": "2023-03-07",
+      "title": "Migrations tries to add constraint before adding a foreign key.",
+      "screen_fixes": "1 of 2",
+      "word": "haiku-11740-2",
+      "random": "sonnet-11848-1"
+    },
+    {
+      "issue": "django__django-16824",
+      "created": "2023-05-03",
+      "title": "dbshell management command can crash if DATABASES[\"name\"] is a PosixPath",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11087-2",
+      "random": "haiku-11133-1"
+    },
+    {
+      "issue": "django__django-16865",
+      "created": "2023-05-17",
+      "title": "makemigrations --update should respect the --name option.",
+      "screen_fixes": "3 of 5",
+      "word": "haiku-12754-1",
+      "random": "sonnet-12708-1"
+    },
+    {
+      "issue": "django__django-16903",
+      "created": "2023-05-30",
+      "title": "Diamond inheritance causes duplicated PK error when creating an object, if the primary key field has a default.",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-12209-1",
+      "random": "haiku-11555-3"
+    },
+    {
+      "issue": "django__django-16948",
+      "created": "2023-06-06",
+      "title": "Deprecate format_html calls without args or kwargs",
+      "screen_fixes": "1 of 2",
+      "word": "sonnet-11276-1",
+      "random": "haiku-13028-1"
+    }
+  ]
+}
