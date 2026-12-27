@@ -80,7 +80,12 @@ def left(stage):
         ready = {c["for"] for c in memory.load(s.memory)}
         if gone := [i for i in data.issues("test", 3) if i not in ready]:
             raise SystemExit(f"{len(gone)} test bugs have no hand-picked memory. Run bench.hand lock first.")
-    return [r for r in runs(stage) if r not in done]
+    todo = [r for r in runs(stage) if r not in done]
+    if stage == "screen4":
+        from . import draw
+
+        return draw.due(todo, rows(s.csv))
+    return todo
 
 
 def start(stage, match=""):

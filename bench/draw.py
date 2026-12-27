@@ -28,6 +28,26 @@ def screen(rows, dates, filled, ran):
     return {"seed": SEED, "first": FIRST, "keep": KEEP, "screen": [entry(r) for r in bugs]}
 
 
+def kept(results):
+    listed, tries, out = data.bugs("screen", 4), plan.STAGES["screen4"].tries, []
+    for x in listed["screen"]:
+        rows = [r for r in results if r["issue"] == x["issue"]]
+        if len(rows) == tries and sum(int(r["passed"]) for r in rows) == 1 and all(int(r["real_fix"]) for r in rows):
+            out.append(x["issue"])
+    return out[:listed["keep"]]
+
+
+def due(todo, results):
+    listed, found = data.bugs("screen", 4), kept(results)
+    order = [x["issue"] for x in listed["screen"]]
+    end = order.index(found[-1]) + 1 if len(found) == listed["keep"] else len(order)
+    for size in (listed["first"], end):
+        numbers = {plan.number(i) for i in order[:size]}
+        if now := [r for r in todo if r.split("-")[1] in numbers]:
+            return now
+    return []
+
+
 if __name__ == "__main__":
     part = sys.argv[1]
     path = data.FOLDERS[4] / {"screen": "screen.json"}[part]

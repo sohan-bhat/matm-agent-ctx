@@ -1,4 +1,8 @@
+import csv
+import json
 import random
+
+import pytest
 
 from bench import data, draw, memory, plan
 
@@ -24,3 +28,47 @@ def test_saved_order_is_the_pool_shuffled_with_seed_4():
     random.Random(4).shuffle(order)
     assert [x["issue"] for x in listed["screen"]] == order
     assert (listed["seed"], listed["first"], listed["keep"]) == (4, 306, 42)
+
+
+@pytest.fixture
+def round4(tmp_path, monkeypatch):
+    monkeypatch.setitem(data.FOLDERS, 4, tmp_path)
+    for name in ("screen4", "test4"):
+        monkeypatch.setitem(plan.STAGES, name, plan.STAGES[name]._replace(csv=tmp_path / f"{name}.csv"))
+    (tmp_path / "screen.json").write_text(json.dumps({"first": 4, "keep": 2, "screen": [{"issue": f"django__django-{n}"} for n in (8, 3, 9, 5, 7, 6, 4)]}))
+    return tmp_path
+
+
+def save(stage, rows):
+    with open(plan.STAGES[stage].csv, "w", newline="") as f:
+        w = csv.DictWriter(f, rows[0])
+        w.writeheader()
+        w.writerows(rows)
+
+
+def tries(n, fixed, real=(1, 1)):
+    return [{"agent": "haiku", "issue": f"django__django-{n}", "memory": "off", "try": k + 1, "passed": p, "steps": 5, "tokens": 100, "minutes": 1, "chunk": "", "real_fix": r}
+            for k, (p, r) in enumerate(zip(fixed, real))]
+
+
+def test_kept_bugs_are_fixed_once_in_two_tries(round4):
+    rows = tries(4, (1, 0)) + tries(7, (0, 1)) + tries(9, (1, 1)) + tries(5, (0, 0)) + tries(3, (1, 0), (1, 0)) + tries(6, (1,)) + tries(8, (0, 1))
+    assert draw.kept(rows) == ["django__django-8", "django__django-7"]
+    assert draw.kept(rows[2:]) == ["django__django-8", "django__django-7"]
+    assert draw.kept(rows[:2]) == ["django__django-4"]
+
+
+def test_screening_goes_down_the_list_only_when_short(round4):
+    first = [f"haiku-{n}-off-{k}" for k in (1, 2) for n in (8, 3, 9, 5)]
+    assert plan.left("screen4") == first and len(plan.runs("screen4")) == 14
+    short = tries(8, (1, 0)) + tries(3, (1, 1)) + tries(9, (0, 0)) + tries(5, (0, 0))
+    save("screen4", short[:-1])
+    assert plan.left("screen4") == ["haiku-5-off-2"]
+    save("screen4", short)
+    assert plan.left("screen4") == [f"haiku-{n}-off-{k}" for k in (1, 2) for n in (7, 6, 4)]
+    save("screen4", short[:-2] + tries(5, (0, 1)))
+    assert plan.left("screen4") == []
+    save("screen4", short + tries(7, (1,)) + tries(6, (1, 0)))
+    assert plan.left("screen4") == ["haiku-7-off-2"]
+    save("screen4", short + [r for n in (7, 6, 4) for r in tries(n, (0, 0))])
+    assert plan.left("screen4") == [] and draw.kept(plan.rows(plan.STAGES["screen4"].csv)) == ["django__django-8"]
