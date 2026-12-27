@@ -1,6 +1,8 @@
 import csv
 import json
 import random
+import runpy
+import sys
 
 import pytest
 
@@ -156,3 +158,33 @@ def test_round4_workflow_starts_by_hand_and_lists_both_stages():
     assert text.split("\non:\n")[1].startswith("  workflow_dispatch:\n") and "pull_request" not in text and "schedule" not in text
     options = text.split("options:\n")[1].split("      match:")[0].split()
     assert [x for x in options if x != "-"] == [name for name, s in plan.STAGES.items() if s.round == 4]
+
+
+def test_page_shows_the_three_differences(round4, monkeypatch):
+    report = pytest.importorskip("bench.report", exc_type=ImportError)
+    (round4 / "tasks.json").write_text(json.dumps({"test": [{"issue": f"django__django-{n}"} for n in (8, 5, 3)]}))
+    older = {"off": "", "word": "haiku-12-1", "random": "sonnet-34-2"}
+    rows = [r | {"chunk": older[r["memory"]]} for r in ten(8, 1, 5, 2) + ten(5, 2, 4, 3) + ten(3, 3, 9, 4)]
+    drawn = []
+    monkeypatch.setattr(report.Page, "text", lambda page, x, y, s, *a, **k: drawn.append((round(y, 3), x, s)))
+    report.round4_page(rows, round4 / "page.pdf")
+    assert (round4 / "page.pdf").read_bytes().startswith(b"%PDF")
+    lines = {}
+    for y, x, s in sorted(drawn):
+        lines.setdefault(y, []).append(s)
+    assert list(lines.values())[-3:] == [["word-match memory minus no memory", "+40 points", "-10 to +90"], ["word-match memory minus random memory", "+30 points", "-20 to +80"],
+                                         ["random memory minus no memory", "+10 points", "+10 to +10"]]
+    assert ["Fixed", "6 of 30", "18 of 30", "9 of 30"] in lines.values() and ["Tokens per run", "4,000", "6,000", "7,000"] in lines.values()
+    x = {s: x for _, x, s in drawn}
+    assert x["no memory"] < x["12"] < x["word-match memory"] < x["34"] < x["random memory"]
+
+
+def test_no_page_before_every_run_is_done(round4, monkeypatch):
+    pytest.importorskip("matplotlib")
+    (round4 / "tasks.json").write_text(json.dumps({"test": [{"issue": "django__django-8"}]}))
+    save("test4", ten(8, 1, 5, 2)[:-1])
+    monkeypatch.setattr(sys, "argv", ["report", "test4"])
+    monkeypatch.delitem(sys.modules, "bench.report", raising=False)
+    with pytest.raises(SystemExit, match="1 test4 runs are left"):
+        runpy.run_module("bench.report", run_name="__main__")
+    assert not list(round4.glob("*.pdf"))

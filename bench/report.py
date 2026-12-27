@@ -134,10 +134,63 @@ def grid_page(rows, path, round=1):
     page.save(path)
 
 
+def round4_page(rows, path):
+    issues, step = data.issues("test", 4), 0.215
+    page = Page("Django bugs fixed with word-match and random memory", 4.95 + step * len(issues))
+    legend(page)
+    center, source = {"off": 2.16, "word": 4.57, "random": 6.98}, {"word": 3.2, "random": 5.61}
+    y = 1.52
+    page.text(center["word"], y, NAMES["haiku"], "center", weight="bold")
+    y += 0.25
+    page.text(LEFT, y, "Test bugs", weight="bold")
+    for m, x in center.items():
+        page.text(x, y, SIDES[m], "center", color=SOFT)
+    for x in source.values():
+        page.text(x, y, "older bug", color=SOFT)
+    page.line(y + 0.18, INK)
+    y += 0.08
+    for issue in issues:
+        y += step
+        page.text(LEFT, y, plan.number(issue), size=8)
+        for m, x in center.items():
+            tries = sorted((r for r in rows if r["issue"] == issue and r["memory"] == m), key=lambda r: int(r["try"]))
+            if m in source:
+                page.text(source[m], y, tries[0]["chunk"].split("-")[1], size=8)
+            for k, r in enumerate(tries):
+                page.chip(x + 0.186 * (k - (len(tries) - 1) / 2), y, r["steps"], int(r["passed"]), 0.083, 6)
+        page.line(y + step / 2)
+    y += 0.06
+    sides = summary(rows, "test", 4)
+    for name, show in (("Fixed", lambda t: f"{t['fixed']} of {t['runs']}"), ("Steps per run", lambda t: f"{t['steps']:.1f}"),
+                       ("Tokens per run", lambda t: f"{t['tokens']:,.0f}"), ("Minutes per run", lambda t: f"{t['minutes']:.1f}")):
+        y += 0.24
+        weight = "bold" if name == "Fixed" else "normal"
+        page.text(LEFT, y, name, weight=weight)
+        for t in sides:
+            page.text(center[t["memory"]], y, show(t), "center", weight=weight)
+    y += 0.5
+    page.text(LEFT, y, "Fixed, average difference per bug", weight="bold")
+    page.text(center["word"], y, "difference", "center", color=SOFT)
+    page.text(center["random"], y, "95% range", "center", color=SOFT)
+    page.line(y + 0.18, INK)
+    y += 0.08
+    for g in (g for g in gaps(rows, 4) if g["column"] == "passed"):
+        y += 0.25
+        weight = "bold" if (g["memory"], g["base"]) == ("word", "off") else "normal"
+        page.text(LEFT, y, f"{SIDES[g['memory']]} minus {SIDES[g['base']]}", weight=weight)
+        page.text(center["word"], y, f"{points(g['gap'])} points", "center", weight=weight)
+        page.text(center["random"], y, f"{points(g['low'])} to {points(g['high'])}", "center", weight=weight)
+    page.save(path)
+
+
 if __name__ == "__main__":
     stage = plan.STAGES[sys.argv[1] if len(sys.argv) > 1 else "test"]
     path = sys.argv[2] if len(sys.argv) > 2 else stage.csv.with_suffix(".pdf")
-    if stage.part == "screen":
+    if stage.round == 4:
+        if stage.part == "screen" or (todo := plan.left("test4")):
+            raise SystemExit("screen4 has a table and no page. Run bench.table screen4." if stage.part == "screen" else f"{len(todo)} test4 runs are left. Start test4 again first.")
+        round4_page(plan.rows(stage.csv), path)
+    elif stage.part == "screen":
         screen_page(plan.rows(stage.csv), path, stage.round)
     else:
         grid_page(plan.rows(stage.csv), path, stage.round)
