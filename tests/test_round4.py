@@ -72,3 +72,39 @@ def test_screening_goes_down_the_list_only_when_short(round4):
     assert plan.left("screen4") == ["haiku-7-off-2"]
     save("screen4", short + [r for n in (7, 6, 4) for r in tries(n, (0, 0))])
     assert plan.left("screen4") == [] and draw.kept(plan.rows(plan.STAGES["screen4"].csv)) == ["django__django-8"]
+
+
+def chunk(agent, n, k, word):
+    return {"id": f"{agent}-{n}-{k}", "agent": agent, "issue": f"django__django-{n}", "text": f"Title {n}", "first": 5 * k - 4, "steps": [{"command": f"grep {word}", "output": ""}]}
+
+
+def test_lock_saves_one_word_and_one_random_chunk(round4, monkeypatch):
+    monkeypatch.setattr(draw, "MORE", ["django__django-2"])
+    more = [r | {"issue": "django__django-2"} for r in tries(2, (1, 1, 0, 1, 1), (1,) * 5)]
+    monkeypatch.setitem(plan.STAGES, "screen3", plan.STAGES["screen3"]._replace(csv=round4 / "screen3.csv"))
+    save("screen3", more)
+    memories = [bug(n, f"2019-01-{n}") for n in range(10, 30)]
+    rows = memories + [bug(2, "2019-01-20T12", "Slow forms\n\nforms"), bug(8, "2021-01-01", "Slow media\n\nmedia", "+    answer = media_of(newer)"), bug(5, "2020-01-01", "Slow forms\n\nforms")]
+    dates = {r["instance_id"]: r["created_at"] for r in rows}
+    chunks = [chunk(a, n, k, {(12, 1): "forms", (28, 2): "forms", (15, 1): "media"}.get((n, k), "query")) for n in range(10, 30) for a in ("haiku", "sonnet") for k in (1, 2)]
+    leak = chunk("haiku", 29, 3, "media media media") | {"steps": [{"command": "media answer = media_of(newer)", "output": ""}]}
+    save("screen4", tries(8, (1, 0)) + tries(3, (1, 1)) + tries(9, (0, 0)) + tries(5, (0,)))
+    with pytest.raises(SystemExit, match="needs 1 more runs"):
+        draw.lock(rows, dates, chunks)
+    save("screen4", tries(8, (1, 0)) + tries(3, (1, 1)) + tries(9, (0, 0)) + tries(5, (0, 1)))
+    made = draw.lock(rows, dates, chunks + [leak])["test"]
+    assert [(t["issue"], t["screen_fixes"], t["word"]) for t in made] == [("django__django-2", "4 of 5", "haiku-12-1"), ("django__django-5", "1 of 2", "haiku-12-1"), ("django__django-8", "1 of 2", "haiku-15-1")]
+    assert draw.lock(rows, dates, chunks + [leak])["test"] == made
+
+
+def test_random_chunk_never_comes_from_the_word_bug(round4, monkeypatch):
+    monkeypatch.setattr(draw, "MORE", [])
+    screened = [f"django__django-{n}" for n in range(100, 300)]
+    monkeypatch.setattr(draw, "fixes", lambda stage, issues: dict.fromkeys(screened, "1 of 2") if stage == "screen4" else {})
+    monkeypatch.setattr(plan, "left", lambda stage: [])
+    memories = [bug(n, f"2019-01-{n}") for n in range(10, 14)]
+    rows = memories + [bug(n, f"2020-01-01T{n}", "Slow forms\n\nforms") for n in range(100, 300)]
+    chunks = [chunk(a, n, k, "forms forms" if (a, n, k) == ("haiku", 12, 1) else "query") for n in range(10, 14) for a in ("haiku", "sonnet") for k in (1, 2)]
+    made = draw.lock(rows, {r["instance_id"]: r["created_at"] for r in rows}, chunks)["test"]
+    assert {t["word"] for t in made} == {"haiku-12-1"}
+    assert {t["random"] for t in made} == {c["id"] for c in chunks if c["issue"] != "django__django-12"}
