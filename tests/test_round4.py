@@ -60,6 +60,13 @@ def test_kept_bugs_are_fixed_once_in_two_tries(round4):
     assert draw.kept(rows[:2]) == ["django__django-4"]
 
 
+def test_bug_with_one_older_bug_is_never_kept(round4):
+    (round4 / "screen.json").write_text(json.dumps({"first": 2, "keep": 1, "screen": [{"issue": f"django__django-{n}"} for n in (8630, 7)]}))
+    assert draw.kept(tries(8630, (1, 0)) + tries(7, (0, 1))) == ["django__django-7"]
+    older = {x["issue"]: x["created"] for x in data.bugs("memory", 2)["memory"]}
+    assert [i for i in {c["issue"] for c in memory.load(plan.STAGES["test2"].memory)} if older[i] < "2017-06-11"] == ["django__django-7530"]
+
+
 def test_screening_goes_down_the_list_only_when_short(round4):
     first = [f"haiku-{n}-off-{k}" for k in (1, 2) for n in (8, 3, 9, 5)]
     assert plan.left("screen4") == first and len(plan.runs("screen4")) == 14

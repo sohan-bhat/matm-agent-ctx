@@ -9,6 +9,7 @@ SEED = 4
 FIRST = 306
 KEEP = 42
 MORE = [f"django__django-{n}" for n in (12519, 13165, 13448, 14043, 14282, 14407, 14832, 15352, 15969, 16002, 16865)]
+ALONE = {"django__django-8630"}  # one older bug holds all usable memory, so no random chunk from another bug exists
 
 
 def alike(a, b):
@@ -33,7 +34,7 @@ def kept(results):
     listed, tries, out = data.bugs("screen", 4), plan.STAGES["screen4"].tries, []
     for x in listed["screen"]:
         rows = [r for r in results if r["issue"] == x["issue"]]
-        if len(rows) == tries and sum(int(r["passed"]) for r in rows) == 1 and all(int(r["real_fix"]) for r in rows):
+        if x["issue"] not in ALONE and len(rows) == tries and sum(int(r["passed"]) for r in rows) == 1 and all(int(r["real_fix"]) for r in rows):
             out.append(x["issue"])
     return out[:listed["keep"]]
 
