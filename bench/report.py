@@ -67,8 +67,8 @@ def legend(page):
     page.text(LEFT + 1.95, 1.04, "not fixed in 9 steps", color=SOFT)
 
 
-def points(x):
-    return f"{100 * x:+.0f}"
+def points(x, places=0):
+    return f"{100 * x:+.{places}f}"
 
 
 def grid_page(rows, path, round=1):
@@ -178,8 +178,8 @@ def round4_page(rows, path):
         y += 0.25
         weight = "bold" if (g["memory"], g["base"]) == ("word", "off") else "normal"
         page.text(LEFT, y, f"{SIDES[g['memory']]} minus {SIDES[g['base']]}", weight=weight)
-        page.text(center["word"], y, f"{points(g['gap'])} points", "center", weight=weight)
-        page.text(center["random"], y, f"{points(g['low'])} to {points(g['high'])}", "center", weight=weight)
+        page.text(center["word"], y, f"{points(g['gap'], 1)} points", "center", weight=weight)
+        page.text(center["random"], y, f"{points(g['low'], 1)} to {points(g['high'], 1)}", "center", weight=weight)
     page.save(path)
 
 

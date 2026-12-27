@@ -85,7 +85,7 @@ def markdown(stage="test"):
         lines += ["", "| agent | memory | average difference per bug with memory | difference | 95% range |" if s.round < 4 else
                   "| agent | memory | average difference per bug | difference | 95% range |", "|---|---|---|---|---|"]
         for g in gaps(rows, s.round):
-            name, unit, show = {"passed": ("fixed", 100, "{:+.0f} points"), "steps": ("steps", 1, "{:+.1f}"), "tokens": ("tokens", 1, "{:+,.0f}")}[g["column"]]
+            name, unit, show = {"passed": ("fixed", 100, "{:+.1f} points" if s.round == 4 else "{:+.0f} points"), "steps": ("steps", 1, "{:+.1f}"), "tokens": ("tokens", 1, "{:+,.0f}")}[g["column"]]
             side = SIDES[g["memory"]] + (f" minus {SIDES[g['base']]}" if s.round == 4 else "")
             lines.append(f"| {g['agent']} | {side} | {name} | {show.format(unit * g['gap'])} | {show.format(unit * g['low'])} to {show.format(unit * g['high'])} |")
     return "\n".join(lines)

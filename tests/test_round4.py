@@ -148,9 +148,9 @@ def test_table_shows_only_the_count_until_every_run_is_done(round4):
     text = table.markdown("test4")
     assert "| haiku | no memory | 6 of 30 | 4.0 | 4,000 | 1.0 |" in text and "| haiku | random memory | 9 of 30 | 7.0 | 7,000 | 1.0 |" in text
     lines = [x for x in text.split("\n") if " minus " in x and "| fixed |" in x]
-    assert [x.split(" | ")[1:4] for x in lines] == [["word-match memory minus no memory", "fixed", "+40 points"], ["word-match memory minus random memory", "fixed", "+30 points"],
-                                                    ["random memory minus no memory", "fixed", "+10 points"]]
-    assert lines[2].endswith("| +10 points to +10 points |") and lines[0].endswith("| -10 points to +90 points |")
+    assert [x.split(" | ")[1:4] for x in lines] == [["word-match memory minus no memory", "fixed", "+40.0 points"], ["word-match memory minus random memory", "fixed", "+30.0 points"],
+                                                    ["random memory minus no memory", "fixed", "+10.0 points"]]
+    assert lines[2].endswith("| +10.0 points to +10.0 points |") and lines[0].endswith("| -9.7 points to +89.7 points |")
 
 
 def test_screening_table_counts_kept_bugs(round4):
@@ -179,8 +179,8 @@ def test_page_shows_the_three_differences(round4, monkeypatch):
     lines = {}
     for y, x, s in sorted(drawn):
         lines.setdefault(y, []).append(s)
-    assert list(lines.values())[-3:] == [["word-match memory minus no memory", "+40 points", "-10 to +90"], ["word-match memory minus random memory", "+30 points", "-20 to +80"],
-                                         ["random memory minus no memory", "+10 points", "+10 to +10"]]
+    assert list(lines.values())[-3:] == [["word-match memory minus no memory", "+40.0 points", "-9.7 to +89.7"], ["word-match memory minus random memory", "+30.0 points", "-19.7 to +79.7"],
+                                         ["random memory minus no memory", "+10.0 points", "+10.0 to +10.0"]]
     assert ["Fixed", "6 of 30", "18 of 30", "9 of 30"] in lines.values() and ["Tokens per run", "4,000", "6,000", "7,000"] in lines.values()
     x = {s: x for _, x, s in drawn}
     assert x["no memory"] < x["12"] < x["word-match memory"] < x["34"] < x["random memory"]
